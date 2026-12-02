@@ -1,4 +1,4 @@
-import { QueryClient, QueryFunction } from "@tanstack/react-query";
+import { MutationCache, QueryClient, QueryFunction } from "@tanstack/react-query";
 
 async function throwIfResNotOk(res: Response) {
   if (!res.ok) {
@@ -42,6 +42,18 @@ export const getQueryFn: <T>(options: {
   };
 
 export const queryClient = new QueryClient({
+  mutationCache: new MutationCache({
+    onSuccess: (_data, _variables, _context, mutation) => {
+      const operation = mutation.options.mutationKey?.[0];
+      // Reconciliation owns its save/confirm response. All other writes can
+      // change its population, accounting context or policy evidence.
+      if (operation === "saveReconciliation" || operation === "confirmReconciliation" ||
+          (typeof operation === "string" && operation.startsWith("preview"))) return;
+      void queryClient.invalidateQueries({
+        predicate: (q) => typeof q.queryKey[0] === "string" && q.queryKey[0].endsWith("/reconciliation"),
+      });
+    },
+  }),
   defaultOptions: {
     queries: {
       queryFn: getQueryFn({ on401: "throw" }),

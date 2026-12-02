@@ -13,6 +13,11 @@ import type { ImportedLoanFieldsPaymentTiming } from './importedLoanFieldsPaymen
 import type { SuggestedLoanEvent } from './suggestedLoanEvent';
 
 export interface ImportedLoanFields {
+  /**
+     * @maxLength 255
+     * @nullable
+     */
+  agreementNumber?: string | null;
   /** @nullable */
   termMonths?: number | null;
   /** @nullable */

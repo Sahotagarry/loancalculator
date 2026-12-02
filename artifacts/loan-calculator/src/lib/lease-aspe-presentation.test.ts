@@ -92,7 +92,7 @@ describe("clear ASPE lease presentation", () => {
   });
   it("does not replace a documented start date with an inferred agreement date", () => {
     const rows = buildFieldRows({ classification: "lease", lease: { startDate: "2026-04-03", leaseEndingTerms: ending } } as DocumentImportResult);
-    expect(rows[4]).toEqual({ label: "Start date", value: "2026-04-03" });
+    expect(rows.find(row => row.label === "Start date")).toEqual({ label: "Start date", value: "2026-04-03" });
   });
   it("shows the formal breakdown and rate-calculation explanation, not an opening asset amount", () => {
     const conclusion = assessLeaseClassification({ monthlyPayment: 1000, termMonths: 12, fairValue: 13000, paymentTiming: "beginning",

@@ -39,6 +39,8 @@ import { documentBelongsTo, retrieveDocument } from "../lib/document-store";
 import {
   appendContractRevision,
   SCHEDULE_DRIVING_FIELDS,
+  buildContractSnapshot,
+  hashContractSnapshot,
 } from "../lib/loan-contract-revisions";
 import {
   appendLoanEventSet,
@@ -282,16 +284,19 @@ const validateRateTerms = (data: {
 // Normalize a DB loan row into the API response shape. Nullable columns are
 // mapped to `undefined` so they are omitted from JSON, matching the OpenAPI
 // contract.
-const cleanLoan = (
+export const cleanLoan = (
   loan: typeof loansTable.$inferSelect,
   activeEvents: ReturnType<typeof cleanEvent>[] = [],
   activeRateEvents: ReturnType<typeof cleanRateEvent>[] = [],
 ) => ({
   ...loan,
+  leaseChanges: loan.leaseChanges ?? [],
   startDate: stripTime(loan.startDate) ?? loan.startDate,
   fiscalYearEnd: stripTime(loan.fiscalYearEnd) ?? loan.fiscalYearEnd,
   firstPaymentDate: stripTime(loan.firstPaymentDate) ?? undefined,
   description: loan.description ?? undefined,
+  fileReference: loan.fileReference ?? null,
+  agreementNumber: loan.agreementNumber ?? null,
   assetDescription: loan.assetDescription ?? undefined,
   assetCost: loan.assetCost ?? undefined,
   assetUsefulLife: loan.assetUsefulLife ?? undefined,
@@ -329,6 +334,7 @@ const cleanLoan = (
   collateralDecliningRate: loan.collateralDecliningRate ?? undefined,
   collateralSalvageValue: loan.collateralSalvageValue ?? undefined,
   sourceDocumentBlob: undefined,
+  leaseChangeDraft: undefined,
   sourceDocumentName: loan.sourceDocumentName ?? undefined,
   activeEventSetId: loan.activeEventSetId ?? undefined,
   activeEventSetHash: loan.activeEventSetHash ?? undefined,
@@ -360,7 +366,7 @@ const canonicalEventOrder = (a: typeof loanEventsTable.$inferSelect, b: typeof l
 
 // One query serves an entire list response; only events belonging to each
 // loan's projected active set are exposed as schedule evidence.
-const loadActiveEvents = async (loans: Array<typeof loansTable.$inferSelect>) => {
+export const loadActiveEvents = async (loans: Array<typeof loansTable.$inferSelect>) => {
   const activeSetIds = loans
     .map((loan) => loan.activeEventSetId)
     .filter((id): id is string => id != null);
@@ -643,6 +649,8 @@ router.post("/files/:id/loans", async (req, res): Promise<void> => {
       fileId: params.data.id,
       name: data.name,
       description: data.description,
+      fileReference: data.fileReference?.trim() || null,
+      agreementNumber: data.agreementNumber?.trim() || null,
       counterparty: data.counterparty ?? null,
       isCapitalLease: data.isCapitalLease ?? false,
       principal: data.principal.toString(),
@@ -995,6 +1003,7 @@ router.post("/loans/:id/event-sets", async (req, res): Promise<void> => {
       // gap where a caller could skip preview and save an out-of-term or
       // overpaying event directly.
       const validated = await validateEventSetContext(tx, params.data.id, completeInput);
+      if (validated.loan.leaseChanges?.length) throw new EventTimelineError("Confirmed lease changes preserve the original payment timeline. Record subsequent lease changes through Amend Lease or Record Buyout.", 409);
       try {
         previewMetrics(
           validated.loan,
@@ -1282,6 +1291,8 @@ router.patch("/loans/:id", async (req, res): Promise<void> => {
   }
   if (data.name != null) updates.name = data.name;
   if (data.description != null) updates.description = data.description;
+  if (data.fileReference !== undefined) updates.fileReference = data.fileReference?.trim() || null;
+  if (data.agreementNumber !== undefined) updates.agreementNumber = data.agreementNumber?.trim() || null;
   if (data.counterparty !== undefined) updates.counterparty = data.counterparty;
   if (data.isCapitalLease != null) updates.isCapitalLease = data.isCapitalLease;
   if (data.principal != null) updates.principal = data.principal.toString();
@@ -1469,6 +1480,10 @@ router.patch("/loans/:id", async (req, res): Promise<void> => {
     await tx.execute(sql`select id from loans where id = ${params.data.id} for update`);
     const [locked] = await tx.select().from(loansTable)
       .where(and(eq(loansTable.id, params.data.id), isNull(loansTable.deletedAt)));
+    if (locked?.leaseChanges?.length && scheduleChanged &&
+        hashContractSnapshot(buildContractSnapshot(locked)) !== hashContractSnapshot(buildContractSnapshot({ ...locked, ...updates }))) {
+      throw new UserFacingError("The original agreement is preserved after a confirmed lease change. Use Amend Lease or Record Buyout for subsequent changes.", 409);
+    }
     // Recheck the persistence classification under the lock for drafts too:
     // losing reviewed status must never bypass the operating-lease sentinel.
     if (locked && updates.leaseEndingTerms) {
@@ -1650,6 +1665,8 @@ router.post("/loans/:id/rollforward", async (req, res): Promise<void> => {
     name: original.name,
     masterAgreementId: newMasterId,
     description: original.description,
+    fileReference: original.fileReference,
+    agreementNumber: original.agreementNumber,
     counterparty: original.counterparty,
     isCapitalLease: original.isCapitalLease,
     principal: original.principal,
@@ -1716,6 +1733,10 @@ router.post("/loans/:id/rollforward", async (req, res): Promise<void> => {
     inducementReceivedInCash: original.inducementReceivedInCash,
     covenantViolation: original.covenantViolation,
     rolledFromId: original.id,
+    leaseChangeDraft: null,
+    leaseChanges: original.leaseChanges,
+    assetPolicyAdoptions: original.assetPolicyAdoptions,
+    leaseChangeVersion: original.leaseChangeVersion,
     // Document handles are bound to their original Year-End File.
     sourceDocumentBlob: null,
     sourceDocumentName: null,

@@ -1,5 +1,8 @@
 import {
   calculateAmortization,
+  applyLeaseChanges,
+  capitalLeaseBaseSchedule,
+  leaseChangedAssetSchedule,
   calculateLeaseSchedule,
   leaseScheduleSupportIssue,
   lesseeEndingAmount,
@@ -58,7 +61,8 @@ export function toRateResetEvents(events: readonly StoredEvent[]): RateResetEven
 /**
  * Returns whether an event-adjusted obligation remains after the source FYE.
  * A positive contractual residual remains outstanding even when its final
- * scheduled row is on/before FYE.
+ * scheduled row is on/before FYE. Confirmed lease changes also carry forward
+ * while their retained/owned asset still needs depreciation support.
  */
 export function isLoanOutstandingAt(
   loan: Loan,
@@ -72,6 +76,18 @@ export function isLoanOutstandingAt(
   }
   // A future agreement is not a source-year closing obligation.
   if (startDate.getTime() > fye.getTime()) return false;
+  if (loan.isCapitalLease && loan.leaseChanges?.length) {
+    const principalEvents = toPrincipalPaymentEvents(activeEvents).map(e => ({
+      ...e, id: e.id ?? "", effectiveDate: e.effectiveDate.toISOString().slice(0, 10),
+    }));
+    const adjusted = applyLeaseChanges(loan, capitalLeaseBaseSchedule({ ...loan, activeEvents: principalEvents }));
+    const atYearEnd = adjusted.schedule.filter(r => r.date <= fye).at(-1);
+    const asset = leaseChangedAssetSchedule(loan, adjusted.leaseChangeImpacts, fye.getUTCMonth(), fye.getUTCDate())
+      .find(y => y.fiscalYear === fye.getUTCFullYear());
+    return (atYearEnd?.balance ?? Number(loan.principal) - Number(loan.downPayment)) > 0.005
+      || adjusted.schedule.some(r => r.date > fye && r.payment > 0)
+      || (asset?.closingNbv ?? 0) > 0.005;
+  }
 
   if (loan.leaseEndingTerms && loan.leaseEndingTerms.status !== "reviewed") {
     throw new Error("Resolve and review lease ending terms before roll-forward.");

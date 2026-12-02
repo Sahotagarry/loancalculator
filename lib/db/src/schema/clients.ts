@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { index, pgTable, text, varchar, timestamp } from "drizzle-orm/pg-core";
+import { index, pgTable, text, varchar, timestamp, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 import { firmsTable } from "./security";
@@ -8,6 +8,7 @@ export const clientsTable = pgTable("clients", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
   code: text("code").notNull().unique(),
+  depreciationPolicies: jsonb("depreciation_policies").$type<Record<string, unknown>[]>(),
   // A client is inaccessible until a firm explicitly adopts it. These nullable
   // columns support a staged migration of existing single-tenant records.
   firmId: varchar("firm_id").references(() => firmsTable.id),

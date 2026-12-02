@@ -22,6 +22,141 @@ tags:
   - name: trash
     description: Trash (soft-deleted items)
 paths:
+  /files/{id}/reconciliation:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getReconciliation
+      responses:
+        "200":
+          description: Saved evidence and current calculation population
+          content: { application/json: { schema: { $ref: "#/components/schemas/ReconciliationState" } } }
+    put:
+      operationId: saveReconciliation
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ReconciliationInput" } } }
+      responses:
+        "200":
+          description: Saved draft
+          content: { application/json: { schema: { $ref: "#/components/schemas/ReconciliationState" } } }
+        "409": { description: Evidence changed; reload before saving }
+  /files/{id}/reconciliation/confirm:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: confirmReconciliation
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ReconciliationInput" } } }
+      responses:
+        "200":
+          description: Immutable confirmation
+          content: { application/json: { schema: { $ref: "#/components/schemas/ReconciliationState" } } }
+        "409": { description: Save and review the current context first }
+  /clients/{id}/depreciation-policies:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getDepreciationPolicies
+      responses:
+        "200":
+          description: Versioned client templates
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/ClientDepreciationPolicy" } } } }
+    post:
+      operationId: adoptClientDepreciationPolicy
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ClientDepreciationPolicyInput" } } }
+      responses:
+        "200":
+          description: New version; existing assets unchanged
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/ClientDepreciationPolicy" } } } }
+  /loans/{id}/asset-policy:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: adoptAssetPolicy
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/AssetPolicyInput" } } }
+      responses:
+        "200":
+          description: Explicit current-period adoption
+          content: { application/json: { schema: { $ref: "#/components/schemas/Loan" } } }
+  /loans/{id}/lease-changes:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getLeaseChanges
+      tags: [loans]
+      responses:
+        "200":
+          description: Confirmed history and recoverable draft
+          content: { application/json: { schema: { $ref: "#/components/schemas/LeaseChangeHistory" } } }
+  /loans/{id}/lease-changes/draft:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: saveLeaseChangeDraft
+      tags: [loans]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/LeaseChangeRequest" } } }
+      responses:
+        "200":
+          description: Saved or cancelled draft without accounting impact
+          content: { application/json: { schema: { $ref: "#/components/schemas/LeaseChangeHistory" } } }
+  /loans/{id}/lease-changes/preview:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: previewLeaseChange
+      tags: [loans]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/LeaseChangeRequest" } } }
+      responses:
+        "200":
+          description: Canonical financial impact bound to the current evidence
+          content: { application/json: { schema: { $ref: "#/components/schemas/LeaseChangePreview" } } }
+  /loans/{id}/lease-changes/confirm:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: confirmLeaseChange
+      tags: [loans]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/LeaseChangeRequest" } } }
+      responses:
+        "200":
+          description: Immutable confirmed change
+          content: { application/json: { schema: { $ref: "#/components/schemas/LeaseChangeHistory" } } }
+  /loans/{id}/lease-changes/import:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: importLeaseChange
+      tags: [loans]
+      requestBody:
+        required: true
+        content: { multipart/form-data: { schema: { $ref: "#/components/schemas/LeaseChangeUpload" } } }
+      responses:
+        "200":
+          description: Evidenced proposal; never confirmed automatically
+          content: { application/json: { schema: { $ref: "#/components/schemas/LeaseChange" } } }
+  /loans/{id}/lease-changes/{changeId}/document:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: changeId, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getLeaseChangeDocument
+      tags: [loans]
+      responses:
+        "200":
+          description: Original change PDF with original ownership checks
+          content: { application/pdf: { schema: { type: string, format: binary } } }
   /healthz:
     get:
       security: []
@@ -1082,6 +1217,205 @@ components:
       scheme: bearer
       bearerFormat: OIDC
   schemas:
+    DepreciationPolicy:
+      type: object
+      required: [method, usefulLifeYears, decliningRate, salvage, convention]
+      properties:
+        method: { type: string, enum: [straight_line, declining_balance] }
+        usefulLifeYears: { type: [number, "null"], exclusiveMinimum: 0, maximum: 200 }
+        decliningRate: { type: [number, "null"], exclusiveMinimum: 0, maximum: 100 }
+        salvage: { type: number, minimum: 0 }
+        convention: { type: string, enum: [months_including_in_service, actual_days, half_year, full_year] }
+    ClientDepreciationPolicyInput:
+      allOf:
+        - { $ref: "#/components/schemas/DepreciationPolicy" }
+        - type: object
+          required: [label, sourceReference, expectedVersion]
+          properties:
+            label: { type: string, minLength: 1, maxLength: 150 }
+            sourceReference: { type: string, minLength: 1, maxLength: 1000 }
+            expectedVersion: { type: integer, minimum: 0 }
+    ClientDepreciationPolicy:
+      allOf:
+        - { $ref: "#/components/schemas/DepreciationPolicy" }
+        - type: object
+          required: [label, sourceReference, version, adoptedAt, adoptedBy]
+          properties:
+            label: { type: string }
+            sourceReference: { type: string }
+            version: { type: integer }
+            adoptedAt: { type: string }
+            adoptedBy: { type: string }
+    AssetPolicyInput:
+      allOf:
+        - { $ref: "#/components/schemas/DepreciationPolicy" }
+        - type: object
+          required: [expectedVersion, inServiceDate, cost, landCost, assetKey, sourceReference, rationale]
+          properties:
+            expectedVersion: { type: integer, minimum: 0 }
+            inServiceDate: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$' }
+            cost: { type: number, minimum: 0 }
+            landCost: { type: number, minimum: 0 }
+            assetKey: { type: string, minLength: 1, maxLength: 150 }
+            sourceReference: { type: string, minLength: 1, maxLength: 1000 }
+            rationale: { type: string, minLength: 1, maxLength: 3000 }
+            clientPolicyVersion: { type: [integer, "null"] }
+    AssetPolicyAdoption:
+      allOf:
+        - { $ref: "#/components/schemas/AssetPolicyInput" }
+        - type: object
+          required: [version, effectiveYearEnd, adoptedAt, adoptedBy]
+          properties:
+            version: { type: integer }
+            effectiveYearEnd: { type: string }
+            adoptedAt: { type: string }
+            adoptedBy: { type: string }
+    ReconciliationRowInput:
+      type: object
+      required: [key, amount, accountNumber, accountName, sourceReference, explanation, treatment]
+      properties:
+        key: { type: string, minLength: 1, maxLength: 500 }
+        amount: { type: [number, "null"] }
+        accountNumber: { type: string, maxLength: 100 }
+        accountName: { type: string, maxLength: 200 }
+        sourceReference: { type: string, maxLength: 1000 }
+        explanation: { type: string, maxLength: 3000 }
+        treatment:
+          type: string
+          enum: [unresolved, balance_reclassification, payment_interest, depreciation, new_recognition, settlement, already_recorded, scope_difference]
+    ReconciliationInput:
+      type: object
+      required: [version, contextFingerprint, rows, scopeExplanation]
+      properties:
+        version: { type: integer, minimum: 0 }
+        contextFingerprint: { type: string }
+        rows: { type: array, maxItems: 1000, items: { $ref: "#/components/schemas/ReconciliationRowInput" } }
+        scopeExplanation: { type: string, maxLength: 4000 }
+    ReconciliationConfirmation:
+      type: object
+      required: [version, confirmedAt, confirmedBy, contextFingerprint, inputFingerprint, rows, scopeExplanation]
+      properties:
+        version: { type: integer }
+        confirmedAt: { type: string }
+        confirmedBy: { type: string }
+        contextFingerprint: { type: string }
+        inputFingerprint: { type: string }
+        rows: { type: array, items: { $ref: "#/components/schemas/ReconciliationRowInput" } }
+        scopeExplanation: { type: string }
+    ReconciliationState:
+      type: object
+      required: [version, contextFingerprint, rows, scopeExplanation, reviewStatus, confirmations, loans, fiscalYearEnd, clientName]
+      properties:
+        version: { type: integer }
+        contextFingerprint: { type: string }
+        rows: { type: array, items: { $ref: "#/components/schemas/ReconciliationRowInput" } }
+        scopeExplanation: { type: string }
+        reviewStatus: { type: string, enum: [unreviewed, current, stale] }
+        confirmations: { type: array, items: { $ref: "#/components/schemas/ReconciliationConfirmation" } }
+        loans: { type: array, items: { $ref: "#/components/schemas/Loan" } }
+        fiscalYearEnd: { type: string }
+        clientName: { type: string }
+        priorYear:
+          $ref: "#/components/schemas/ReconciliationComparative"
+    ReconciliationComparative:
+      type: object
+      required: [fiscalYearEnd, loans]
+      properties:
+        fiscalYearEnd: { type: string }
+        loans: { type: array, items: { $ref: "#/components/schemas/Loan" } }
+    LeaseChangeUpload:
+      type: object
+      required: [file, kind]
+      properties:
+        file: { type: string, format: binary }
+        kind: { type: string, enum: [amendment, buyout] }
+    LeaseChange:
+      type: object
+      required: [kind, effectiveDate, sameDayPayment, sourceReference, rationale, cashFlows, settlementPrincipal, settlementInterest, fees, feeTreatment, tax, taxTreatment, ownership, issues, resolvedIssues]
+      properties:
+        kind: { type: string, enum: [amendment, buyout] }
+        effectiveDate: { type: string }
+        sameDayPayment: { type: string, enum: [replace, after] }
+        sourceReference: { type: string }
+        documentId: { type: string }
+        rationale: { type: string }
+        cashFlows:
+          type: array
+          maxItems: 1200
+          items:
+            type: object
+            required: [date, amount, sourceReference]
+            properties:
+              date: { type: string }
+              amount: { type: number, minimum: 0 }
+              sourceReference: { type: string }
+        settlementPrincipal: { type: number, minimum: 0 }
+        settlementInterest: { type: number, minimum: 0 }
+        settlementInterestTreatment: { type: string, enum: [separate, included_in_principal] }
+        fees: { type: number, minimum: 0 }
+        feeTreatment: { type: string, enum: [expense, asset] }
+        tax: { type: number, minimum: 0 }
+        taxTreatment: { type: string, enum: [recoverable, nonrecoverable, excluded, unresolved] }
+        ownership: { type: string, enum: [unchanged, owned, returned] }
+        remainingAssetLifeMonths: { type: integer, minimum: 1, maximum: 1200 }
+        otherTerms:
+          type: array
+          maxItems: 50
+          items:
+            type: object
+            required: [term, value, sourceReference]
+            properties:
+              term: { type: string }
+              value: { type: string }
+              sourceReference: { type: string }
+        issues: { type: array, items: { type: string } }
+        resolvedIssues: { type: array, items: { type: string } }
+        id: { type: string }
+        confirmedAt: { type: string }
+        confirmedBy: { type: string }
+        revisionId: { type: string }
+    LeaseChangeRequest:
+      type: object
+      required: [expectedVersion, expectedRevisionId]
+      properties:
+        expectedVersion: { type: integer, minimum: 0 }
+        expectedRevisionId: { type: string }
+        change: { $ref: "#/components/schemas/LeaseChange" }
+        previewHash: { type: string }
+        cancel: { type: boolean }
+    LeaseChangeHistory:
+      type: object
+      required: [version, revisionId, confirmed]
+      properties:
+        version: { type: integer }
+        revisionId: { type: string }
+        draft: { $ref: "#/components/schemas/LeaseChange" }
+        confirmed: { type: array, items: { $ref: "#/components/schemas/LeaseChange" } }
+    LeaseChangePreview:
+      type: object
+      required: [previewHash, liabilityBefore, liabilityAfter, assetAdjustment, accruedInterest, gainLoss, cash, proposedTreatment, lines, beforeMaturity, afterMaturity, assetBefore, assetAfter]
+      properties:
+        previewHash: { type: string }
+        liabilityBefore: { type: number }
+        liabilityAfter: { type: number }
+        assetAdjustment: { type: number }
+        accruedInterest: { type: number }
+        gainLoss: { type: number }
+        cash: { type: number }
+        assetBefore: { type: number }
+        assetAfter: { type: number }
+        proposedTreatment: { type: string }
+        beforeMaturity: { type: string }
+        afterMaturity: { type: string }
+        lines:
+          type: array
+          items:
+            type: object
+            required: [account, debit, credit]
+            properties:
+              account: { type: string }
+              debit: { type: number }
+              credit: { type: number }
     AuthMe:
       type: object
       required: [tenantId, objectId, firmId, role]
@@ -1420,6 +1754,20 @@ components:
     Loan:
       type: object
       properties:
+        assetPolicyAdoptions:
+          type: [array, "null"]
+          items: { $ref: "#/components/schemas/AssetPolicyAdoption" }
+        agreementNumber:
+          type: [string, "null"]
+          maxLength: 255
+        fileReference:
+          type: [string, "null"]
+          maxLength: 255
+          description: Supporting-document location in the engagement file.
+        leaseChanges:
+          type: array
+          items: { $ref: "#/components/schemas/LeaseChange" }
+        leaseChangeVersion: { type: integer }
         id:
           type: string
         fileId:
@@ -1720,6 +2068,13 @@ components:
     CreateLoan:
       type: object
       properties:
+        agreementNumber:
+          type: [string, "null"]
+          maxLength: 255
+        fileReference:
+          type: [string, "null"]
+          maxLength: 255
+          description: Supporting-document location in the engagement file.
         initialEvents:
           type: array
           description: Optional complete initial principal-event timeline, saved atomically with the first contractual revision.
@@ -1972,6 +2327,13 @@ components:
     UpdateLoan:
       type: object
       properties:
+        agreementNumber:
+          type: [string, "null"]
+          maxLength: 255
+        fileReference:
+          type: [string, "null"]
+          maxLength: 255
+          description: Supporting-document location in the engagement file. Send null to clear.
         name:
           type: string
         description:
@@ -2613,6 +2975,9 @@ components:
     ImportedLoanFields:
       type: object
       properties:
+        agreementNumber:
+          type: [string, "null"]
+          maxLength: 255
         termMonths: { type: ["number", "null"] }
         amortizationMonths: { type: ["number", "null"] }
         termQuote: { type: ["string", "null"] }
@@ -2713,6 +3078,9 @@ components:
     ImportedLeaseFields:
       type: object
       properties:
+        agreementNumber:
+          type: [string, "null"]
+          maxLength: 255
         termQuote: { type: ["string", "null"] }
         durationWarnings:
           type: array

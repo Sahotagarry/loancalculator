@@ -23,7 +23,8 @@ export interface ScheduleRow {
   totalInterest: number;
   balance: number;
   isInterestOnly: boolean;
-  rowType?: "scheduled_payment" | "principal_event" | "accrued_interest_settlement";
+  rowType?: import("@workspace/amortization").AmortizationRow["rowType"];
+  liabilityAdjustment?: number;
   eventOrdering?: "before_scheduled_payment" | "after_scheduled_payment";
   eventSequence?: number;
   eventTreatment?: "keep_payment" | "keep_maturity";
@@ -38,6 +39,8 @@ export interface YearlyTotal {
   interest: number;
   opening?: number;
   closing?: number;
+  liabilityAdjustment?: number;
+  cashPaid?: number;
 }
 
 export interface LoanExportMeta {

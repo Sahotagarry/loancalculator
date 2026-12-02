@@ -1,10 +1,18 @@
 import { isAfter, addMonths, subDays, parseISO, format } from "date-fns";
-import { calculateAmortization, calculateFairValueSchedule, calculateProspectiveModificationSchedule, isValidFvRate, type AmortizationRow, type Frequency, type PrincipalPaymentEvent, type RateResetEvent } from "@workspace/amortization";
+import { depreciationSchedule, depreciationIssues, selectedAssetPolicy, type AssetPolicyAdoption, type DepreciationPolicy, calculateAmortization, calculateFairValueSchedule, calculateProspectiveModificationSchedule, isValidFvRate, type AmortizationRow, type Frequency, type PrincipalPaymentEvent, type RateResetEvent } from "@workspace/amortization";
 import { calculateStraightLineLease, buildYearlyStraightLine, buildOperatingLeasePayments } from "./straight-line";
 import { getFiscalYear, getFyEndParts } from "./fiscal";
-import { calculateLeaseSchedule, leaseScheduleSupportIssue, lesseeEndingAmount, type LeaseEndingTerms } from "@workspace/amortization";
+import { currentDebtPortion } from "./debt-classification";
+import { applyLeaseChanges, leaseChangedAssetSchedule, calculateLeaseSchedule, leaseScheduleSupportIssue, lesseeEndingAmount, type LeaseChange, type LeaseChangeImpact, type LeaseEndingTerms } from "@workspace/amortization";
 
 export interface BookedScheduleInput {
+  fiscalYearEnd?: string | null;
+  assetPolicyAdoptions?: AssetPolicyAdoption[] | null;
+  leaseChanges?: LeaseChange[] | null;
+  assetCost?: number | string | null;
+  assetUsefulLife?: number | null;
+  transferOfOwnership?: boolean | null;
+  bargainPurchaseOption?: boolean | null;
   leaseEndingTerms?: Record<string, unknown> | LeaseEndingTerms | null;
   principal: number | string;
   downPayment?: number | string | null;
@@ -437,6 +445,37 @@ export const PROSPECTIVE_EIR_EVIDENCE_WARNING =
  * together in annual reports.
  */
 export function calculateBookedSchedule(loan: BookedScheduleInput): BookedScheduleResult {
+  const original = calculateOriginalBookedSchedule(loan);
+  if (!loan.isCapitalLease || !loan.leaseChanges?.length) return original;
+  return { ...original, ...applyLeaseChanges(loan, original) };
+}
+
+/** These entries are computed, never saved separately from their confirmed evidence. */
+export function capitalLeaseChangeImpacts(loan: BookedScheduleInput): LeaseChangeImpact[] {
+  if (!loan.leaseChanges?.length) return [];
+  return (calculateBookedSchedule(loan).evidenceMetadata?.leaseChangeImpacts ?? []) as LeaseChangeImpact[];
+}
+
+export function capitalLeaseAssetRows(loan: BookedScheduleInput, fyMonth: number, fyDay: number) {
+  const context = { ...loan, assetPolicyAdoptions: loan.assetPolicyAdoptions?.filter(p => p.effectiveYearEnd <= (loan.fiscalYearEnd ?? "9999-12-31")) };
+  return leaseChangedAssetSchedule(context, capitalLeaseChangeImpacts(context), fyMonth, fyDay);
+}
+
+/** Reporting scope only: neither a nil obligation nor maturity proves a buyout or security release. */
+export function effectiveLeaseBuyout(
+  loan: Pick<Partial<BookedScheduleInput>, "isCapitalLease" | "leaseChanges" | "predecessorAgreement" | "modificationAssessment" | "modificationEffectiveDate">,
+  yearEnd: string,
+): LeaseChange | null {
+  if (loan.predecessorAgreement && loan.modificationAssessment?.status === "confirmed" &&
+      loan.modificationEffectiveDate && yearEnd < loan.modificationEffectiveDate) {
+    return effectiveLeaseBuyout(loan.predecessorAgreement, yearEnd);
+  }
+  if (!loan.isCapitalLease) return null;
+  return loan.leaseChanges?.find(c => c.kind === "buyout" && !!c.confirmedAt &&
+    (c.ownership === "owned" || c.ownership === "returned") && c.effectiveDate <= yearEnd) ?? null;
+}
+
+function calculateOriginalBookedSchedule(loan: BookedScheduleInput): BookedScheduleResult {
   const successor = calculateStandaloneBookedSchedule(loan);
   const predecessor = loan.predecessorAgreement;
   const effective = dateOrUndefined(loan.modificationEffectiveDate);
@@ -453,7 +492,7 @@ export function calculateBookedSchedule(loan: BookedScheduleInput): BookedSchedu
     return successor;
   }
 
-  const prior = calculateStandaloneBookedSchedule(predecessor);
+  const prior = calculateBookedSchedule(predecessor);
   const quantitative = loan.modificationAssessment.evidence.quantitativeTest;
   const successorOwnsEffectiveDate =
     loan.modificationAssessment.conclusion.accountingTreatment !== "new_lease" &&
@@ -988,6 +1027,7 @@ export interface LoanSummary {
   yearlyPrincipal: YearlyBreakdown[];
   yearlyInterest: { fiscalYear: number; amount: number }[];
   principalRepaidCurrentFY: number;
+  interestPaidCurrentFY: number;
   isCapitalLease: boolean;
   isOperatingLease: boolean;
   // Combined net book value of the pledged collateral at the reporting year end
@@ -1100,6 +1140,7 @@ const SECURITY_CLAUSE_PHRASES: Record<string, string> = {
 };
 
 export interface CollateralFields {
+  assetPolicyAdoptions?: AssetPolicyAdoption[] | null;
   collateralType?: string | null;
   collateralDescription?: string | null;
   collateralDepreciableCost?: number | string | null;
@@ -1234,60 +1275,10 @@ export function buildAssetDepreciationSchedule(
   fyEndDay: number
 ): AssetDepreciationRow[] {
   if (!(cost > 0) || !inServiceDate) return [];
-  const inService = parseISO(inServiceDate);
-  if (isNaN(inService.getTime())) return [];
-
-  const salvageFloor = Math.min(Math.max(salvage, 0), cost);
-  const depreciableBase = cost - salvageFloor;
-  if (depreciableBase <= 0) return [];
-
-  const useDeclining = method === "declining_balance";
-  const rate = decliningRatePct / 100;
-  if (useDeclining) {
-    if (!(rate > 0)) return [];
-  } else if (!usefulLifeYears || usefulLifeYears <= 0) {
-    return [];
-  }
-
-  const acqFY = getFiscalYear(inService, fyEndMonth, fyEndDay);
-
-  // Months held during the acquisition fiscal year (acquisition month counts).
-  const acqFyEnd = new Date(acqFY, fyEndMonth, fyEndDay);
-  const monthsHeld = Math.min(
-    12,
-    Math.max(
-      0,
-      (acqFyEnd.getFullYear() - inService.getFullYear()) * 12 +
-        (acqFyEnd.getMonth() - inService.getMonth()) +
-        1
-    )
-  );
-
-  const rows: AssetDepreciationRow[] = [];
-  const MAX_YEARS = 100;
-  let nbv = cost;
-  let accumulated = 0;
-  for (let i = 0; i < MAX_YEARS; i++) {
-    const fy = acqFY + i;
-    const fraction = fy === acqFY ? monthsHeld / 12 : 1;
-    let dep = useDeclining
-      ? nbv * rate * fraction
-      : (depreciableBase / usefulLifeYears!) * fraction;
-    dep = Math.min(dep, nbv - salvageFloor);
-    if (dep < 0) dep = 0;
-    const opening = nbv;
-    nbv -= dep;
-    accumulated += dep;
-    rows.push({
-      fiscalYear: fy,
-      openingNbv: opening,
-      depreciation: dep,
-      accumulated,
-      closingNbv: nbv,
-    });
-    if (nbv - salvageFloor <= 0.005) break;
-  }
-  return rows;
+  return depreciationSchedule(cost, inServiceDate, {
+    method: method as DepreciationPolicy["method"], usefulLifeYears: usefulLifeYears ?? null,
+    decliningRate: decliningRatePct, salvage, convention: "months_including_in_service",
+  }, fyEndMonth, fyEndDay, true);
 }
 
 /**
@@ -1303,6 +1294,14 @@ export function computeCollateralNbv(
 ): number | null {
   const type = c.collateralType;
   if (!type) return null;
+  const adopted = selectedAssetPolicy(c.assetPolicyAdoptions, format(reportYearEnd, "yyyy-MM-dd"));
+  if (adopted) {
+    if (type === "land") return adopted.landCost;
+    const rows = depreciationSchedule(adopted.cost, adopted.inServiceDate, adopted, fyEndMonth, fyEndDay);
+    if (!rows.length) return null;
+    const fy = getFiscalYear(reportYearEnd, fyEndMonth, fyEndDay);
+    return (rows.filter(r => r.fiscalYear <= fy).at(-1)?.closingNbv ?? adopted.cost) + (type === "land_and_building" ? adopted.landCost : 0);
+  }
 
   const land = c.collateralLandCost != null ? Number(c.collateralLandCost) : 0;
   const depCost =
@@ -1313,27 +1312,19 @@ export function computeCollateralNbv(
   const rate = c.collateralDecliningRate != null ? Number(c.collateralDecliningRate) : 0;
 
   if (type === "land") {
-    const value = land > 0 ? land : depCost;
-    return value > 0 ? value : null;
+    return c.collateralLandCost != null && Number.isFinite(land) && land >= 0 ? land : null;
   }
+  if (!["equipment", "building", "land_and_building"].includes(type)) return null;
+  if (c.collateralDepreciableCost == null || (type === "land_and_building" && c.collateralLandCost == null)) return null;
+  const policy: DepreciationPolicy = { method: c.collateralMethod as DepreciationPolicy["method"], usefulLifeYears: life, decliningRate: rate, salvage, convention: "months_including_in_service" };
+  if (depreciationIssues(depCost, c.collateralInServiceDate ?? null, policy).length || !Number.isFinite(land) || land < 0) return null;
 
-  const depNbv =
-    depCost > 0
-      ? depreciableNbv(
-          depCost,
-          c.collateralInServiceDate,
-          c.collateralMethod,
-          life,
-          rate,
-          salvage,
-          reportYearEnd,
-          fyEndMonth,
-          fyEndDay
-        )
-      : 0;
+  const rows = depreciationSchedule(depCost, c.collateralInServiceDate!, policy, fyEndMonth, fyEndDay, true);
+  const fy = getFiscalYear(reportYearEnd, fyEndMonth, fyEndDay);
+  const depNbv = rows.filter(r => r.fiscalYear <= fy).at(-1)?.closingNbv ?? depCost;
   const landComponent = type === "land_and_building" ? land : 0;
   const total = depNbv + landComponent;
-  return total > 0 ? total : null;
+  return total;
 }
 
 /**
@@ -1398,6 +1389,13 @@ function buildSecurityText(
 
 export function buildLoanSummary(
   loan: {
+    fiscalYearEnd?: string | null;
+    assetPolicyAdoptions?: AssetPolicyAdoption[] | null;
+    leaseChanges?: LeaseChange[] | null;
+    assetCost?: number | string | null;
+    assetUsefulLife?: number | null;
+    transferOfOwnership?: boolean | null;
+    bargainPurchaseOption?: boolean | null;
     id: string;
     name: string;
     leaseEndingTerms?: Record<string, unknown> | LeaseEndingTerms | null;
@@ -1470,6 +1468,7 @@ export function buildLoanSummary(
   reportYearEnd: Date,
   fyEndDate: string
 ): LoanSummary | CapitalLeaseSummary | OperatingLeaseSummary | null {
+  if (loan.leaseChanges?.length) loan = { ...loan, leaseChanges: loan.leaseChanges.filter(c => c.effectiveDate <= fyEndDate) };
   if (loan.leaseEndingTerms && loan.leaseEndingTerms.status !== "reviewed") return null;
   if (loan.leaseEndingTerms && leaseScheduleSupportIssue(loan)) return null;
   if (!loan.startDate || !fyEndDate) return null;
@@ -1713,9 +1712,6 @@ export function buildLoanSummary(
   // startDate is guaranteed non-null by the guard at the top of this function.
   const result = calculateBookedSchedule({ ...loan, startDate: loan.startDate! });
 
-  const currentPeriodEnd = new Date(reportYearEnd);
-  currentPeriodEnd.setFullYear(currentPeriodEnd.getFullYear() + 1);
-
   const balanceAtYearEnd =
     result.schedule
       .filter((row) => !isAfter(row.date, reportYearEnd))
@@ -1730,20 +1726,7 @@ export function buildLoanSummary(
   const residualBalloon =
     lastRow && isAfter(lastRow.date, reportYearEnd) ? lastRow.balance : 0;
 
-  let currentPortion = result.schedule
-    .filter((row) => isAfter(row.date, reportYearEnd) && !isAfter(row.date, currentPeriodEnd))
-    .reduce((sum, row) => sum + row.principal, 0);
-  // If the loan matures within the next fiscal year, the residual balloon is due
-  // within one year and belongs in the current portion.
-  if (residualBalloon > 0.01 && lastRow && !isAfter(lastRow.date, currentPeriodEnd)) {
-    currentPortion += residualBalloon;
-  }
-  // Explicit endings remain unpaid in this model until separate settlement
-  // evidence exists. A passed due date makes the retained liability current,
-  // not long-term and not zero.
-  if (loan.leaseEndingTerms && lastRow && !isAfter(lastRow.date, reportYearEnd) && lastRow.balance > 0.01) {
-    currentPortion = balanceAtYearEnd;
-  }
+  let currentPortion = currentDebtPortion(result.schedule, reportYearEnd, balanceAtYearEnd);
 
   let longTermPortion = Math.max(0, balanceAtYearEnd - currentPortion);
 
@@ -1769,8 +1752,9 @@ export function buildLoanSummary(
       ? "weekly blended"
       : "monthly blended";
 
-  const maturityDate = computeMaturityDate(loan.startDate, loan.termYears, loan.termMonths);
-  const regularPayment = getFirstRegularPayment(result.schedule);
+  const maturityDate = loan.leaseChanges?.length && result.schedule.length
+    ? result.schedule.at(-1)!.date : computeMaturityDate(loan.startDate, loan.termYears, loan.termMonths);
+  const regularPayment = loan.leaseChanges?.length ? result.monthlyPayment : getFirstRegularPayment(result.schedule);
 
   const rateText =
     interestRate === 0
@@ -1780,12 +1764,13 @@ export function buildLoanSummary(
   const cp = loan.counterparty?.trim() || null;
   const paymentText = `${regularPayment.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const collateralNbv = computeCollateralNbv(loan, reportYearEnd, fyEndMonth, fyEndDay);
+  const buyout = effectiveLeaseBuyout(loan, format(reportYearEnd, "yyyy-MM-dd"));
   const securityText = buildSecurityText(
     loan.securityClauses ?? [],
     loan.collateralType,
     loan.collateralDescription,
     collateralNbv,
-    isCapital
+    isCapital && !buyout
   );
   const leadIn = isCapital
     ? `Capital lease ${cp ? `with ${cp} ` : ""}bearing ${rateText}, repayable in ${freqWord} payments of $${paymentText}`
@@ -1795,22 +1780,32 @@ export function buildLoanSummary(
       ? ` This agreement is a new lease commencing under ASPE 3065 effective ${loan.modificationEffectiveDate}; any predecessor lease is terminated or derecognized at that date and this lease is reported thereafter.`
       : ` This agreement replaces its linked predecessor effective ${loan.modificationEffectiveDate} and is accounted for as a ${loan.modificationAssessment.conclusion.accountingTreatment}; predecessor activity is retained through the effective date and successor activity thereafter.`
     : "";
+  const changeDisclosure = ((result.evidenceMetadata?.leaseChangeImpacts ?? []) as LeaseChangeImpact[])
+    .filter(i => i.change.effectiveDate <= format(reportYearEnd, "yyyy-MM-dd")).map(({ change: c, principalPaid, interestPaid }) =>
+      ` Confirmed ${c.kind} effective ${c.effectiveDate}: ${c.rationale} Source: ${c.sourceReference}. ${c.kind === "buyout" ? `Actual settlement principal $${principalPaid.toFixed(2)}, interest $${interestPaid.toFixed(2)}, fees $${c.fees.toFixed(2)}, tax $${c.tax.toFixed(2)} (${c.taxTreatment}); asset ${c.ownership}. This is separate from the original ending option or guarantee.` : "Unchanged original terms remain in force; revised remaining payments apply prospectively."}`).join("");
   const endingDisclosure = loan.leaseEndingTerms
     ? ` Ending arrangement: ${String(loan.leaseEndingTerms.kind).replaceAll("_", " ")}; supported value $${Number(loan.leaseEndingTerms.amount ?? 0).toFixed(2)}, settlement month ${loan.leaseEndingTerms.settlementMonth}. ${loan.leaseEndingTerms.kind === "guaranteed_residual" ? "Return/sale shortfall guarantee; not an assumed purchase." : ""}`
     : "";
-  const narrative = `${leadIn}. The ${isCapital ? "lease" : "loan"} matures on ${formatDate(maturityDate)}${securityText}${transitionDisclosure}${endingDisclosure}`;
+  const assetScopeDisclosure = buyout
+    ? ` No asset NBV is included in leased-asset reporting from ${buyout.effectiveDate}.${buyout.ownership === "owned" ? " The retained asset remains in owned-asset depreciation support." : ""} Settlement does not establish a release of any recorded security.`
+    : "";
+  const narrative = `${leadIn}. The ${isCapital ? "lease" : "loan"} matures on ${formatDate(maturityDate)}${securityText}${transitionDisclosure}${endingDisclosure}${changeDisclosure}${assetScopeDisclosure}`;
 
   // Year-by-year principal repayments (future years only, for the repayment-terms disclosure)
   // and principal repaid during the current reporting fiscal year (for the cash flow statement).
   const reportFY = getFiscalYear(reportYearEnd, fyEndMonth, fyEndDay);
   const principalYearlyMap = new Map<number, number>();
   let principalRepaidCurrentFY = 0;
+  let interestPaidCurrentFY = 0;
   for (const row of result.schedule) {
     const rowFY = getFiscalYear(row.date, fyEndMonth, fyEndDay);
     if (isAfter(row.date, reportYearEnd)) {
       principalYearlyMap.set(rowFY, (principalYearlyMap.get(rowFY) ?? 0) + row.principal);
     } else if (rowFY === reportFY) {
       principalRepaidCurrentFY += row.principal;
+      if (row.payment > 0 && !row.isGrace) {
+        interestPaidCurrentFY += row.payment - Math.max(0, Math.min(row.payment, row.principal));
+      }
     }
   }
   // Recognize the residual balloon as principal due in the maturity fiscal year.
@@ -1914,6 +1909,7 @@ export function buildLoanSummary(
       impliedInterest: Math.max(0, impliedInterest),
       obligations,
       principalRepaidCurrentFY,
+      interestPaidCurrentFY,
       isCapitalLease: true,
       isOperatingLease: false,
       collateralNbv,
@@ -1938,6 +1934,7 @@ export function buildLoanSummary(
     yearlyPrincipal,
     yearlyInterest,
     principalRepaidCurrentFY,
+    interestPaidCurrentFY,
     isCapitalLease: false,
     isOperatingLease: false,
     collateralNbv,
@@ -2226,7 +2223,7 @@ export function buildFileSummary(
       // Principal + interest cash for current year
       totalPrincipalRepaid += cl.principalRepaidCurrentFY;
       totalCapitalLeasePrincipalRepaid += cl.principalRepaidCurrentFY;
-      totalInterestPaid += interestAmount;
+      totalInterestPaid += cl.interestPaidCurrentFY;
     } else {
       // Regular loan
       const l = summary as LoanSummary;
@@ -2240,7 +2237,7 @@ export function buildFileSummary(
       // Principal + interest cash for current year
       totalPrincipalRepaid += l.principalRepaidCurrentFY;
       totalLoanPrincipalRepaid += l.principalRepaidCurrentFY;
-      totalInterestPaid += interestAmount;
+      totalInterestPaid += l.interestPaidCurrentFY;
       // Loan proceeds: principal received if the loan originated during the reporting fiscal year
       const loanStart = parseISO(loan.startDate);
       if (isAfter(loanStart, fyWindowStart) && !isAfter(loanStart, reportYearEnd)) {

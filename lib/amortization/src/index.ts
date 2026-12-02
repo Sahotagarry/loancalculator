@@ -1,3 +1,5 @@
+export * from "./depreciation";
+export * from "./lease-changes";
 import { addMonths, getMonth, addDays } from "date-fns";
 import { accrualYears, isDaily, regularRate, type InterestMethod } from "./interest-method";
 export * from "./interest-method";
@@ -17,7 +19,9 @@ export interface AmortizationRow {
   /** True while the loan is in a payment grace period (no payment due). */
   isGrace?: boolean;
   /** Scheduled rows remain the default; event rows are principal-only cash flows. */
-  rowType?: "scheduled_payment" | "principal_event" | "accrued_interest_settlement";
+  rowType?: "scheduled_payment" | "principal_event" | "accrued_interest_settlement" | "lease_change" | "lease_buyout";
+  liabilityAdjustment?: number;
+  leaseChangeId?: string;
   eventId?: string;
   eventOrdering?: PrincipalEventOrdering;
   eventSequence?: number;

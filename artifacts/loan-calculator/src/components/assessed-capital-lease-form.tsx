@@ -6,6 +6,8 @@ import { Label } from "./ui/label";
 import { CounterpartyCombobox } from "./counterparty-combobox";
 import { formatCurrency } from "@/lib/format";
 import { leaseEndingSummary } from "./lease-opening-summary";
+import { FileReferenceField } from "./file-reference-field";
+import { AgreementNumberField } from "./agreement-number-field";
 
 /** Creation after assessment: identify the agreement, do not re-enter its approved calculation. */
 export function AssessedCapitalLeaseForm({ form, setForm, onReview }: {
@@ -18,6 +20,8 @@ export function AssessedCapitalLeaseForm({ form, setForm, onReview }: {
       <CounterpartyCombobox id="assessed-lease-lessor" value={form.counterparty} onChange={counterparty => setForm(p => ({ ...p, counterparty }))} /></div>
     <div className="space-y-1"><Label htmlFor="assessed-lease-description">Description (optional)</Label>
       <Input id="assessed-lease-description" value={form.description} onChange={e => setForm(p => ({ ...p, description: e.target.value }))} /></div>
+    <AgreementNumberField value={form.agreementNumber} onChange={agreementNumber => setForm(p => ({ ...p, agreementNumber }))} />
+    <FileReferenceField value={form.fileReference} onChange={fileReference => setForm(p => ({ ...p, fileReference }))} />
     <section className="rounded-lg border p-3 space-y-3 text-sm" aria-label="Calculation carried forward from assessment">
       <p className="font-semibold">Calculation carried forward from assessment</p>
       <dl className="grid grid-cols-2 gap-3">

@@ -68,8 +68,11 @@ describe("direct resource authorization", () => {
   });
 
   const directPaths = [
+    "/files/file-x/reconciliation", "/files/file-x/reconciliation/confirm",
+    "/clients/client-x/depreciation-policies", "/loans/loan-x/asset-policy",
     "/clients/client-x", "/files/file-x", "/loans/loan-x",
     "/loans/loan-x/rate-timeline", "/loans/loan-x/rate-overrides",
+    "/loans/loan-x/lease-changes", "/loans/loan-x/lease-changes/preview", "/loans/loan-x/lease-changes/confirm",
     "/loans/loan-x/rate-restores", "/master-agreements/master-x",
     "/trash/client/client-x/restore", "/trash/file/file-x/restore",
     "/trash/loan/loan-x/restore",

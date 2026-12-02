@@ -543,6 +543,7 @@ router.post("/files/:id/rollforward", async (req, res): Promise<void> => {
           fileId: createdFile.id,
           fiscalYearEnd: newFiscalYearEnd,
           rolledFromId: id,
+          leaseChangeDraft: null,
           // Documents are owned by their original Year-End File. Do not copy
           // an opaque handle into a different file without cloning its bytes
           // and ownership record.

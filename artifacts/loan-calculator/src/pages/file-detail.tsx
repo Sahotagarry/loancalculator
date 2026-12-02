@@ -50,6 +50,8 @@ import {
 import ConfirmDialog from "@/components/confirm-dialog";
 import { CounterpartyCombobox } from "@/components/counterparty-combobox";
 import { LoanFormFields, validateLoanForm, deriveFirstPaymentDate, type LoanFormState, type LoanFormMode } from "@/components/loan-form-fields";
+import { AgreementNumberField } from "@/components/agreement-number-field";
+import { FileReferenceField } from "@/components/file-reference-field";
 import { ArrowLeft, ArrowRight, Plus, Trash2, Calculator, FileSpreadsheet, Calendar, Pencil, CheckCircle2, XCircle, ShieldCheck, AlertTriangle, FileText, Landmark, Receipt, Wallet, CalendarPlus, LayoutGrid, Table as TableIcon, ChevronDown, Search, Layers } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/page-header";
@@ -62,6 +64,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { runFileDiagnostics } from "@/lib/diagnostics";
 import { FindingsList } from "@/components/review-findings";
 import { formatCurrency } from "@/lib/format";
+import { currentDebtPortion } from "@/lib/debt-classification";
 import { notifyExcelError } from "@/lib/excel-download-error";
 import { toast } from "@/hooks/use-toast";
 import { getErrorMessage } from "@/lib/errors";
@@ -92,6 +95,7 @@ import { downloadPresentationDisclosureDocx, downloadPresentationDisclosurePdf }
 
 import { LeaseSaveStatus } from "@/components/lease-save-status";
 import { LeaseCalculationAvailability } from "@/components/lease-calculation-availability";
+import { reconciliationForExport } from "@/lib/reconciliation-export";
 
 function groupByCounterparty<T extends { counterparty: string | null }>(
   items: T[],
@@ -325,6 +329,8 @@ export default function FileDetail() {
     setForm({
       name: loan.name,
       description: loan.description ?? "",
+      fileReference: loan.fileReference ?? "",
+      agreementNumber: loan.agreementNumber ?? "",
       counterparty: loan.counterparty ?? null,
       isCapitalLease: loan.isCapitalLease,
       principal: Number(loan.principal),
@@ -394,7 +400,9 @@ export default function FileDetail() {
     setCreateOpen(true);
   };
 
-  const [importedLeaseMeta, setImportedLeaseMeta] = useState<{ name: string; lessor: string | null; startDate: string } | null>(null);
+  const [importedLeaseMeta, setImportedLeaseMeta] = useState<{ name: string; lessor: string | null; startDate: string; agreementNumber?: string | null } | null>(null);
+  const [operatingAgreementNumber, setOperatingAgreementNumber] = useState("");
+  const [operatingFileReference, setOperatingFileReference] = useState("");
 
   const handleImportedLoan = (result: DocumentImportResult, events: ConfirmedImportEvent[] = []) => {
     const f = result.loan;
@@ -408,6 +416,7 @@ export default function FileDetail() {
     setForm({
       ...makeBlankLoanForm(),
       name: f?.name ?? "",
+      agreementNumber: f?.agreementNumber ?? "",
       description: f?.securityDescription ?? "",
       counterparty: f?.lender ?? null,
       principal: f?.principal ?? 0,
@@ -519,6 +528,7 @@ export default function FileDetail() {
     );
     setImportedLeaseMeta({
       name: f?.name ?? "",
+      agreementNumber: f?.agreementNumber,
       lessor: f?.lessor ?? null,
       startDate: f?.startDate || (f?.leaseEndingTerms as { commencement?: { date?: string } } | undefined)?.commencement?.date || "",
     });
@@ -526,6 +536,15 @@ export default function FileDetail() {
     setImportedEstimates(f?.estimates ?? null);
     setImportedPercentageRent(f?.percentageRentNote ?? null);
     setAssessmentOpen(true);
+  };
+
+  const reportingMaturity = (loan: any): Date => {
+    const changes = loan.leaseChanges?.filter((c: { effectiveDate: string }) => c.effectiveDate <= (file?.fiscalYearEnd ?? ""));
+    if (loan.isCapitalLease && changes?.length) {
+      return calculateBookedSchedule({ ...loan, leaseChanges: changes }).schedule.at(-1)?.date
+        ?? computeMaturityDate(loan.startDate, loan.termYears, loan.termMonths);
+    }
+    return computeMaturityDate(loan.startDate, loan.termYears, loan.termMonths);
   };
 
   const getStatusBadges = (loan: any): { label: string; cls: string; tooltip: string }[] => {
@@ -537,7 +556,7 @@ export default function FileDetail() {
     const fye = parseISO(file.fiscalYearEnd);
     const windowEnd = addYears(fye, 1);
     const isOperatingLease = isOperatingLeaseLoan(loan);
-    const maturity = computeMaturityDate(loan.startDate, loan.termYears, loan.termMonths);
+    const maturity = reportingMaturity(loan);
     if (isNaN(maturity.getTime())) return badges;
 
     if (isOperatingLease) {
@@ -551,6 +570,10 @@ export default function FileDetail() {
 
     if (loan.covenantViolation) {
       badges.push({ label: "Covenant Violation", cls: "text-red-700 bg-red-100", tooltip: "A financial covenant has been violated — the counterparty can demand repayment, so the entire obligation is classified as current" });
+    }
+    if (loan.leaseChanges?.some((c: { kind: string; effectiveDate: string }) => c.kind === "buyout" && c.effectiveDate <= file.fiscalYearEnd)) {
+      badges.push({ label: "Settled", cls: "text-slate-600 bg-slate-100", tooltip: `Actual lease buyout recorded ${format(maturity, "MMM d, yyyy")}; no future lease obligation remains` });
+      return badges;
     }
     if (!isAfter(maturity, fye)) {
       badges.push({ label: "Matured", cls: "text-slate-600 bg-slate-100", tooltip: `Fully matured ${format(maturity, "MMM d, yyyy")}, on or before this fiscal year end` });
@@ -573,7 +596,7 @@ export default function FileDetail() {
 
   const isMaturedLoan = (loan: any): boolean => {
     if (!file?.fiscalYearEnd || !loan.startDate) return false;
-    const maturity = computeMaturityDate(loan.startDate, loan.termYears, loan.termMonths);
+    const maturity = reportingMaturity(loan);
     if (isNaN(maturity.getTime())) return false;
     return !isAfter(maturity, parseISO(file.fiscalYearEnd));
   };
@@ -791,6 +814,7 @@ export default function FileDetail() {
                       : undefined,
                   isCapitalLease: false,
                   principal: f.principal ?? 0,
+                  agreementNumber: f.agreementNumber ?? null,
                   downPayment: f.downPayment ?? 0,
                   interestRate: f.interestRate ?? 0,
                    rateType: f.primeSpread != null ? "prime_linked" : "fixed",
@@ -1003,7 +1027,7 @@ export default function FileDetail() {
     const fvFlagged = loans.filter((l) => l.fvDecision != null).length;
     const maturingSoon = debtItems.filter((l) => {
       if (!l.startDate) return false;
-      const maturity = computeMaturityDate(l.startDate, l.termYears, l.termMonths);
+      const maturity = reportingMaturity(l);
       if (isNaN(maturity.getTime())) return false;
       // Maturing within the 12 months following the fiscal year end.
       return isAfter(maturity, fye) && !isAfter(maturity, windowEnd);
@@ -1043,6 +1067,10 @@ export default function FileDetail() {
         }
         actions={
           <div className="flex flex-wrap items-center justify-start gap-2">
+            <Link href={`/client/${clientId}/file/${fileId}/reconciliation`} data-testid="link-reconciliation" className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium hover:bg-accent">
+              <Layers className="h-4 w-4" aria-hidden="true" />
+              Lead Sheet Reconciliation
+            </Link>
             <DropdownMenu>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -1091,7 +1119,7 @@ export default function FileDetail() {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="outline" size="sm" className="gap-2" disabled={!loans || loans.length === 0 || !reportingTransitionsReady || loans.some(loan => loan.leaseEndingTerms && (loan.leaseEndingTerms.status !== "reviewed" || leaseScheduleSupportIssue(loan)))}>
+                    <Button variant="outline" size="sm" className="gap-2" disabled={!loans || (loans.length === 0 && !priorLoans?.length) || !reportingTransitionsReady || loans.some(loan => loan.leaseEndingTerms && (loan.leaseEndingTerms.status !== "reviewed" || leaseScheduleSupportIssue(loan)))}>
                       <FileSpreadsheet className="h-4 w-4" />
                       Supporting Workpapers
                       <ChevronDown className="h-3.5 w-3.5" />
@@ -1102,28 +1130,44 @@ export default function FileDetail() {
               </Tooltip>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem
-                  onClick={() => {
-                    if (!file || !loans || loans.length === 0) return;
+                  onClick={async () => {
+                    if (!file || !loans) return;
+                    try {
+                    const reconciliation = await reconciliationForExport(fileId, loans, file.fiscalYearEnd);
                     exportFileWorkpapersXlsx({
+                      reconciliation,
                       clientName: client?.name ?? "Client",
                       fiscalYearEnd: file.fiscalYearEnd,
                        loans: reportingLoans,
                       masters,
+                      priorYearRequired: !!priorFileId,
+                      priorYear: priorFile && priorLoans && priorReportingTransitionsReady && !priorLoansError
+                        ? { fiscalYearEnd: priorFile.fiscalYearEnd, loans: hydratedPriorLoans }
+                        : undefined,
                     }).catch(notifyExcelError);
+                    } catch (e) { notifyExcelError(e); }
                   }}
                 >
                   <FileSpreadsheet className="h-4 w-4 mr-2" />
                   Excel (.xlsx)
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  onClick={() => {
+                  onClick={async () => {
                     if (!file || !loans || loans.length === 0) return;
+                    try {
+                    const reconciliation = await reconciliationForExport(fileId, loans, file.fiscalYearEnd);
                     exportFileWorkpapersPdf({
+                      reconciliation,
                       clientName: client?.name ?? "Client",
                       fiscalYearEnd: file.fiscalYearEnd,
                        loans: reportingLoans,
                       masters,
+                      priorYearRequired: !!priorFileId,
+                      priorYear: priorFile && priorLoans && priorReportingTransitionsReady && !priorLoansError
+                        ? { fiscalYearEnd: priorFile.fiscalYearEnd, loans: hydratedPriorLoans }
+                        : undefined,
                     });
+                    } catch (e) { toast({ title: "Workpaper export failed", description: getErrorMessage(e), variant: "destructive" }); }
                   }}
                 >
                   <FileText className="h-4 w-4 mr-2" />
@@ -1733,7 +1777,7 @@ export default function FileDetail() {
                 };
                 const maturityOf = (loan: any): number => {
                   if (!loan.startDate) return Number.MAX_SAFE_INTEGER;
-                  const maturity = computeMaturityDate(loan.startDate, loan.termYears, loan.termMonths);
+                  const maturity = reportingMaturity(loan);
                   return isNaN(maturity.getTime()) ? Number.MAX_SAFE_INTEGER : maturity.getTime();
                 };
                 const sortItems = (items: any[]): any[] => {
@@ -1857,12 +1901,8 @@ export default function FileDetail() {
                           return <LeaseCalculationAvailability unavailable />;
                         }
                         const reportYearEnd = parseISO(loan.fiscalYearEnd ?? file?.fiscalYearEnd ?? format(new Date(), "yyyy-MM-dd"));
-                        const currentPeriodEnd = new Date(reportYearEnd);
-                        currentPeriodEnd.setFullYear(currentPeriodEnd.getFullYear() + 1);
                         const balanceAtYearEnd = result.schedule.filter((row) => !isAfter(row.date, reportYearEnd)).slice(-1)[0]?.balance ?? (Number(loan.principal) - Number(loan.downPayment ?? 0));
-                        const scheduledCurrent = result.schedule
-                          .filter((row) => isAfter(row.date, reportYearEnd) && !isAfter(row.date, currentPeriodEnd))
-                          .reduce((sum, row) => sum + row.principal, 0);
+                        const scheduledCurrent = currentDebtPortion(result.schedule, reportYearEnd, balanceAtYearEnd);
                         const scheduledLongTerm = Math.max(0, balanceAtYearEnd - scheduledCurrent);
                         const hasViolation = !!loan.covenantViolation;
                         const currentPortion = hasViolation ? balanceAtYearEnd : scheduledCurrent;
@@ -1905,12 +1945,8 @@ export default function FileDetail() {
                   const effectiveRate = effectiveLoanRate(loan);
                   const result = calculateBookedSchedule(withPredecessor(loan) as any);
                   const reportYearEnd = parseISO(loan.fiscalYearEnd ?? file?.fiscalYearEnd ?? format(new Date(), "yyyy-MM-dd"));
-                  const currentPeriodEnd = new Date(reportYearEnd);
-                  currentPeriodEnd.setFullYear(currentPeriodEnd.getFullYear() + 1);
                   const balanceAtYearEnd = result.schedule.filter((row) => !isAfter(row.date, reportYearEnd)).slice(-1)[0]?.balance ?? (Number(loan.principal) - Number(loan.downPayment ?? 0));
-                  const currentPortion = result.schedule
-                    .filter((row) => isAfter(row.date, reportYearEnd) && !isAfter(row.date, currentPeriodEnd))
-                    .reduce((sum, row) => sum + row.principal, 0);
+                  const currentPortion = currentDebtPortion(result.schedule, reportYearEnd, balanceAtYearEnd);
                   const scheduledLongTerm = Math.max(0, balanceAtYearEnd - currentPortion);
                   const hasViolation = !!loan.covenantViolation;
                   const regularPayment = result.schedule.find((row) => row.principal > 0 && !row.isInterestOnly)?.payment ?? result.monthlyPayment;
@@ -2243,12 +2279,8 @@ export default function FileDetail() {
                   const reportYearEnd = parseISO(loan.fiscalYearEnd ?? file?.fiscalYearEnd ?? format(new Date(), "yyyy-MM-dd"));
                   const priorYearEnd = new Date(reportYearEnd);
                   priorYearEnd.setFullYear(priorYearEnd.getFullYear() - 1);
-                  const nextYearEnd = new Date(reportYearEnd);
-                  nextYearEnd.setFullYear(nextYearEnd.getFullYear() + 1);
                   const outstanding = result.schedule.filter((row) => !isAfter(row.date, reportYearEnd)).slice(-1)[0]?.balance ?? (Number(loan.principal) - Number(loan.downPayment ?? 0));
-                  const currentPortion = result.schedule
-                    .filter((row) => isAfter(row.date, reportYearEnd) && !isAfter(row.date, nextYearEnd))
-                    .reduce((sum, row) => sum + row.principal, 0);
+                  const currentPortion = currentDebtPortion(result.schedule, reportYearEnd, outstanding);
                   const scheduledLongTerm = Math.max(0, outstanding - currentPortion);
                   const hasViolation = !!loan.covenantViolation;
                   const fyRows = result.schedule.filter((row) => isAfter(row.date, priorYearEnd) && !isAfter(row.date, reportYearEnd));
@@ -2868,7 +2900,7 @@ export default function FileDetail() {
             onReviewAssessment={!editingLoanId && formMode === "capital_lease" && assessmentResult?.isCapitalLease ? () => {
               setReviewingFormAssessment(true);
               setImportedAnswers(assessmentAnswersForReview(assessmentResult.answers));
-              setImportedLeaseMeta({ name: form.name, lessor: form.counterparty, startDate: form.startDate });
+              setImportedLeaseMeta({ name: form.name, lessor: form.counterparty, startDate: form.startDate, agreementNumber: form.agreementNumber });
               setAssessmentOpen(true);
             } : undefined} />
           <ModificationAssessment
@@ -2924,6 +2956,8 @@ export default function FileDetail() {
                       data: {
                         name: form.name,
                         description: form.description || undefined,
+                        fileReference: form.fileReference?.trim() || null,
+                        agreementNumber: form.agreementNumber?.trim() || null,
                         counterparty: form.counterparty,
                         isCapitalLease: form.isCapitalLease,
                         principal: form.principal,
@@ -3000,6 +3034,8 @@ export default function FileDetail() {
                       data: {
                         name: form.name,
                         description: form.description || undefined,
+                        fileReference: form.fileReference?.trim() || null,
+                        agreementNumber: form.agreementNumber?.trim() || null,
                         counterparty: form.counterparty,
                         isCapitalLease: form.isCapitalLease,
                         principal: form.principal,
@@ -3211,6 +3247,7 @@ export default function FileDetail() {
               ...makeBlankLoanForm(),
               ...(reviewingFormAssessment ? previous : {}),
               name: reviewingFormAssessment ? previous.name : importedLeaseMeta?.name ?? "",
+              agreementNumber: reviewingFormAssessment ? previous.agreementNumber : importedLeaseMeta?.agreementNumber ?? "",
               description: reviewingFormAssessment ? previous.description : "",
               counterparty: reviewingFormAssessment ? previous.counterparty : importedLeaseMeta?.lessor ?? null,
               isCapitalLease: true,
@@ -3278,6 +3315,8 @@ export default function FileDetail() {
             setOperatingLeaseResult(result);
             setOperatingStartDate(result.answers.leaseEndingTerms?.commencement?.confirmed ? result.answers.leaseEndingTerms.commencement.date : importedLeaseMeta?.startDate ?? "");
             setOperatingCounterparty(importedLeaseMeta?.lessor ?? null);
+            setOperatingAgreementNumber(importedLeaseMeta?.agreementNumber ?? "");
+            setOperatingFileReference("");
             setModification({ predecessorAgreementId: null, modificationEffectiveDate: null, modificationAssessment: null, valid: true });
             setOperatingDialogOpen(true);
           }
@@ -3560,6 +3599,8 @@ export default function FileDetail() {
             );
           })()}
 
+          <AgreementNumberField value={operatingAgreementNumber} onChange={setOperatingAgreementNumber} />
+          <FileReferenceField value={operatingFileReference} onChange={setOperatingFileReference} />
           {operatingLeaseResult && (
             <ModificationAssessment
               key={`operating-${modification.predecessorAgreementId ?? "none"}`}
@@ -3610,6 +3651,8 @@ export default function FileDetail() {
                   data: {
                     name: `${formatAssetType(r.answers.assetType) || "Lease"} — Operating Lease`,
                     description: descParts.join(" "),
+                    agreementNumber: operatingAgreementNumber.trim() || null,
+                    fileReference: operatingFileReference.trim() || null,
                     counterparty: operatingCounterparty,
                     isCapitalLease: false,
                     principal: totalCommitment,

@@ -41,6 +41,11 @@ const loan = {
 } as Loan;
 
 describe("loan contract revision evidence", () => {
+  it("preserves legacy hashes until lease changes are explicitly confirmed", () => {
+    const original = buildContractSnapshot(loan);
+    expect(buildContractSnapshot({ ...loan, leaseChanges: null })).toEqual(original);
+    expect(buildContractSnapshot({ ...loan, leaseChanges: [] })).toEqual(original);
+  });
   it("creates the same hash for equivalent snapshots", () => {
     const snapshot = buildContractSnapshot(loan);
     const reordered = Object.fromEntries(Object.entries(snapshot).reverse());

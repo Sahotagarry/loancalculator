@@ -23,6 +23,7 @@ vi.mock("@workspace/api-client-react", async (original) => {
   return {
     ...actual,
     useGetLoan: (id: string) => ({ data: id === "operating" ? fixture.loan : undefined }),
+    useGetReconciliation: () => ({ data: undefined }),
     useGetFile: () => ({ data: { id: "file", fiscalYearEnd: "2026-12-31" } }),
     useGetClient: () => ({ data: { id: "client", name: "Synthetic client" } }),
     useListLoans: () => ({ data: [fixture.loan] }),

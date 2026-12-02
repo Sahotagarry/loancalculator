@@ -42,6 +42,7 @@ export function buildFieldRows(result: DocumentImportResult): FieldRow[] {
     const f = result.loan;
     return [
       { label: "Loan name", value: fmtText(f?.name) },
+      { label: "Loan/Lease No.", value: fmtText(f?.agreementNumber), optional: true },
       { label: "Lender", value: fmtText(f?.lender) },
       { label: "Principal", value: fmtMoney(f?.principal) },
       { label: "Down payment", value: fmtMoney(f?.downPayment), optional: true },
@@ -86,6 +87,7 @@ export function buildFieldRows(result: DocumentImportResult): FieldRow[] {
     const ending = f?.leaseEndingTerms as LeaseEndingTerms | undefined;
     return [
       { label: "Lease name", value: fmtText(f?.name) },
+      { label: "Loan/Lease No.", value: fmtText(f?.agreementNumber), optional: true },
       { label: "Lessor", value: fmtText(f?.lessor) },
       { label: "Asset", value: fmtText(f?.assetDescription) },
       { label: "Asset type", value: fmtText(f?.assetType ?? null) },

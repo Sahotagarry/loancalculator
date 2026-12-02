@@ -1,3 +1,4 @@
+import { capitalLeaseChangeImpacts, capitalLeaseAssetRows } from "./aspe-utils";
 import { savedLeaseConclusion } from "./lease-assessment-values";
 import { buildFileRepaymentSummaries } from "./file-repayment-summaries";
 import { saveAs } from "file-saver";
@@ -22,6 +23,9 @@ import {
   type FairValueAccountingEntries,
 } from "./aspe-utils";
 import { getFiscalYear, getFyEndParts } from "./fiscal";
+import { assetSupport, withAssetComparative } from "./asset-support";
+import { buildReconciliation, RECONCILIATION_SIGN_CONVENTION, reconciliationDifference } from "./reconciliation";
+import type { Loan, ReconciliationState } from "@workspace/api-client-react";
 
 // Standalone presentation/disclosure exports. Existing lead-sheet and
 // supporting-workpaper exports below remain unchanged.
@@ -47,6 +51,9 @@ export {
    ──────────────────────────────────────────────────────────────── */
 
 export type WorkpaperLoanInput = Omit<Parameters<typeof buildLoanSummary>[0], "activeEvents"> & {
+  agreementNumber?: string | null;
+  fileReference?: string | null;
+  rolledFromId?: string | null;
   description?: string | null;
   masterAgreementId?: string | null;
   assetCost?: number | string | null;
@@ -80,6 +87,7 @@ export interface WorkpaperMasterInput {
 export interface WorkpaperMeta {
   clientName: string;
   fiscalYearEnd: string; // ISO date string
+  priorYear?: { fiscalYearEnd: string; loans: WorkpaperLoanInput[] };
 }
 
 interface WpSection {
@@ -90,6 +98,7 @@ interface WpSection {
 }
 
 export interface Workpaper {
+  loanId?: string;
   loanName: string;
   typeLabel: string;
   clientName: string;
@@ -139,6 +148,7 @@ export function buildLoanWorkpaper(
     throw new Error(`${loan.name}: resolve and review lease ending terms before exporting accounting figures.`);
   }
   if (!loan.startDate || !meta.fiscalYearEnd) return null;
+  loan = { ...loan, fiscalYearEnd: meta.fiscalYearEnd, assetPolicyAdoptions: loan.assetPolicyAdoptions?.filter(p => p.effectiveYearEnd <= meta.fiscalYearEnd), leaseChanges: loan.leaseChanges?.filter(c => c.effectiveDate <= meta.fiscalYearEnd) };
   const reportYearEnd = parseISO(meta.fiscalYearEnd);
   const summary = buildLoanSummary(loan, reportYearEnd, meta.fiscalYearEnd);
   if (!summary) return null;
@@ -157,6 +167,70 @@ export function buildLoanWorkpaper(
         cells,
       );
   appendTransitionEvidence(workpaper, loan, cells);
+  if (loan.isCapitalLease || loan.collateralType) {
+    const asset = assetSupport(withAssetComparative(loan, meta.priorYear), meta.fiscalYearEnd);
+    const val = (n: number | null) => n == null ? "Incomplete — not a confirmed NBV" : cells.amount(n);
+    workpaper.sections.push({
+      title: "Asset Cost, Depreciation and NBV Support",
+      head: ["Item", "Amount / evidence"],
+      rows: [
+        ["Depreciable cost (not financing balance)", val(asset.cost)], ["Land — not depreciated", val(asset.landCost)],
+        ["Prior-year NBV", val(asset.priorNbv)], ["Annual depreciation", val(asset.depreciation)],
+        ["Accumulated depreciation", val(asset.accumulated)], ["Current-year NBV", val(asset.nbv)],
+        ...(loan.isCapitalLease ? [
+          ["Prior-year leased NBV", val(asset.priorReportingNbv)],
+          ["Current-year leased NBV", val(asset.reportingNbv)],
+          ["Leased-NBV reporting eligibility", asset.leasedNbvEligible ? "Included" : "Excluded — confirmed buyout effective on or before reporting date; owned-asset NBV is not leased NBV"],
+        ] : []),
+        ["Reassessment effect on current-year NBV", val(asset.policyAdjustment)],
+        ["Asset identity", asset.assetKey || "Unconfirmed — excluded from aggregate asset totals"]],
+      notes: [asset.policyLabel, ...asset.issues, "Historical reporting dates retain the policy adopted for that date. Reassessment effects are separate from ordinary annual depreciation."],
+    }, {
+      title: "Asset Depreciation Calculation",
+      head: ["Fiscal year", "Opening NBV", "Depreciation", "Accumulated depreciation", "Closing NBV"],
+      rows: asset.rows.map(r => [r.fiscalYear, cells.amount(r.openingNbv), cells.amount(r.depreciation), cells.amount(r.accumulated), cells.amount(r.closingNbv)]),
+      notes: ["Land is excluded from this depreciation table. Confirmed amendment/buyout adjustments are shown separately; financing settlement does not itself dispose of a retained asset."],
+    });
+  }
+  if (loan.isCapitalLease && loan.leaseChanges?.length && loan.startDate) {
+    const impacts = capitalLeaseChangeImpacts({ ...loan, startDate: loan.startDate });
+    for (const impact of impacts) {
+      const c = impact.change;
+      workpaper.sections.push({
+        title: `Capital Lease ${c.kind === "buyout" ? "Buyout" : "Amendment"} — ${c.effectiveDate}`,
+        head: ["Evidence / impact", "Detail"],
+        rows: [
+          ["Status", `Confirmed ${c.confirmedAt ?? ""} by ${c.confirmedBy ?? ""}`],
+          ["Original revision", c.revisionId ?? "Inherited original evidence"],
+          ["Source", c.sourceReference],
+          ["Accounting treatment", impact.proposedTreatment],
+          ["Reviewer rationale", c.rationale],
+          ...(c.otherTerms ?? []).map(t => [`Changed ${t.term}`, `${t.value} — ${t.sourceReference}`]),
+          ["Same-day rental", c.sameDayPayment === "after" ? "Paid separately under original terms" : "Replaced by this change"],
+          ["Liability before / after", `${money(impact.liabilityBefore)} / ${money(impact.liabilityAfter)}`],
+          ["Asset NBV before / after", `${money(impact.assetBefore ?? 0)} / ${money(impact.assetAfter ?? 0)}`],
+          ["Asset adjustment", cells.amount(impact.assetAdjustment)],
+          ["Settlement principal / interest", `${money(c.settlementPrincipal)} / ${money(c.settlementInterest)}`],
+          ["Fees / treatment", `${money(c.fees)} / ${c.feeTreatment}`],
+          ["Tax / treatment", `${money(c.tax)} / ${c.taxTreatment}`],
+          ["Ownership", c.ownership],
+          ["Gain / (loss) support", cells.amount(-impact.gainLoss)],
+          ["Resolved evidence questions", c.resolvedIssues.join("; ") || "None"],
+        ],
+        notes: ["Original terms and prior-period history are preserved. This dated change is not an original purchase option or residual guarantee."],
+      }, {
+        title: `Lease Change Journal Entries — ${c.effectiveDate}`,
+        head: ["Account", "Debit", "Credit"],
+        rows: impact.lines.map(l => [l.account, cells.amount(l.debit), cells.amount(l.credit)]),
+        notes: [c.effectiveDate <= meta.fiscalYearEnd ? "Include only in the fiscal year containing the effective date." : "Future effective date: not a current-year entry."],
+      });
+    }
+    const fye = parseISO(meta.fiscalYearEnd);
+    workpaper.sections.push({ title: "Prospective Leased / Owned Asset Depreciation", head: ["Fiscal year", "Opening NBV", "Adjustments", "Disposals", "Depreciation", "Closing NBV"],
+      rows: capitalLeaseAssetRows({ ...loan, startDate: loan.startDate }, fye.getMonth(), fye.getDate()).map(r => [
+        r.fiscalYear, cells.amount(r.openingNbv), cells.amount(r.additions), cells.amount(r.disposals), cells.amount(r.depreciation), cells.amount(r.closingNbv),
+      ]) });
+  }
   if (loan.isCapitalLease || agreementKind(loan) === "operating_lease") {
     const assessment = savedLeaseConclusion(loan);
     const conflict = assessment.status !== "needs_review" && (assessment.status === "capital") !== loan.isCapitalLease;
@@ -198,6 +272,11 @@ export function buildLoanWorkpaper(
       notes: ["A sale-shortfall guarantee is not an automatically exercised purchase. Lessor-retained values are excluded from the lessee liability."],
     });
   }
+  workpaper.loanId = loan.id;
+  workpaper.sections[0]?.rows.push(
+    ["Loan/Lease No.", loan.agreementNumber || "Not recorded"],
+    ["Engagement File Reference", loan.fileReference || "Not recorded"],
+  );
   return workpaper;
 }
 
@@ -495,13 +574,16 @@ function buildDebtWorkpaper(
     summary.yearlyInterest.find((y) => y.fiscalYear === reportFY)?.amount ?? 0;
   const principalRepaidFY = summary.principalRepaidCurrentFY;
   const closing = summary.balanceAtYearEnd;
-  const continuityCheck = openingBalance + advances - principalRepaidFY;
+  const leaseAdjustmentsFY = booked.schedule.filter(r => getFiscalYear(r.date, fyEndMonth, fyEndDay) === reportFY)
+    .reduce((sum, r) => sum + (r.liabilityAdjustment ?? 0), 0);
+  const continuityCheck = openingBalance + advances + leaseAdjustmentsFY - principalRepaidFY;
   sections.push({
     title: `Continuity — Year Ended ${fyeLabel}`,
     head: ["Item", "Amount"],
     rows: [
       ["Opening balance", cells.amount(openingBalance)],
       ["Advances / additions during the year", cells.amount(advances)],
+      ...(loan.leaseChanges?.length ? [["Lease remeasurement / settlement adjustments (noncash)", cells.amount(leaseAdjustmentsFY)]] : []),
       ["Principal repayments", cells.deduction(principalRepaidFY)],
       ["Closing balance per schedule", cells.amount(closing)],
       ["Interest expense for the year", cells.amount(interestExpenseFY)],
@@ -779,10 +861,14 @@ export async function exportLoanWorkpaperXlsx(wp: Workpaper): Promise<void> {
 /* ── Combined file (lead sheet) exports ──────────────────────── */
 
 export interface FileWorkpaperInput {
+  reconciliation?: ReconciliationState;
   clientName: string;
   fiscalYearEnd: string;
   loans: WorkpaperLoanInput[];
   masters?: WorkpaperMasterInput[];
+  /** Authoritatively resolved from Year-End File lineage, never guessed by date. */
+  priorYear?: { fiscalYearEnd: string; loans: WorkpaperLoanInput[] };
+  priorYearRequired?: boolean;
 }
 
 /** Order loans so facilities sit together under their master agreement
@@ -918,7 +1004,11 @@ export const DEBT_LEAD_HEAD = ["Name", "Type", "Rate", "Maturity", "Balance", "C
 export const OP_LEAD_HEAD = ["Name", "Lessor", "Monthly", "SL rent exp.", "Deferred rent", "Commitment"];
 
 export function buildFileWorkpapers(input: FileWorkpaperInput, cells = displayNumbers): Workpaper[] {
-  const meta: WorkpaperMeta = { clientName: input.clientName, fiscalYearEnd: input.fiscalYearEnd };
+  const priorYear = input.priorYear ?? input.reconciliation?.priorYear;
+  const meta: WorkpaperMeta = { clientName: input.clientName, fiscalYearEnd: input.fiscalYearEnd,
+    priorYear: priorYear ?? (input.priorYearRequired ? {
+      fiscalYearEnd: format(subYears(parseISO(input.fiscalYearEnd), 1), "yyyy-MM-dd"), loans: [],
+    } : undefined) };
   const masterById = new Map((input.masters ?? []).map((m) => [m.id, m]));
   const loanById = new Map(input.loans.map((loan) => [loan.id, loan]));
   const linkedPredecessors = new Set(
@@ -960,13 +1050,53 @@ function renderLeadSheetPdf(input: FileWorkpaperInput, lead: LeadSheetData, inPa
   return report;
 }
 
-export function exportFileWorkpapersPdf(input: FileWorkpaperInput): void {
+export function renderFileWorkpapersPdf(input: FileWorkpaperInput) {
   const workpapers = buildFileWorkpapers(input);
-  if (!workpapers.length) return;
+  if (!workpapers.length) return null;
   const report = renderLeadSheetPdf(input, buildLeadSheet(input, workpapers), true);
+  if (input.reconciliation) for (const section of reconciliationWorkpaperSections(input.reconciliation)) {
+    report.table({ title: section.title, head: section.head, rows: section.rows });
+    section.notes?.forEach(note => report.paragraph(note, 9));
+  }
   for (const summary of buildFileRepaymentSummaries(input)) renderWorkpaperPdf(report, summary, true);
   for (const wp of workpapers) renderWorkpaperPdf(report, wp, true);
-  report.finish().save(`${input.clientName}_Debt_Lease_Workpapers.pdf`);
+  return report.finish();
+}
+export function exportFileWorkpapersPdf(input: FileWorkpaperInput): void {
+  renderFileWorkpapersPdf(input)?.save(`${input.clientName}_Debt_Lease_Workpapers.pdf`);
+}
+
+/** Supporting workpapers only. Formal disclosure notes never contain engagement inputs. */
+export function reconciliationWorkpaperSections(state: ReconciliationState, cells = displayNumbers): WpSection[] {
+  const result = buildReconciliation(state.loans, state.fiscalYearEnd, state.rows, state.priorYear);
+  const byKey = new Map(state.rows.map(row => [row.key, row]));
+  const val = (value: number | null) => value == null ? "" : cells.amount(value);
+  return [{
+    title: "Lead Sheet Reconciliation",
+    head: ["Population / lender / balance", "Account", "Engagement", "Application", "Difference", "Source / explanation"],
+    rows: [...result.rows.map(row => {
+      const input = byKey.get(row.key);
+      return [`${row.population} / ${row.lender} / ${row.label}`, `${input?.accountNumber ?? ""} ${input?.accountName ?? ""}`.trim(),
+        val(input?.amount ?? null), val(row.amount), val(reconciliationDifference(row, input)),
+        [input?.sourceReference, input?.explanation, row.issue].filter(Boolean).join("; ")];
+    }), ...state.rows.filter(input => !result.rows.some(row => row.key === input.key)).map(input => [
+      `Outside current supported population: ${input.key}`, `${input.accountNumber} ${input.accountName}`.trim(), val(input.amount), "", "",
+      [input.sourceReference, input.explanation, input.treatment].filter(Boolean).join("; "),
+    ])],
+    notes: [RECONCILIATION_SIGN_CONVENTION, `Review: ${state.reviewStatus}; calculation context ${state.contextFingerprint}. Scope: ${state.scopeExplanation || "Not documented"}`,
+      ...new Map(result.rows.map(row => [row.group, `${row.population} / ${row.lender} support: ${row.support.map(s => `${s.name} (${s.id})`).join("; ")}`])).values(),
+      ...result.warnings, "Signed differences are not instructions to post. Entries below are available only for supported balanced treatments."],
+  }, {
+    title: "Reconciliation Proposed Adjusting Entries",
+    head: ["Treatment / source", "Account", "Debit", "Credit"],
+    rows: result.entries.flatMap(entry => entry.lines.map((line, index) => [index === 0 ? entry.memo : "", line.account, cells.amount(line.debit), cells.amount(line.credit)])),
+    notes: result.entries.length ? result.entries.flatMap(e => e.assumptions) : ["No supported balanced entry. Matched amounts require no adjustment; obtain missing evidence and mappings for unresolved differences. No balancing account is invented."],
+  }, {
+    title: "Reconciliation Review History",
+    head: ["Version / status", "Evidence"],
+    rows: state.confirmations.map(c => [`${c.version}: ${c.confirmedAt} / ${c.confirmedBy}`, `${c.contextFingerprint}; inputs ${c.inputFingerprint}; ${c.scopeExplanation}`]),
+    notes: ["Confirmed evidence is immutable. Contract, event, policy or reporting-period changes make old evidence stale. Engagement balances and confirmation status are not carried forward."],
+  }];
 }
 
 export function exportFileLeadSheetPdf(input: FileWorkpaperInput): void {

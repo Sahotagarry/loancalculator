@@ -20,6 +20,17 @@ import type { UpdateLoanRateResetFrequency } from './updateLoanRateResetFrequenc
 import type { UpdateLoanRateType } from './updateLoanRateType';
 
 export interface UpdateLoan {
+  /**
+     * @maxLength 255
+     * @nullable
+     */
+  agreementNumber?: string | null;
+  /**
+     * Supporting-document location in the engagement file. Send null to clear.
+     * @maxLength 255
+     * @nullable
+     */
+  fileReference?: string | null;
   name?: string;
   description?: string;
   counterparty?: string | null;

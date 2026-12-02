@@ -5,6 +5,7 @@ import { z } from "zod/v4";
 import { clientsTable } from "./clients";
 
 export const filesTable = pgTable("files", {
+  reconciliation: jsonb("reconciliation").$type<Record<string, unknown>>(),
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   clientId: varchar("client_id").notNull().references(() => clientsTable.id, { onDelete: "cascade" }),
   name: text("name").notNull(),

@@ -8,6 +8,3379 @@
 import * as zod from 'zod';
 
 
+export const GetReconciliationParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const getReconciliationResponseRowsItemKeyMax = 500;
+
+export const getReconciliationResponseRowsItemAccountNumberMax = 100;
+
+export const getReconciliationResponseRowsItemAccountNameMax = 200;
+
+export const getReconciliationResponseRowsItemSourceReferenceMax = 1000;
+
+export const getReconciliationResponseRowsItemExplanationMax = 3000;
+
+export const getReconciliationResponseConfirmationsItemRowsItemKeyMax = 500;
+
+export const getReconciliationResponseConfirmationsItemRowsItemAccountNumberMax = 100;
+
+export const getReconciliationResponseConfirmationsItemRowsItemAccountNameMax = 200;
+
+export const getReconciliationResponseConfirmationsItemRowsItemSourceReferenceMax = 1000;
+
+export const getReconciliationResponseConfirmationsItemRowsItemExplanationMax = 3000;
+
+export const getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin = 0;
+export const getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax = 200;
+
+export const getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin = 0;
+export const getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateMax = 100;
+
+export const getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneSalvageMin = 0;
+
+export const getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoExpectedVersionMin = 0;
+
+export const getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoCostMin = 0;
+
+export const getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoLandCostMin = 0;
+
+export const getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoAssetKeyMax = 150;
+
+export const getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoSourceReferenceMax = 1000;
+
+export const getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoRationaleMax = 3000;
+
+export const getReconciliationResponseLoansItemAgreementNumberMax = 255;
+
+export const getReconciliationResponseLoansItemFileReferenceMax = 255;
+
+export const getReconciliationResponseLoansItemLeaseChangesItemCashFlowsItemAmountMin = 0;
+
+export const getReconciliationResponseLoansItemLeaseChangesItemCashFlowsMax = 1200;
+
+export const getReconciliationResponseLoansItemLeaseChangesItemSettlementPrincipalMin = 0;
+
+export const getReconciliationResponseLoansItemLeaseChangesItemSettlementInterestMin = 0;
+
+export const getReconciliationResponseLoansItemLeaseChangesItemFeesMin = 0;
+
+export const getReconciliationResponseLoansItemLeaseChangesItemTaxMin = 0;
+
+export const getReconciliationResponseLoansItemLeaseChangesItemRemainingAssetLifeMonthsMax = 1200;
+
+export const getReconciliationResponseLoansItemLeaseChangesItemOtherTermsMax = 50;
+
+export const getReconciliationResponseLoansItemSemiMonthlyFirstDueDayMax = 31;
+
+export const getReconciliationResponseLoansItemSemiMonthlySecondDueDayMax = 31;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+export const getReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin = 0;
+
+
+export const getReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin = 0;
+
+export const getReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin = 0;
+
+
+
+
+
+
+export const getReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin = 0;
+
+export const getReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin = 0;
+
+export const getReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin = 0;
+
+export const getReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin = 0;
+
+export const getReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin = 0;
+
+
+export const getReconciliationResponseLoansItemActiveEventsItemOneAmountExclusiveMin = 0;
+
+
+
+export const getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin = 0;
+export const getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax = 200;
+
+export const getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin = 0;
+export const getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateMax = 100;
+
+export const getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneSalvageMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoExpectedVersionMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoCostMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoLandCostMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoAssetKeyMax = 150;
+
+export const getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoSourceReferenceMax = 1000;
+
+export const getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoRationaleMax = 3000;
+
+export const getReconciliationResponsePriorYearLoansItemAgreementNumberMax = 255;
+
+export const getReconciliationResponsePriorYearLoansItemFileReferenceMax = 255;
+
+export const getReconciliationResponsePriorYearLoansItemLeaseChangesItemCashFlowsItemAmountMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemLeaseChangesItemCashFlowsMax = 1200;
+
+export const getReconciliationResponsePriorYearLoansItemLeaseChangesItemSettlementPrincipalMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemLeaseChangesItemSettlementInterestMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemLeaseChangesItemFeesMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemLeaseChangesItemTaxMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemLeaseChangesItemRemainingAssetLifeMonthsMax = 1200;
+
+export const getReconciliationResponsePriorYearLoansItemLeaseChangesItemOtherTermsMax = 50;
+
+export const getReconciliationResponsePriorYearLoansItemSemiMonthlyFirstDueDayMax = 31;
+
+export const getReconciliationResponsePriorYearLoansItemSemiMonthlySecondDueDayMax = 31;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+export const getReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin = 0;
+
+
+export const getReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin = 0;
+
+
+
+
+
+
+export const getReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin = 0;
+
+export const getReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin = 0;
+
+
+export const getReconciliationResponsePriorYearLoansItemActiveEventsItemOneAmountExclusiveMin = 0;
+
+
+
+
+
+export const GetReconciliationResponse = zod.object({
+  "version": zod.number(),
+  "contextFingerprint": zod.string(),
+  "rows": zod.array(zod.object({
+  "key": zod.string().min(1).max(getReconciliationResponseRowsItemKeyMax),
+  "amount": zod.number().nullable(),
+  "accountNumber": zod.string().max(getReconciliationResponseRowsItemAccountNumberMax),
+  "accountName": zod.string().max(getReconciliationResponseRowsItemAccountNameMax),
+  "sourceReference": zod.string().max(getReconciliationResponseRowsItemSourceReferenceMax),
+  "explanation": zod.string().max(getReconciliationResponseRowsItemExplanationMax),
+  "treatment": zod.enum(['unresolved', 'balance_reclassification', 'payment_interest', 'depreciation', 'new_recognition', 'settlement', 'already_recorded', 'scope_difference'])
+})),
+  "scopeExplanation": zod.string(),
+  "reviewStatus": zod.enum(['unreviewed', 'current', 'stale']),
+  "confirmations": zod.array(zod.object({
+  "version": zod.number(),
+  "confirmedAt": zod.string(),
+  "confirmedBy": zod.string(),
+  "contextFingerprint": zod.string(),
+  "inputFingerprint": zod.string(),
+  "rows": zod.array(zod.object({
+  "key": zod.string().min(1).max(getReconciliationResponseConfirmationsItemRowsItemKeyMax),
+  "amount": zod.number().nullable(),
+  "accountNumber": zod.string().max(getReconciliationResponseConfirmationsItemRowsItemAccountNumberMax),
+  "accountName": zod.string().max(getReconciliationResponseConfirmationsItemRowsItemAccountNameMax),
+  "sourceReference": zod.string().max(getReconciliationResponseConfirmationsItemRowsItemSourceReferenceMax),
+  "explanation": zod.string().max(getReconciliationResponseConfirmationsItemRowsItemExplanationMax),
+  "treatment": zod.enum(['unresolved', 'balance_reclassification', 'payment_interest', 'depreciation', 'new_recognition', 'settlement', 'already_recorded', 'scope_difference'])
+})),
+  "scopeExplanation": zod.string()
+})),
+  "loans": zod.array(zod.object({
+  "assetPolicyAdoptions": zod.array(zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin).max(getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin).max(getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "expectedVersion": zod.number().min(getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoExpectedVersionMin),
+  "inServiceDate": zod.string().regex(getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp),
+  "cost": zod.number().min(getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoCostMin),
+  "landCost": zod.number().min(getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoLandCostMin),
+  "assetKey": zod.string().min(1).max(getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoAssetKeyMax),
+  "sourceReference": zod.string().min(1).max(getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoSourceReferenceMax),
+  "rationale": zod.string().min(1).max(getReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoRationaleMax),
+  "clientPolicyVersion": zod.number().nullish()
+})).and(zod.object({
+  "version": zod.number(),
+  "effectiveYearEnd": zod.string(),
+  "adoptedAt": zod.string(),
+  "adoptedBy": zod.string()
+}))).nullish(),
+  "agreementNumber": zod.string().max(getReconciliationResponseLoansItemAgreementNumberMax).nullish(),
+  "fileReference": zod.string().max(getReconciliationResponseLoansItemFileReferenceMax).nullish().describe('Supporting-document location in the engagement file.'),
+  "leaseChanges": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(getReconciliationResponseLoansItemLeaseChangesItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(getReconciliationResponseLoansItemLeaseChangesItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(getReconciliationResponseLoansItemLeaseChangesItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(getReconciliationResponseLoansItemLeaseChangesItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(getReconciliationResponseLoansItemLeaseChangesItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(getReconciliationResponseLoansItemLeaseChangesItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(getReconciliationResponseLoansItemLeaseChangesItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(getReconciliationResponseLoansItemLeaseChangesItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+})).optional(),
+  "leaseChangeVersion": zod.number().optional(),
+  "id": zod.string(),
+  "fileId": zod.string(),
+  "name": zod.string(),
+  "description": zod.string().optional(),
+  "counterparty": zod.string().nullish(),
+  "isCapitalLease": zod.boolean(),
+  "principal": zod.string(),
+  "downPayment": zod.string().optional(),
+  "interestRate": zod.string(),
+  "rateType": zod.enum(['fixed', 'prime_linked']).optional(),
+  "rateBenchmark": zod.enum(['boc_v80691311', 'boc_v122495']).nullish().describe('Current BoC prime is boc_v80691311; legacy boc_v122495 is returned only as retired, unresolved evidence.'),
+  "contractualPrimeName": zod.string().nullish(),
+  "benchmarkEquivalentToContractualPrime": zod.boolean().nullish(),
+  "rateSpread": zod.string().nullish(),
+  "rateResetFrequency": zod.enum(['immediate', 'monthly', 'quarterly', 'annual']).nullish(),
+  "rateEffectiveConvention": zod.enum(['observation_date', 'next_business_day', 'next_payment_date']).nullish(),
+  "ratePaymentTreatment": zod.enum(['keep_payment', 'keep_maturity']).nullish(),
+  "rateRefreshCheckpointDate": zod.coerce.date().nullish(),
+  "initialFvRateAssumption": zod.record(zod.string(), zod.unknown()).nullish(),
+  "amortizationYears": zod.number(),
+  "termYears": zod.number(),
+  "startDate": zod.coerce.date(),
+  "fiscalYearEnd": zod.coerce.date(),
+  "paymentFrequency": zod.string(),
+  "interestMethod": zod.enum(['actual_365', 'actual_year', 'periodic', 'semi_annual']).nullish().describe('Contractual loan interest calculation; null on a stored loan preserves equal-period legacy schedules.'),
+  "paymentTiming": zod.enum(['beginning', 'end']).describe('Whether scheduled payments are due at the end or beginning of each payment period.'),
+  "graceTermMode": zod.enum(['included', 'added']).describe('Whether grace months are included in the stated term or extend it.'),
+  "firstPaymentDate": zod.coerce.date().nullish(),
+  "semiMonthlyFirstDueDay": zod.number().min(1).max(getReconciliationResponseLoansItemSemiMonthlyFirstDueDayMax).nullish(),
+  "semiMonthlySecondDueDay": zod.number().min(1).max(getReconciliationResponseLoansItemSemiMonthlySecondDueDayMax).nullish(),
+  "graceMonths": zod.number().optional(),
+  "graceInterestTreatment": zod.enum(['capitalized', 'none']).optional(),
+  "ioMonths": zod.number(),
+  "specificIoMonths": zod.string(),
+  "balloonPayment": zod.string(),
+  "transferOfOwnership": zod.boolean(),
+  "bargainPurchaseOption": zod.boolean(),
+  "leaseTermPct": zod.string(),
+  "pvPctFairValue": zod.string(),
+  "fairValue": zod.string().optional(),
+  "specializedAsset": zod.boolean(),
+  "assetDescription": zod.string().optional(),
+  "assetCost": zod.string().optional(),
+  "assetUsefulLife": zod.number().optional(),
+  "securityClauses": zod.array(zod.string()).nullish(),
+  "collateralType": zod.string().nullish(),
+  "collateralDescription": zod.string().nullish(),
+  "collateralDepreciableCost": zod.string().nullish(),
+  "collateralLandCost": zod.string().nullish(),
+  "collateralInServiceDate": zod.coerce.date().nullish(),
+  "collateralMethod": zod.string().nullish(),
+  "collateralUsefulLifeYears": zod.number().nullish(),
+  "collateralDecliningRate": zod.string().nullish(),
+  "collateralSalvageValue": zod.string().nullish(),
+  "capitalLeaseRationale": zod.string().optional(),
+  "monthlyPayment": zod.string().optional(),
+  "paymentOverride": zod.string().nullish(),
+  "firstPaymentAmount": zod.string().nullish().describe('Contractual first installment when it differs from the regular payment.'),
+  "leaseAssessmentRate": zod.string().nullish().describe('Lease assessment discount rate, separate from contractual interest.'),
+  "leaseEndingTerms": zod.record(zod.string(), zod.unknown()).nullish().describe('Versioned lease ending evidence. Null retains legacy accounting; non-null is validated deterministically.'),
+  "termMonths": zod.number().optional(),
+  "isOfficeProperty": zod.boolean(),
+  "freeRentMonths": zod.number(),
+  "rentEscalationRate": zod.string(),
+  "rentSteps": zod.array(zod.object({
+  "fromYear": zod.number(),
+  "toYear": zod.number(),
+  "monthlyRent": zod.number(),
+  "annualRatePerSquareFoot": zod.number().nullish()
+})).nullish(),
+  "tenantImprovementAllowance": zod.string(),
+  "otherInducements": zod.string(),
+  "camMonthly": zod.string().nullish(),
+  "inducementReceivedInCash": zod.boolean(),
+  "covenantViolation": zod.boolean(),
+  "rolledFromId": zod.string().optional(),
+  "predecessorAgreementId": zod.string().nullish().describe('Explicit user-selected predecessor agreement; never inferred from annual roll-forward lineage.'),
+  "modificationEffectiveDate": zod.coerce.date().nullish(),
+  "modificationAssessment": zod.object({
+  "status": zod.enum(['confirmed']),
+  "assessmentDate": zod.coerce.date(),
+  "confirmedAt": zod.coerce.date(),
+  "confirmedBy": zod.string().min(1),
+  "evidence": zod.object({
+  "changeSummary": zod.string().min(1),
+  "contractualChanges": zod.array(zod.object({
+  "term": zod.string().min(1),
+  "predecessorValue": zod.string().min(1),
+  "successorValue": zod.string().min(1),
+  "significance": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "qualitativeFactors": zod.array(zod.string().min(1)),
+  "facts": zod.object({
+  "creditorChanged": zod.boolean(),
+  "creditorChangedEvidence": zod.string().optional(),
+  "legalDischarge": zod.boolean(),
+  "legalDischargeEvidence": zod.string().optional(),
+  "relatedParty": zod.boolean(),
+  "relatedPartyEvidence": zod.string().optional()
+}),
+  "quantitativeTest": zod.object({
+  "method": zod.string().min(1),
+  "originalEffectiveRate": zod.number(),
+  "carryingAmount": zod.number(),
+  "originalRemainingCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "modifiedCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "sameDayPaymentTreatment": zod.enum(['include', 'exclude']),
+  "creditorFees": zod.number(),
+  "otherTransactionCosts": zod.number(),
+  "accruedInterest": zod.number(),
+  "accruedInterestTreatment": zod.enum(['included_in_carrying_amount', 'include_in_cash_flows', 'add_to_carrying_amount', 'exclude']),
+  "predecessorAmount": zod.number().optional(),
+  "successorAmount": zod.number().optional(),
+  "presentValueOfOriginalRemainingCashFlows": zod.number().describe('Canonical server-computed denominator: present value of remaining original cash flows at the original effective rate.'),
+  "presentValueOfModifiedCashFlows": zod.number().describe('Canonical server-computed present value of modified cash flows, including applicable creditor fees and accrued interest treatment.'),
+  "differenceAmount": zod.number(),
+  "differencePercent": zod.number(),
+  "retainedFeesAndCosts": zod.number().min(getReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin).describe('Separately evidenced prior unamortized fees and costs; never includes current transaction costs.'),
+  "retainedFeesAndCostsSourceReference": zod.string().min(1),
+  "newFeesAndCosts": zod.number().min(getReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin).describe('Resulting-basis input equal to creditorFees plus otherTransactionCosts.'),
+  "settlementConsideration": zod.number().min(getReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin).optional().describe('Explicit settlement consideration. Required and greater than zero when the accountant concludes extinguishment; never inferred from present value.'),
+  "recommendation": zod.enum(['derecognize_original', 'account_as_modification'])
+}).nullish()
+}),
+  "conclusion": zod.object({
+  "agreementChangeType": zod.enum(['renewal', 'modification']),
+  "accountingTreatment": zod.enum(['continuation', 'extinguishment', 'new_lease']),
+  "rationale": zod.string().min(1),
+  "leaseTransition": zod.object({
+  "predecessorLeaseType": zod.enum(['operating', 'capital']),
+  "originalLeaseTerminated": zod.boolean(),
+  "replacementLeaseExecuted": zod.boolean(),
+  "terminationEvidenceReference": zod.string().min(1),
+  "entryDate": zod.coerce.date(),
+  "debitAccount": zod.string().min(1),
+  "creditAccount": zod.string().min(1),
+  "amount": zod.number(),
+  "entryEvidenceReference": zod.string().min(1),
+  "predecessorDeferredRentAsset": zod.number().min(getReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin).nullable(),
+  "predecessorDeferredRentLiability": zod.number().min(getReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin).nullable(),
+  "predecessorAssetCost": zod.number().min(getReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin).nullable(),
+  "predecessorAccumulatedDepreciation": zod.number().min(getReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin).nullable(),
+  "successorInitialAmount": zod.number().min(getReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin)
+}).optional()
+})
+}).nullish(),
+  "masterAgreementId": zod.string().nullish(),
+  "fvRate": zod.string().optional(),
+  "fvDecision": zod.enum(['use_fv', 'trivial', 'immaterial']).optional(),
+  "fvDecisionNote": zod.string().optional(),
+  "dismissedFindings": zod.array(zod.string()).nullish(),
+  "sourceDocumentName": zod.string().nullish(),
+  "currentRevisionId": zod.string().nullish(),
+  "currentRevisionHash": zod.string().nullish(),
+  "calculationVersion": zod.string().nullish(),
+  "activeEventSetId": zod.string().nullish(),
+  "activeEventSetVersion": zod.number(),
+  "activeEventSetHash": zod.string().nullish(),
+  "activeEvents": zod.array(zod.object({
+  "kind": zod.enum(['principal_prepayment']),
+  "effectiveDate": zod.coerce.date(),
+  "ordering": zod.enum(['before_scheduled_payment', 'after_scheduled_payment']),
+  "sequence": zod.number().min(1),
+  "amount": zod.number().gt(getReconciliationResponseLoansItemActiveEventsItemOneAmountExclusiveMin),
+  "treatment": zod.enum(['keep_payment', 'keep_maturity']),
+  "classification": zod.enum(['ordinary', 'agreement_change']),
+  "source": zod.string().min(1),
+  "reason": zod.string().min(1),
+  "authoredAt": zod.coerce.date(),
+  "author": zod.string().nullish(),
+  "supersedesEventId": zod.string().nullish(),
+  "originEventId": zod.string().nullish()
+}).and(zod.object({
+  "id": zod.string(),
+  "setId": zod.string(),
+  "loanId": zod.string(),
+  "termRevisionId": zod.string()
+}))).describe('Events in the active immutable event set, in canonical effective-date, ordering, and sequence order.'),
+  "activeRateEvents": zod.array(zod.record(zod.string(), zod.unknown())).optional().describe('Active immutable sourced or overridden rate-reset segments.'),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})),
+  "fiscalYearEnd": zod.string(),
+  "clientName": zod.string(),
+  "priorYear": zod.object({
+  "fiscalYearEnd": zod.string(),
+  "loans": zod.array(zod.object({
+  "assetPolicyAdoptions": zod.array(zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin).max(getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin).max(getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "expectedVersion": zod.number().min(getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoExpectedVersionMin),
+  "inServiceDate": zod.string().regex(getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp),
+  "cost": zod.number().min(getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoCostMin),
+  "landCost": zod.number().min(getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoLandCostMin),
+  "assetKey": zod.string().min(1).max(getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoAssetKeyMax),
+  "sourceReference": zod.string().min(1).max(getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoSourceReferenceMax),
+  "rationale": zod.string().min(1).max(getReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoRationaleMax),
+  "clientPolicyVersion": zod.number().nullish()
+})).and(zod.object({
+  "version": zod.number(),
+  "effectiveYearEnd": zod.string(),
+  "adoptedAt": zod.string(),
+  "adoptedBy": zod.string()
+}))).nullish(),
+  "agreementNumber": zod.string().max(getReconciliationResponsePriorYearLoansItemAgreementNumberMax).nullish(),
+  "fileReference": zod.string().max(getReconciliationResponsePriorYearLoansItemFileReferenceMax).nullish().describe('Supporting-document location in the engagement file.'),
+  "leaseChanges": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(getReconciliationResponsePriorYearLoansItemLeaseChangesItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(getReconciliationResponsePriorYearLoansItemLeaseChangesItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(getReconciliationResponsePriorYearLoansItemLeaseChangesItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(getReconciliationResponsePriorYearLoansItemLeaseChangesItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(getReconciliationResponsePriorYearLoansItemLeaseChangesItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(getReconciliationResponsePriorYearLoansItemLeaseChangesItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(getReconciliationResponsePriorYearLoansItemLeaseChangesItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(getReconciliationResponsePriorYearLoansItemLeaseChangesItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+})).optional(),
+  "leaseChangeVersion": zod.number().optional(),
+  "id": zod.string(),
+  "fileId": zod.string(),
+  "name": zod.string(),
+  "description": zod.string().optional(),
+  "counterparty": zod.string().nullish(),
+  "isCapitalLease": zod.boolean(),
+  "principal": zod.string(),
+  "downPayment": zod.string().optional(),
+  "interestRate": zod.string(),
+  "rateType": zod.enum(['fixed', 'prime_linked']).optional(),
+  "rateBenchmark": zod.enum(['boc_v80691311', 'boc_v122495']).nullish().describe('Current BoC prime is boc_v80691311; legacy boc_v122495 is returned only as retired, unresolved evidence.'),
+  "contractualPrimeName": zod.string().nullish(),
+  "benchmarkEquivalentToContractualPrime": zod.boolean().nullish(),
+  "rateSpread": zod.string().nullish(),
+  "rateResetFrequency": zod.enum(['immediate', 'monthly', 'quarterly', 'annual']).nullish(),
+  "rateEffectiveConvention": zod.enum(['observation_date', 'next_business_day', 'next_payment_date']).nullish(),
+  "ratePaymentTreatment": zod.enum(['keep_payment', 'keep_maturity']).nullish(),
+  "rateRefreshCheckpointDate": zod.coerce.date().nullish(),
+  "initialFvRateAssumption": zod.record(zod.string(), zod.unknown()).nullish(),
+  "amortizationYears": zod.number(),
+  "termYears": zod.number(),
+  "startDate": zod.coerce.date(),
+  "fiscalYearEnd": zod.coerce.date(),
+  "paymentFrequency": zod.string(),
+  "interestMethod": zod.enum(['actual_365', 'actual_year', 'periodic', 'semi_annual']).nullish().describe('Contractual loan interest calculation; null on a stored loan preserves equal-period legacy schedules.'),
+  "paymentTiming": zod.enum(['beginning', 'end']).describe('Whether scheduled payments are due at the end or beginning of each payment period.'),
+  "graceTermMode": zod.enum(['included', 'added']).describe('Whether grace months are included in the stated term or extend it.'),
+  "firstPaymentDate": zod.coerce.date().nullish(),
+  "semiMonthlyFirstDueDay": zod.number().min(1).max(getReconciliationResponsePriorYearLoansItemSemiMonthlyFirstDueDayMax).nullish(),
+  "semiMonthlySecondDueDay": zod.number().min(1).max(getReconciliationResponsePriorYearLoansItemSemiMonthlySecondDueDayMax).nullish(),
+  "graceMonths": zod.number().optional(),
+  "graceInterestTreatment": zod.enum(['capitalized', 'none']).optional(),
+  "ioMonths": zod.number(),
+  "specificIoMonths": zod.string(),
+  "balloonPayment": zod.string(),
+  "transferOfOwnership": zod.boolean(),
+  "bargainPurchaseOption": zod.boolean(),
+  "leaseTermPct": zod.string(),
+  "pvPctFairValue": zod.string(),
+  "fairValue": zod.string().optional(),
+  "specializedAsset": zod.boolean(),
+  "assetDescription": zod.string().optional(),
+  "assetCost": zod.string().optional(),
+  "assetUsefulLife": zod.number().optional(),
+  "securityClauses": zod.array(zod.string()).nullish(),
+  "collateralType": zod.string().nullish(),
+  "collateralDescription": zod.string().nullish(),
+  "collateralDepreciableCost": zod.string().nullish(),
+  "collateralLandCost": zod.string().nullish(),
+  "collateralInServiceDate": zod.coerce.date().nullish(),
+  "collateralMethod": zod.string().nullish(),
+  "collateralUsefulLifeYears": zod.number().nullish(),
+  "collateralDecliningRate": zod.string().nullish(),
+  "collateralSalvageValue": zod.string().nullish(),
+  "capitalLeaseRationale": zod.string().optional(),
+  "monthlyPayment": zod.string().optional(),
+  "paymentOverride": zod.string().nullish(),
+  "firstPaymentAmount": zod.string().nullish().describe('Contractual first installment when it differs from the regular payment.'),
+  "leaseAssessmentRate": zod.string().nullish().describe('Lease assessment discount rate, separate from contractual interest.'),
+  "leaseEndingTerms": zod.record(zod.string(), zod.unknown()).nullish().describe('Versioned lease ending evidence. Null retains legacy accounting; non-null is validated deterministically.'),
+  "termMonths": zod.number().optional(),
+  "isOfficeProperty": zod.boolean(),
+  "freeRentMonths": zod.number(),
+  "rentEscalationRate": zod.string(),
+  "rentSteps": zod.array(zod.object({
+  "fromYear": zod.number(),
+  "toYear": zod.number(),
+  "monthlyRent": zod.number(),
+  "annualRatePerSquareFoot": zod.number().nullish()
+})).nullish(),
+  "tenantImprovementAllowance": zod.string(),
+  "otherInducements": zod.string(),
+  "camMonthly": zod.string().nullish(),
+  "inducementReceivedInCash": zod.boolean(),
+  "covenantViolation": zod.boolean(),
+  "rolledFromId": zod.string().optional(),
+  "predecessorAgreementId": zod.string().nullish().describe('Explicit user-selected predecessor agreement; never inferred from annual roll-forward lineage.'),
+  "modificationEffectiveDate": zod.coerce.date().nullish(),
+  "modificationAssessment": zod.object({
+  "status": zod.enum(['confirmed']),
+  "assessmentDate": zod.coerce.date(),
+  "confirmedAt": zod.coerce.date(),
+  "confirmedBy": zod.string().min(1),
+  "evidence": zod.object({
+  "changeSummary": zod.string().min(1),
+  "contractualChanges": zod.array(zod.object({
+  "term": zod.string().min(1),
+  "predecessorValue": zod.string().min(1),
+  "successorValue": zod.string().min(1),
+  "significance": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "qualitativeFactors": zod.array(zod.string().min(1)),
+  "facts": zod.object({
+  "creditorChanged": zod.boolean(),
+  "creditorChangedEvidence": zod.string().optional(),
+  "legalDischarge": zod.boolean(),
+  "legalDischargeEvidence": zod.string().optional(),
+  "relatedParty": zod.boolean(),
+  "relatedPartyEvidence": zod.string().optional()
+}),
+  "quantitativeTest": zod.object({
+  "method": zod.string().min(1),
+  "originalEffectiveRate": zod.number(),
+  "carryingAmount": zod.number(),
+  "originalRemainingCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "modifiedCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "sameDayPaymentTreatment": zod.enum(['include', 'exclude']),
+  "creditorFees": zod.number(),
+  "otherTransactionCosts": zod.number(),
+  "accruedInterest": zod.number(),
+  "accruedInterestTreatment": zod.enum(['included_in_carrying_amount', 'include_in_cash_flows', 'add_to_carrying_amount', 'exclude']),
+  "predecessorAmount": zod.number().optional(),
+  "successorAmount": zod.number().optional(),
+  "presentValueOfOriginalRemainingCashFlows": zod.number().describe('Canonical server-computed denominator: present value of remaining original cash flows at the original effective rate.'),
+  "presentValueOfModifiedCashFlows": zod.number().describe('Canonical server-computed present value of modified cash flows, including applicable creditor fees and accrued interest treatment.'),
+  "differenceAmount": zod.number(),
+  "differencePercent": zod.number(),
+  "retainedFeesAndCosts": zod.number().min(getReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin).describe('Separately evidenced prior unamortized fees and costs; never includes current transaction costs.'),
+  "retainedFeesAndCostsSourceReference": zod.string().min(1),
+  "newFeesAndCosts": zod.number().min(getReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin).describe('Resulting-basis input equal to creditorFees plus otherTransactionCosts.'),
+  "settlementConsideration": zod.number().min(getReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin).optional().describe('Explicit settlement consideration. Required and greater than zero when the accountant concludes extinguishment; never inferred from present value.'),
+  "recommendation": zod.enum(['derecognize_original', 'account_as_modification'])
+}).nullish()
+}),
+  "conclusion": zod.object({
+  "agreementChangeType": zod.enum(['renewal', 'modification']),
+  "accountingTreatment": zod.enum(['continuation', 'extinguishment', 'new_lease']),
+  "rationale": zod.string().min(1),
+  "leaseTransition": zod.object({
+  "predecessorLeaseType": zod.enum(['operating', 'capital']),
+  "originalLeaseTerminated": zod.boolean(),
+  "replacementLeaseExecuted": zod.boolean(),
+  "terminationEvidenceReference": zod.string().min(1),
+  "entryDate": zod.coerce.date(),
+  "debitAccount": zod.string().min(1),
+  "creditAccount": zod.string().min(1),
+  "amount": zod.number(),
+  "entryEvidenceReference": zod.string().min(1),
+  "predecessorDeferredRentAsset": zod.number().min(getReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin).nullable(),
+  "predecessorDeferredRentLiability": zod.number().min(getReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin).nullable(),
+  "predecessorAssetCost": zod.number().min(getReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin).nullable(),
+  "predecessorAccumulatedDepreciation": zod.number().min(getReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin).nullable(),
+  "successorInitialAmount": zod.number().min(getReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin)
+}).optional()
+})
+}).nullish(),
+  "masterAgreementId": zod.string().nullish(),
+  "fvRate": zod.string().optional(),
+  "fvDecision": zod.enum(['use_fv', 'trivial', 'immaterial']).optional(),
+  "fvDecisionNote": zod.string().optional(),
+  "dismissedFindings": zod.array(zod.string()).nullish(),
+  "sourceDocumentName": zod.string().nullish(),
+  "currentRevisionId": zod.string().nullish(),
+  "currentRevisionHash": zod.string().nullish(),
+  "calculationVersion": zod.string().nullish(),
+  "activeEventSetId": zod.string().nullish(),
+  "activeEventSetVersion": zod.number(),
+  "activeEventSetHash": zod.string().nullish(),
+  "activeEvents": zod.array(zod.object({
+  "kind": zod.enum(['principal_prepayment']),
+  "effectiveDate": zod.coerce.date(),
+  "ordering": zod.enum(['before_scheduled_payment', 'after_scheduled_payment']),
+  "sequence": zod.number().min(1),
+  "amount": zod.number().gt(getReconciliationResponsePriorYearLoansItemActiveEventsItemOneAmountExclusiveMin),
+  "treatment": zod.enum(['keep_payment', 'keep_maturity']),
+  "classification": zod.enum(['ordinary', 'agreement_change']),
+  "source": zod.string().min(1),
+  "reason": zod.string().min(1),
+  "authoredAt": zod.coerce.date(),
+  "author": zod.string().nullish(),
+  "supersedesEventId": zod.string().nullish(),
+  "originEventId": zod.string().nullish()
+}).and(zod.object({
+  "id": zod.string(),
+  "setId": zod.string(),
+  "loanId": zod.string(),
+  "termRevisionId": zod.string()
+}))).describe('Events in the active immutable event set, in canonical effective-date, ordering, and sequence order.'),
+  "activeRateEvents": zod.array(zod.record(zod.string(), zod.unknown())).optional().describe('Active immutable sourced or overridden rate-reset segments.'),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+}))
+}).optional()
+})
+
+
+export const SaveReconciliationParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const saveReconciliationBodyVersionMin = 0;
+
+export const saveReconciliationBodyRowsItemKeyMax = 500;
+
+export const saveReconciliationBodyRowsItemAccountNumberMax = 100;
+
+export const saveReconciliationBodyRowsItemAccountNameMax = 200;
+
+export const saveReconciliationBodyRowsItemSourceReferenceMax = 1000;
+
+export const saveReconciliationBodyRowsItemExplanationMax = 3000;
+
+export const saveReconciliationBodyRowsMax = 1000;
+
+export const saveReconciliationBodyScopeExplanationMax = 4000;
+
+
+
+export const SaveReconciliationBody = zod.object({
+  "version": zod.number().min(saveReconciliationBodyVersionMin),
+  "contextFingerprint": zod.string(),
+  "rows": zod.array(zod.object({
+  "key": zod.string().min(1).max(saveReconciliationBodyRowsItemKeyMax),
+  "amount": zod.number().nullable(),
+  "accountNumber": zod.string().max(saveReconciliationBodyRowsItemAccountNumberMax),
+  "accountName": zod.string().max(saveReconciliationBodyRowsItemAccountNameMax),
+  "sourceReference": zod.string().max(saveReconciliationBodyRowsItemSourceReferenceMax),
+  "explanation": zod.string().max(saveReconciliationBodyRowsItemExplanationMax),
+  "treatment": zod.enum(['unresolved', 'balance_reclassification', 'payment_interest', 'depreciation', 'new_recognition', 'settlement', 'already_recorded', 'scope_difference'])
+})).max(saveReconciliationBodyRowsMax),
+  "scopeExplanation": zod.string().max(saveReconciliationBodyScopeExplanationMax)
+})
+
+export const saveReconciliationResponseRowsItemKeyMax = 500;
+
+export const saveReconciliationResponseRowsItemAccountNumberMax = 100;
+
+export const saveReconciliationResponseRowsItemAccountNameMax = 200;
+
+export const saveReconciliationResponseRowsItemSourceReferenceMax = 1000;
+
+export const saveReconciliationResponseRowsItemExplanationMax = 3000;
+
+export const saveReconciliationResponseConfirmationsItemRowsItemKeyMax = 500;
+
+export const saveReconciliationResponseConfirmationsItemRowsItemAccountNumberMax = 100;
+
+export const saveReconciliationResponseConfirmationsItemRowsItemAccountNameMax = 200;
+
+export const saveReconciliationResponseConfirmationsItemRowsItemSourceReferenceMax = 1000;
+
+export const saveReconciliationResponseConfirmationsItemRowsItemExplanationMax = 3000;
+
+export const saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin = 0;
+export const saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax = 200;
+
+export const saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin = 0;
+export const saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateMax = 100;
+
+export const saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneSalvageMin = 0;
+
+export const saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoExpectedVersionMin = 0;
+
+export const saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoCostMin = 0;
+
+export const saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoLandCostMin = 0;
+
+export const saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoAssetKeyMax = 150;
+
+export const saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoSourceReferenceMax = 1000;
+
+export const saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoRationaleMax = 3000;
+
+export const saveReconciliationResponseLoansItemAgreementNumberMax = 255;
+
+export const saveReconciliationResponseLoansItemFileReferenceMax = 255;
+
+export const saveReconciliationResponseLoansItemLeaseChangesItemCashFlowsItemAmountMin = 0;
+
+export const saveReconciliationResponseLoansItemLeaseChangesItemCashFlowsMax = 1200;
+
+export const saveReconciliationResponseLoansItemLeaseChangesItemSettlementPrincipalMin = 0;
+
+export const saveReconciliationResponseLoansItemLeaseChangesItemSettlementInterestMin = 0;
+
+export const saveReconciliationResponseLoansItemLeaseChangesItemFeesMin = 0;
+
+export const saveReconciliationResponseLoansItemLeaseChangesItemTaxMin = 0;
+
+export const saveReconciliationResponseLoansItemLeaseChangesItemRemainingAssetLifeMonthsMax = 1200;
+
+export const saveReconciliationResponseLoansItemLeaseChangesItemOtherTermsMax = 50;
+
+export const saveReconciliationResponseLoansItemSemiMonthlyFirstDueDayMax = 31;
+
+export const saveReconciliationResponseLoansItemSemiMonthlySecondDueDayMax = 31;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+export const saveReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin = 0;
+
+
+export const saveReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin = 0;
+
+export const saveReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin = 0;
+
+
+
+
+
+
+export const saveReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin = 0;
+
+export const saveReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin = 0;
+
+export const saveReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin = 0;
+
+export const saveReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin = 0;
+
+export const saveReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin = 0;
+
+
+export const saveReconciliationResponseLoansItemActiveEventsItemOneAmountExclusiveMin = 0;
+
+
+
+export const saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin = 0;
+export const saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax = 200;
+
+export const saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin = 0;
+export const saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateMax = 100;
+
+export const saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneSalvageMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoExpectedVersionMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoCostMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoLandCostMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoAssetKeyMax = 150;
+
+export const saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoSourceReferenceMax = 1000;
+
+export const saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoRationaleMax = 3000;
+
+export const saveReconciliationResponsePriorYearLoansItemAgreementNumberMax = 255;
+
+export const saveReconciliationResponsePriorYearLoansItemFileReferenceMax = 255;
+
+export const saveReconciliationResponsePriorYearLoansItemLeaseChangesItemCashFlowsItemAmountMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemLeaseChangesItemCashFlowsMax = 1200;
+
+export const saveReconciliationResponsePriorYearLoansItemLeaseChangesItemSettlementPrincipalMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemLeaseChangesItemSettlementInterestMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemLeaseChangesItemFeesMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemLeaseChangesItemTaxMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemLeaseChangesItemRemainingAssetLifeMonthsMax = 1200;
+
+export const saveReconciliationResponsePriorYearLoansItemLeaseChangesItemOtherTermsMax = 50;
+
+export const saveReconciliationResponsePriorYearLoansItemSemiMonthlyFirstDueDayMax = 31;
+
+export const saveReconciliationResponsePriorYearLoansItemSemiMonthlySecondDueDayMax = 31;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+export const saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin = 0;
+
+
+export const saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin = 0;
+
+
+
+
+
+
+export const saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin = 0;
+
+export const saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin = 0;
+
+
+export const saveReconciliationResponsePriorYearLoansItemActiveEventsItemOneAmountExclusiveMin = 0;
+
+
+
+
+
+export const SaveReconciliationResponse = zod.object({
+  "version": zod.number(),
+  "contextFingerprint": zod.string(),
+  "rows": zod.array(zod.object({
+  "key": zod.string().min(1).max(saveReconciliationResponseRowsItemKeyMax),
+  "amount": zod.number().nullable(),
+  "accountNumber": zod.string().max(saveReconciliationResponseRowsItemAccountNumberMax),
+  "accountName": zod.string().max(saveReconciliationResponseRowsItemAccountNameMax),
+  "sourceReference": zod.string().max(saveReconciliationResponseRowsItemSourceReferenceMax),
+  "explanation": zod.string().max(saveReconciliationResponseRowsItemExplanationMax),
+  "treatment": zod.enum(['unresolved', 'balance_reclassification', 'payment_interest', 'depreciation', 'new_recognition', 'settlement', 'already_recorded', 'scope_difference'])
+})),
+  "scopeExplanation": zod.string(),
+  "reviewStatus": zod.enum(['unreviewed', 'current', 'stale']),
+  "confirmations": zod.array(zod.object({
+  "version": zod.number(),
+  "confirmedAt": zod.string(),
+  "confirmedBy": zod.string(),
+  "contextFingerprint": zod.string(),
+  "inputFingerprint": zod.string(),
+  "rows": zod.array(zod.object({
+  "key": zod.string().min(1).max(saveReconciliationResponseConfirmationsItemRowsItemKeyMax),
+  "amount": zod.number().nullable(),
+  "accountNumber": zod.string().max(saveReconciliationResponseConfirmationsItemRowsItemAccountNumberMax),
+  "accountName": zod.string().max(saveReconciliationResponseConfirmationsItemRowsItemAccountNameMax),
+  "sourceReference": zod.string().max(saveReconciliationResponseConfirmationsItemRowsItemSourceReferenceMax),
+  "explanation": zod.string().max(saveReconciliationResponseConfirmationsItemRowsItemExplanationMax),
+  "treatment": zod.enum(['unresolved', 'balance_reclassification', 'payment_interest', 'depreciation', 'new_recognition', 'settlement', 'already_recorded', 'scope_difference'])
+})),
+  "scopeExplanation": zod.string()
+})),
+  "loans": zod.array(zod.object({
+  "assetPolicyAdoptions": zod.array(zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin).max(saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin).max(saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "expectedVersion": zod.number().min(saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoExpectedVersionMin),
+  "inServiceDate": zod.string().regex(saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp),
+  "cost": zod.number().min(saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoCostMin),
+  "landCost": zod.number().min(saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoLandCostMin),
+  "assetKey": zod.string().min(1).max(saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoAssetKeyMax),
+  "sourceReference": zod.string().min(1).max(saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoSourceReferenceMax),
+  "rationale": zod.string().min(1).max(saveReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoRationaleMax),
+  "clientPolicyVersion": zod.number().nullish()
+})).and(zod.object({
+  "version": zod.number(),
+  "effectiveYearEnd": zod.string(),
+  "adoptedAt": zod.string(),
+  "adoptedBy": zod.string()
+}))).nullish(),
+  "agreementNumber": zod.string().max(saveReconciliationResponseLoansItemAgreementNumberMax).nullish(),
+  "fileReference": zod.string().max(saveReconciliationResponseLoansItemFileReferenceMax).nullish().describe('Supporting-document location in the engagement file.'),
+  "leaseChanges": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(saveReconciliationResponseLoansItemLeaseChangesItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(saveReconciliationResponseLoansItemLeaseChangesItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(saveReconciliationResponseLoansItemLeaseChangesItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(saveReconciliationResponseLoansItemLeaseChangesItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(saveReconciliationResponseLoansItemLeaseChangesItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(saveReconciliationResponseLoansItemLeaseChangesItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(saveReconciliationResponseLoansItemLeaseChangesItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(saveReconciliationResponseLoansItemLeaseChangesItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+})).optional(),
+  "leaseChangeVersion": zod.number().optional(),
+  "id": zod.string(),
+  "fileId": zod.string(),
+  "name": zod.string(),
+  "description": zod.string().optional(),
+  "counterparty": zod.string().nullish(),
+  "isCapitalLease": zod.boolean(),
+  "principal": zod.string(),
+  "downPayment": zod.string().optional(),
+  "interestRate": zod.string(),
+  "rateType": zod.enum(['fixed', 'prime_linked']).optional(),
+  "rateBenchmark": zod.enum(['boc_v80691311', 'boc_v122495']).nullish().describe('Current BoC prime is boc_v80691311; legacy boc_v122495 is returned only as retired, unresolved evidence.'),
+  "contractualPrimeName": zod.string().nullish(),
+  "benchmarkEquivalentToContractualPrime": zod.boolean().nullish(),
+  "rateSpread": zod.string().nullish(),
+  "rateResetFrequency": zod.enum(['immediate', 'monthly', 'quarterly', 'annual']).nullish(),
+  "rateEffectiveConvention": zod.enum(['observation_date', 'next_business_day', 'next_payment_date']).nullish(),
+  "ratePaymentTreatment": zod.enum(['keep_payment', 'keep_maturity']).nullish(),
+  "rateRefreshCheckpointDate": zod.coerce.date().nullish(),
+  "initialFvRateAssumption": zod.record(zod.string(), zod.unknown()).nullish(),
+  "amortizationYears": zod.number(),
+  "termYears": zod.number(),
+  "startDate": zod.coerce.date(),
+  "fiscalYearEnd": zod.coerce.date(),
+  "paymentFrequency": zod.string(),
+  "interestMethod": zod.enum(['actual_365', 'actual_year', 'periodic', 'semi_annual']).nullish().describe('Contractual loan interest calculation; null on a stored loan preserves equal-period legacy schedules.'),
+  "paymentTiming": zod.enum(['beginning', 'end']).describe('Whether scheduled payments are due at the end or beginning of each payment period.'),
+  "graceTermMode": zod.enum(['included', 'added']).describe('Whether grace months are included in the stated term or extend it.'),
+  "firstPaymentDate": zod.coerce.date().nullish(),
+  "semiMonthlyFirstDueDay": zod.number().min(1).max(saveReconciliationResponseLoansItemSemiMonthlyFirstDueDayMax).nullish(),
+  "semiMonthlySecondDueDay": zod.number().min(1).max(saveReconciliationResponseLoansItemSemiMonthlySecondDueDayMax).nullish(),
+  "graceMonths": zod.number().optional(),
+  "graceInterestTreatment": zod.enum(['capitalized', 'none']).optional(),
+  "ioMonths": zod.number(),
+  "specificIoMonths": zod.string(),
+  "balloonPayment": zod.string(),
+  "transferOfOwnership": zod.boolean(),
+  "bargainPurchaseOption": zod.boolean(),
+  "leaseTermPct": zod.string(),
+  "pvPctFairValue": zod.string(),
+  "fairValue": zod.string().optional(),
+  "specializedAsset": zod.boolean(),
+  "assetDescription": zod.string().optional(),
+  "assetCost": zod.string().optional(),
+  "assetUsefulLife": zod.number().optional(),
+  "securityClauses": zod.array(zod.string()).nullish(),
+  "collateralType": zod.string().nullish(),
+  "collateralDescription": zod.string().nullish(),
+  "collateralDepreciableCost": zod.string().nullish(),
+  "collateralLandCost": zod.string().nullish(),
+  "collateralInServiceDate": zod.coerce.date().nullish(),
+  "collateralMethod": zod.string().nullish(),
+  "collateralUsefulLifeYears": zod.number().nullish(),
+  "collateralDecliningRate": zod.string().nullish(),
+  "collateralSalvageValue": zod.string().nullish(),
+  "capitalLeaseRationale": zod.string().optional(),
+  "monthlyPayment": zod.string().optional(),
+  "paymentOverride": zod.string().nullish(),
+  "firstPaymentAmount": zod.string().nullish().describe('Contractual first installment when it differs from the regular payment.'),
+  "leaseAssessmentRate": zod.string().nullish().describe('Lease assessment discount rate, separate from contractual interest.'),
+  "leaseEndingTerms": zod.record(zod.string(), zod.unknown()).nullish().describe('Versioned lease ending evidence. Null retains legacy accounting; non-null is validated deterministically.'),
+  "termMonths": zod.number().optional(),
+  "isOfficeProperty": zod.boolean(),
+  "freeRentMonths": zod.number(),
+  "rentEscalationRate": zod.string(),
+  "rentSteps": zod.array(zod.object({
+  "fromYear": zod.number(),
+  "toYear": zod.number(),
+  "monthlyRent": zod.number(),
+  "annualRatePerSquareFoot": zod.number().nullish()
+})).nullish(),
+  "tenantImprovementAllowance": zod.string(),
+  "otherInducements": zod.string(),
+  "camMonthly": zod.string().nullish(),
+  "inducementReceivedInCash": zod.boolean(),
+  "covenantViolation": zod.boolean(),
+  "rolledFromId": zod.string().optional(),
+  "predecessorAgreementId": zod.string().nullish().describe('Explicit user-selected predecessor agreement; never inferred from annual roll-forward lineage.'),
+  "modificationEffectiveDate": zod.coerce.date().nullish(),
+  "modificationAssessment": zod.object({
+  "status": zod.enum(['confirmed']),
+  "assessmentDate": zod.coerce.date(),
+  "confirmedAt": zod.coerce.date(),
+  "confirmedBy": zod.string().min(1),
+  "evidence": zod.object({
+  "changeSummary": zod.string().min(1),
+  "contractualChanges": zod.array(zod.object({
+  "term": zod.string().min(1),
+  "predecessorValue": zod.string().min(1),
+  "successorValue": zod.string().min(1),
+  "significance": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "qualitativeFactors": zod.array(zod.string().min(1)),
+  "facts": zod.object({
+  "creditorChanged": zod.boolean(),
+  "creditorChangedEvidence": zod.string().optional(),
+  "legalDischarge": zod.boolean(),
+  "legalDischargeEvidence": zod.string().optional(),
+  "relatedParty": zod.boolean(),
+  "relatedPartyEvidence": zod.string().optional()
+}),
+  "quantitativeTest": zod.object({
+  "method": zod.string().min(1),
+  "originalEffectiveRate": zod.number(),
+  "carryingAmount": zod.number(),
+  "originalRemainingCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "modifiedCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "sameDayPaymentTreatment": zod.enum(['include', 'exclude']),
+  "creditorFees": zod.number(),
+  "otherTransactionCosts": zod.number(),
+  "accruedInterest": zod.number(),
+  "accruedInterestTreatment": zod.enum(['included_in_carrying_amount', 'include_in_cash_flows', 'add_to_carrying_amount', 'exclude']),
+  "predecessorAmount": zod.number().optional(),
+  "successorAmount": zod.number().optional(),
+  "presentValueOfOriginalRemainingCashFlows": zod.number().describe('Canonical server-computed denominator: present value of remaining original cash flows at the original effective rate.'),
+  "presentValueOfModifiedCashFlows": zod.number().describe('Canonical server-computed present value of modified cash flows, including applicable creditor fees and accrued interest treatment.'),
+  "differenceAmount": zod.number(),
+  "differencePercent": zod.number(),
+  "retainedFeesAndCosts": zod.number().min(saveReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin).describe('Separately evidenced prior unamortized fees and costs; never includes current transaction costs.'),
+  "retainedFeesAndCostsSourceReference": zod.string().min(1),
+  "newFeesAndCosts": zod.number().min(saveReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin).describe('Resulting-basis input equal to creditorFees plus otherTransactionCosts.'),
+  "settlementConsideration": zod.number().min(saveReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin).optional().describe('Explicit settlement consideration. Required and greater than zero when the accountant concludes extinguishment; never inferred from present value.'),
+  "recommendation": zod.enum(['derecognize_original', 'account_as_modification'])
+}).nullish()
+}),
+  "conclusion": zod.object({
+  "agreementChangeType": zod.enum(['renewal', 'modification']),
+  "accountingTreatment": zod.enum(['continuation', 'extinguishment', 'new_lease']),
+  "rationale": zod.string().min(1),
+  "leaseTransition": zod.object({
+  "predecessorLeaseType": zod.enum(['operating', 'capital']),
+  "originalLeaseTerminated": zod.boolean(),
+  "replacementLeaseExecuted": zod.boolean(),
+  "terminationEvidenceReference": zod.string().min(1),
+  "entryDate": zod.coerce.date(),
+  "debitAccount": zod.string().min(1),
+  "creditAccount": zod.string().min(1),
+  "amount": zod.number(),
+  "entryEvidenceReference": zod.string().min(1),
+  "predecessorDeferredRentAsset": zod.number().min(saveReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin).nullable(),
+  "predecessorDeferredRentLiability": zod.number().min(saveReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin).nullable(),
+  "predecessorAssetCost": zod.number().min(saveReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin).nullable(),
+  "predecessorAccumulatedDepreciation": zod.number().min(saveReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin).nullable(),
+  "successorInitialAmount": zod.number().min(saveReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin)
+}).optional()
+})
+}).nullish(),
+  "masterAgreementId": zod.string().nullish(),
+  "fvRate": zod.string().optional(),
+  "fvDecision": zod.enum(['use_fv', 'trivial', 'immaterial']).optional(),
+  "fvDecisionNote": zod.string().optional(),
+  "dismissedFindings": zod.array(zod.string()).nullish(),
+  "sourceDocumentName": zod.string().nullish(),
+  "currentRevisionId": zod.string().nullish(),
+  "currentRevisionHash": zod.string().nullish(),
+  "calculationVersion": zod.string().nullish(),
+  "activeEventSetId": zod.string().nullish(),
+  "activeEventSetVersion": zod.number(),
+  "activeEventSetHash": zod.string().nullish(),
+  "activeEvents": zod.array(zod.object({
+  "kind": zod.enum(['principal_prepayment']),
+  "effectiveDate": zod.coerce.date(),
+  "ordering": zod.enum(['before_scheduled_payment', 'after_scheduled_payment']),
+  "sequence": zod.number().min(1),
+  "amount": zod.number().gt(saveReconciliationResponseLoansItemActiveEventsItemOneAmountExclusiveMin),
+  "treatment": zod.enum(['keep_payment', 'keep_maturity']),
+  "classification": zod.enum(['ordinary', 'agreement_change']),
+  "source": zod.string().min(1),
+  "reason": zod.string().min(1),
+  "authoredAt": zod.coerce.date(),
+  "author": zod.string().nullish(),
+  "supersedesEventId": zod.string().nullish(),
+  "originEventId": zod.string().nullish()
+}).and(zod.object({
+  "id": zod.string(),
+  "setId": zod.string(),
+  "loanId": zod.string(),
+  "termRevisionId": zod.string()
+}))).describe('Events in the active immutable event set, in canonical effective-date, ordering, and sequence order.'),
+  "activeRateEvents": zod.array(zod.record(zod.string(), zod.unknown())).optional().describe('Active immutable sourced or overridden rate-reset segments.'),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})),
+  "fiscalYearEnd": zod.string(),
+  "clientName": zod.string(),
+  "priorYear": zod.object({
+  "fiscalYearEnd": zod.string(),
+  "loans": zod.array(zod.object({
+  "assetPolicyAdoptions": zod.array(zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin).max(saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin).max(saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "expectedVersion": zod.number().min(saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoExpectedVersionMin),
+  "inServiceDate": zod.string().regex(saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp),
+  "cost": zod.number().min(saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoCostMin),
+  "landCost": zod.number().min(saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoLandCostMin),
+  "assetKey": zod.string().min(1).max(saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoAssetKeyMax),
+  "sourceReference": zod.string().min(1).max(saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoSourceReferenceMax),
+  "rationale": zod.string().min(1).max(saveReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoRationaleMax),
+  "clientPolicyVersion": zod.number().nullish()
+})).and(zod.object({
+  "version": zod.number(),
+  "effectiveYearEnd": zod.string(),
+  "adoptedAt": zod.string(),
+  "adoptedBy": zod.string()
+}))).nullish(),
+  "agreementNumber": zod.string().max(saveReconciliationResponsePriorYearLoansItemAgreementNumberMax).nullish(),
+  "fileReference": zod.string().max(saveReconciliationResponsePriorYearLoansItemFileReferenceMax).nullish().describe('Supporting-document location in the engagement file.'),
+  "leaseChanges": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(saveReconciliationResponsePriorYearLoansItemLeaseChangesItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(saveReconciliationResponsePriorYearLoansItemLeaseChangesItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(saveReconciliationResponsePriorYearLoansItemLeaseChangesItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(saveReconciliationResponsePriorYearLoansItemLeaseChangesItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(saveReconciliationResponsePriorYearLoansItemLeaseChangesItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(saveReconciliationResponsePriorYearLoansItemLeaseChangesItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(saveReconciliationResponsePriorYearLoansItemLeaseChangesItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(saveReconciliationResponsePriorYearLoansItemLeaseChangesItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+})).optional(),
+  "leaseChangeVersion": zod.number().optional(),
+  "id": zod.string(),
+  "fileId": zod.string(),
+  "name": zod.string(),
+  "description": zod.string().optional(),
+  "counterparty": zod.string().nullish(),
+  "isCapitalLease": zod.boolean(),
+  "principal": zod.string(),
+  "downPayment": zod.string().optional(),
+  "interestRate": zod.string(),
+  "rateType": zod.enum(['fixed', 'prime_linked']).optional(),
+  "rateBenchmark": zod.enum(['boc_v80691311', 'boc_v122495']).nullish().describe('Current BoC prime is boc_v80691311; legacy boc_v122495 is returned only as retired, unresolved evidence.'),
+  "contractualPrimeName": zod.string().nullish(),
+  "benchmarkEquivalentToContractualPrime": zod.boolean().nullish(),
+  "rateSpread": zod.string().nullish(),
+  "rateResetFrequency": zod.enum(['immediate', 'monthly', 'quarterly', 'annual']).nullish(),
+  "rateEffectiveConvention": zod.enum(['observation_date', 'next_business_day', 'next_payment_date']).nullish(),
+  "ratePaymentTreatment": zod.enum(['keep_payment', 'keep_maturity']).nullish(),
+  "rateRefreshCheckpointDate": zod.coerce.date().nullish(),
+  "initialFvRateAssumption": zod.record(zod.string(), zod.unknown()).nullish(),
+  "amortizationYears": zod.number(),
+  "termYears": zod.number(),
+  "startDate": zod.coerce.date(),
+  "fiscalYearEnd": zod.coerce.date(),
+  "paymentFrequency": zod.string(),
+  "interestMethod": zod.enum(['actual_365', 'actual_year', 'periodic', 'semi_annual']).nullish().describe('Contractual loan interest calculation; null on a stored loan preserves equal-period legacy schedules.'),
+  "paymentTiming": zod.enum(['beginning', 'end']).describe('Whether scheduled payments are due at the end or beginning of each payment period.'),
+  "graceTermMode": zod.enum(['included', 'added']).describe('Whether grace months are included in the stated term or extend it.'),
+  "firstPaymentDate": zod.coerce.date().nullish(),
+  "semiMonthlyFirstDueDay": zod.number().min(1).max(saveReconciliationResponsePriorYearLoansItemSemiMonthlyFirstDueDayMax).nullish(),
+  "semiMonthlySecondDueDay": zod.number().min(1).max(saveReconciliationResponsePriorYearLoansItemSemiMonthlySecondDueDayMax).nullish(),
+  "graceMonths": zod.number().optional(),
+  "graceInterestTreatment": zod.enum(['capitalized', 'none']).optional(),
+  "ioMonths": zod.number(),
+  "specificIoMonths": zod.string(),
+  "balloonPayment": zod.string(),
+  "transferOfOwnership": zod.boolean(),
+  "bargainPurchaseOption": zod.boolean(),
+  "leaseTermPct": zod.string(),
+  "pvPctFairValue": zod.string(),
+  "fairValue": zod.string().optional(),
+  "specializedAsset": zod.boolean(),
+  "assetDescription": zod.string().optional(),
+  "assetCost": zod.string().optional(),
+  "assetUsefulLife": zod.number().optional(),
+  "securityClauses": zod.array(zod.string()).nullish(),
+  "collateralType": zod.string().nullish(),
+  "collateralDescription": zod.string().nullish(),
+  "collateralDepreciableCost": zod.string().nullish(),
+  "collateralLandCost": zod.string().nullish(),
+  "collateralInServiceDate": zod.coerce.date().nullish(),
+  "collateralMethod": zod.string().nullish(),
+  "collateralUsefulLifeYears": zod.number().nullish(),
+  "collateralDecliningRate": zod.string().nullish(),
+  "collateralSalvageValue": zod.string().nullish(),
+  "capitalLeaseRationale": zod.string().optional(),
+  "monthlyPayment": zod.string().optional(),
+  "paymentOverride": zod.string().nullish(),
+  "firstPaymentAmount": zod.string().nullish().describe('Contractual first installment when it differs from the regular payment.'),
+  "leaseAssessmentRate": zod.string().nullish().describe('Lease assessment discount rate, separate from contractual interest.'),
+  "leaseEndingTerms": zod.record(zod.string(), zod.unknown()).nullish().describe('Versioned lease ending evidence. Null retains legacy accounting; non-null is validated deterministically.'),
+  "termMonths": zod.number().optional(),
+  "isOfficeProperty": zod.boolean(),
+  "freeRentMonths": zod.number(),
+  "rentEscalationRate": zod.string(),
+  "rentSteps": zod.array(zod.object({
+  "fromYear": zod.number(),
+  "toYear": zod.number(),
+  "monthlyRent": zod.number(),
+  "annualRatePerSquareFoot": zod.number().nullish()
+})).nullish(),
+  "tenantImprovementAllowance": zod.string(),
+  "otherInducements": zod.string(),
+  "camMonthly": zod.string().nullish(),
+  "inducementReceivedInCash": zod.boolean(),
+  "covenantViolation": zod.boolean(),
+  "rolledFromId": zod.string().optional(),
+  "predecessorAgreementId": zod.string().nullish().describe('Explicit user-selected predecessor agreement; never inferred from annual roll-forward lineage.'),
+  "modificationEffectiveDate": zod.coerce.date().nullish(),
+  "modificationAssessment": zod.object({
+  "status": zod.enum(['confirmed']),
+  "assessmentDate": zod.coerce.date(),
+  "confirmedAt": zod.coerce.date(),
+  "confirmedBy": zod.string().min(1),
+  "evidence": zod.object({
+  "changeSummary": zod.string().min(1),
+  "contractualChanges": zod.array(zod.object({
+  "term": zod.string().min(1),
+  "predecessorValue": zod.string().min(1),
+  "successorValue": zod.string().min(1),
+  "significance": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "qualitativeFactors": zod.array(zod.string().min(1)),
+  "facts": zod.object({
+  "creditorChanged": zod.boolean(),
+  "creditorChangedEvidence": zod.string().optional(),
+  "legalDischarge": zod.boolean(),
+  "legalDischargeEvidence": zod.string().optional(),
+  "relatedParty": zod.boolean(),
+  "relatedPartyEvidence": zod.string().optional()
+}),
+  "quantitativeTest": zod.object({
+  "method": zod.string().min(1),
+  "originalEffectiveRate": zod.number(),
+  "carryingAmount": zod.number(),
+  "originalRemainingCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "modifiedCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "sameDayPaymentTreatment": zod.enum(['include', 'exclude']),
+  "creditorFees": zod.number(),
+  "otherTransactionCosts": zod.number(),
+  "accruedInterest": zod.number(),
+  "accruedInterestTreatment": zod.enum(['included_in_carrying_amount', 'include_in_cash_flows', 'add_to_carrying_amount', 'exclude']),
+  "predecessorAmount": zod.number().optional(),
+  "successorAmount": zod.number().optional(),
+  "presentValueOfOriginalRemainingCashFlows": zod.number().describe('Canonical server-computed denominator: present value of remaining original cash flows at the original effective rate.'),
+  "presentValueOfModifiedCashFlows": zod.number().describe('Canonical server-computed present value of modified cash flows, including applicable creditor fees and accrued interest treatment.'),
+  "differenceAmount": zod.number(),
+  "differencePercent": zod.number(),
+  "retainedFeesAndCosts": zod.number().min(saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin).describe('Separately evidenced prior unamortized fees and costs; never includes current transaction costs.'),
+  "retainedFeesAndCostsSourceReference": zod.string().min(1),
+  "newFeesAndCosts": zod.number().min(saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin).describe('Resulting-basis input equal to creditorFees plus otherTransactionCosts.'),
+  "settlementConsideration": zod.number().min(saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin).optional().describe('Explicit settlement consideration. Required and greater than zero when the accountant concludes extinguishment; never inferred from present value.'),
+  "recommendation": zod.enum(['derecognize_original', 'account_as_modification'])
+}).nullish()
+}),
+  "conclusion": zod.object({
+  "agreementChangeType": zod.enum(['renewal', 'modification']),
+  "accountingTreatment": zod.enum(['continuation', 'extinguishment', 'new_lease']),
+  "rationale": zod.string().min(1),
+  "leaseTransition": zod.object({
+  "predecessorLeaseType": zod.enum(['operating', 'capital']),
+  "originalLeaseTerminated": zod.boolean(),
+  "replacementLeaseExecuted": zod.boolean(),
+  "terminationEvidenceReference": zod.string().min(1),
+  "entryDate": zod.coerce.date(),
+  "debitAccount": zod.string().min(1),
+  "creditAccount": zod.string().min(1),
+  "amount": zod.number(),
+  "entryEvidenceReference": zod.string().min(1),
+  "predecessorDeferredRentAsset": zod.number().min(saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin).nullable(),
+  "predecessorDeferredRentLiability": zod.number().min(saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin).nullable(),
+  "predecessorAssetCost": zod.number().min(saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin).nullable(),
+  "predecessorAccumulatedDepreciation": zod.number().min(saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin).nullable(),
+  "successorInitialAmount": zod.number().min(saveReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin)
+}).optional()
+})
+}).nullish(),
+  "masterAgreementId": zod.string().nullish(),
+  "fvRate": zod.string().optional(),
+  "fvDecision": zod.enum(['use_fv', 'trivial', 'immaterial']).optional(),
+  "fvDecisionNote": zod.string().optional(),
+  "dismissedFindings": zod.array(zod.string()).nullish(),
+  "sourceDocumentName": zod.string().nullish(),
+  "currentRevisionId": zod.string().nullish(),
+  "currentRevisionHash": zod.string().nullish(),
+  "calculationVersion": zod.string().nullish(),
+  "activeEventSetId": zod.string().nullish(),
+  "activeEventSetVersion": zod.number(),
+  "activeEventSetHash": zod.string().nullish(),
+  "activeEvents": zod.array(zod.object({
+  "kind": zod.enum(['principal_prepayment']),
+  "effectiveDate": zod.coerce.date(),
+  "ordering": zod.enum(['before_scheduled_payment', 'after_scheduled_payment']),
+  "sequence": zod.number().min(1),
+  "amount": zod.number().gt(saveReconciliationResponsePriorYearLoansItemActiveEventsItemOneAmountExclusiveMin),
+  "treatment": zod.enum(['keep_payment', 'keep_maturity']),
+  "classification": zod.enum(['ordinary', 'agreement_change']),
+  "source": zod.string().min(1),
+  "reason": zod.string().min(1),
+  "authoredAt": zod.coerce.date(),
+  "author": zod.string().nullish(),
+  "supersedesEventId": zod.string().nullish(),
+  "originEventId": zod.string().nullish()
+}).and(zod.object({
+  "id": zod.string(),
+  "setId": zod.string(),
+  "loanId": zod.string(),
+  "termRevisionId": zod.string()
+}))).describe('Events in the active immutable event set, in canonical effective-date, ordering, and sequence order.'),
+  "activeRateEvents": zod.array(zod.record(zod.string(), zod.unknown())).optional().describe('Active immutable sourced or overridden rate-reset segments.'),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+}))
+}).optional()
+})
+
+
+export const ConfirmReconciliationParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const confirmReconciliationBodyVersionMin = 0;
+
+export const confirmReconciliationBodyRowsItemKeyMax = 500;
+
+export const confirmReconciliationBodyRowsItemAccountNumberMax = 100;
+
+export const confirmReconciliationBodyRowsItemAccountNameMax = 200;
+
+export const confirmReconciliationBodyRowsItemSourceReferenceMax = 1000;
+
+export const confirmReconciliationBodyRowsItemExplanationMax = 3000;
+
+export const confirmReconciliationBodyRowsMax = 1000;
+
+export const confirmReconciliationBodyScopeExplanationMax = 4000;
+
+
+
+export const ConfirmReconciliationBody = zod.object({
+  "version": zod.number().min(confirmReconciliationBodyVersionMin),
+  "contextFingerprint": zod.string(),
+  "rows": zod.array(zod.object({
+  "key": zod.string().min(1).max(confirmReconciliationBodyRowsItemKeyMax),
+  "amount": zod.number().nullable(),
+  "accountNumber": zod.string().max(confirmReconciliationBodyRowsItemAccountNumberMax),
+  "accountName": zod.string().max(confirmReconciliationBodyRowsItemAccountNameMax),
+  "sourceReference": zod.string().max(confirmReconciliationBodyRowsItemSourceReferenceMax),
+  "explanation": zod.string().max(confirmReconciliationBodyRowsItemExplanationMax),
+  "treatment": zod.enum(['unresolved', 'balance_reclassification', 'payment_interest', 'depreciation', 'new_recognition', 'settlement', 'already_recorded', 'scope_difference'])
+})).max(confirmReconciliationBodyRowsMax),
+  "scopeExplanation": zod.string().max(confirmReconciliationBodyScopeExplanationMax)
+})
+
+export const confirmReconciliationResponseRowsItemKeyMax = 500;
+
+export const confirmReconciliationResponseRowsItemAccountNumberMax = 100;
+
+export const confirmReconciliationResponseRowsItemAccountNameMax = 200;
+
+export const confirmReconciliationResponseRowsItemSourceReferenceMax = 1000;
+
+export const confirmReconciliationResponseRowsItemExplanationMax = 3000;
+
+export const confirmReconciliationResponseConfirmationsItemRowsItemKeyMax = 500;
+
+export const confirmReconciliationResponseConfirmationsItemRowsItemAccountNumberMax = 100;
+
+export const confirmReconciliationResponseConfirmationsItemRowsItemAccountNameMax = 200;
+
+export const confirmReconciliationResponseConfirmationsItemRowsItemSourceReferenceMax = 1000;
+
+export const confirmReconciliationResponseConfirmationsItemRowsItemExplanationMax = 3000;
+
+export const confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin = 0;
+export const confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax = 200;
+
+export const confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin = 0;
+export const confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateMax = 100;
+
+export const confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneSalvageMin = 0;
+
+export const confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoExpectedVersionMin = 0;
+
+export const confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoCostMin = 0;
+
+export const confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoLandCostMin = 0;
+
+export const confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoAssetKeyMax = 150;
+
+export const confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoSourceReferenceMax = 1000;
+
+export const confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoRationaleMax = 3000;
+
+export const confirmReconciliationResponseLoansItemAgreementNumberMax = 255;
+
+export const confirmReconciliationResponseLoansItemFileReferenceMax = 255;
+
+export const confirmReconciliationResponseLoansItemLeaseChangesItemCashFlowsItemAmountMin = 0;
+
+export const confirmReconciliationResponseLoansItemLeaseChangesItemCashFlowsMax = 1200;
+
+export const confirmReconciliationResponseLoansItemLeaseChangesItemSettlementPrincipalMin = 0;
+
+export const confirmReconciliationResponseLoansItemLeaseChangesItemSettlementInterestMin = 0;
+
+export const confirmReconciliationResponseLoansItemLeaseChangesItemFeesMin = 0;
+
+export const confirmReconciliationResponseLoansItemLeaseChangesItemTaxMin = 0;
+
+export const confirmReconciliationResponseLoansItemLeaseChangesItemRemainingAssetLifeMonthsMax = 1200;
+
+export const confirmReconciliationResponseLoansItemLeaseChangesItemOtherTermsMax = 50;
+
+export const confirmReconciliationResponseLoansItemSemiMonthlyFirstDueDayMax = 31;
+
+export const confirmReconciliationResponseLoansItemSemiMonthlySecondDueDayMax = 31;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+export const confirmReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin = 0;
+
+
+export const confirmReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin = 0;
+
+export const confirmReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin = 0;
+
+
+
+
+
+
+export const confirmReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin = 0;
+
+export const confirmReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin = 0;
+
+export const confirmReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin = 0;
+
+export const confirmReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin = 0;
+
+export const confirmReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin = 0;
+
+
+export const confirmReconciliationResponseLoansItemActiveEventsItemOneAmountExclusiveMin = 0;
+
+
+
+export const confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin = 0;
+export const confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax = 200;
+
+export const confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin = 0;
+export const confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateMax = 100;
+
+export const confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneSalvageMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoExpectedVersionMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoCostMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoLandCostMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoAssetKeyMax = 150;
+
+export const confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoSourceReferenceMax = 1000;
+
+export const confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoRationaleMax = 3000;
+
+export const confirmReconciliationResponsePriorYearLoansItemAgreementNumberMax = 255;
+
+export const confirmReconciliationResponsePriorYearLoansItemFileReferenceMax = 255;
+
+export const confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemCashFlowsItemAmountMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemCashFlowsMax = 1200;
+
+export const confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemSettlementPrincipalMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemSettlementInterestMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemFeesMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemTaxMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemRemainingAssetLifeMonthsMax = 1200;
+
+export const confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemOtherTermsMax = 50;
+
+export const confirmReconciliationResponsePriorYearLoansItemSemiMonthlyFirstDueDayMax = 31;
+
+export const confirmReconciliationResponsePriorYearLoansItemSemiMonthlySecondDueDayMax = 31;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+export const confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin = 0;
+
+
+export const confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin = 0;
+
+
+
+
+
+
+export const confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin = 0;
+
+export const confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin = 0;
+
+
+export const confirmReconciliationResponsePriorYearLoansItemActiveEventsItemOneAmountExclusiveMin = 0;
+
+
+
+
+
+export const ConfirmReconciliationResponse = zod.object({
+  "version": zod.number(),
+  "contextFingerprint": zod.string(),
+  "rows": zod.array(zod.object({
+  "key": zod.string().min(1).max(confirmReconciliationResponseRowsItemKeyMax),
+  "amount": zod.number().nullable(),
+  "accountNumber": zod.string().max(confirmReconciliationResponseRowsItemAccountNumberMax),
+  "accountName": zod.string().max(confirmReconciliationResponseRowsItemAccountNameMax),
+  "sourceReference": zod.string().max(confirmReconciliationResponseRowsItemSourceReferenceMax),
+  "explanation": zod.string().max(confirmReconciliationResponseRowsItemExplanationMax),
+  "treatment": zod.enum(['unresolved', 'balance_reclassification', 'payment_interest', 'depreciation', 'new_recognition', 'settlement', 'already_recorded', 'scope_difference'])
+})),
+  "scopeExplanation": zod.string(),
+  "reviewStatus": zod.enum(['unreviewed', 'current', 'stale']),
+  "confirmations": zod.array(zod.object({
+  "version": zod.number(),
+  "confirmedAt": zod.string(),
+  "confirmedBy": zod.string(),
+  "contextFingerprint": zod.string(),
+  "inputFingerprint": zod.string(),
+  "rows": zod.array(zod.object({
+  "key": zod.string().min(1).max(confirmReconciliationResponseConfirmationsItemRowsItemKeyMax),
+  "amount": zod.number().nullable(),
+  "accountNumber": zod.string().max(confirmReconciliationResponseConfirmationsItemRowsItemAccountNumberMax),
+  "accountName": zod.string().max(confirmReconciliationResponseConfirmationsItemRowsItemAccountNameMax),
+  "sourceReference": zod.string().max(confirmReconciliationResponseConfirmationsItemRowsItemSourceReferenceMax),
+  "explanation": zod.string().max(confirmReconciliationResponseConfirmationsItemRowsItemExplanationMax),
+  "treatment": zod.enum(['unresolved', 'balance_reclassification', 'payment_interest', 'depreciation', 'new_recognition', 'settlement', 'already_recorded', 'scope_difference'])
+})),
+  "scopeExplanation": zod.string()
+})),
+  "loans": zod.array(zod.object({
+  "assetPolicyAdoptions": zod.array(zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin).max(confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin).max(confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "expectedVersion": zod.number().min(confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoExpectedVersionMin),
+  "inServiceDate": zod.string().regex(confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp),
+  "cost": zod.number().min(confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoCostMin),
+  "landCost": zod.number().min(confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoLandCostMin),
+  "assetKey": zod.string().min(1).max(confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoAssetKeyMax),
+  "sourceReference": zod.string().min(1).max(confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoSourceReferenceMax),
+  "rationale": zod.string().min(1).max(confirmReconciliationResponseLoansItemAssetPolicyAdoptionsItemOneTwoRationaleMax),
+  "clientPolicyVersion": zod.number().nullish()
+})).and(zod.object({
+  "version": zod.number(),
+  "effectiveYearEnd": zod.string(),
+  "adoptedAt": zod.string(),
+  "adoptedBy": zod.string()
+}))).nullish(),
+  "agreementNumber": zod.string().max(confirmReconciliationResponseLoansItemAgreementNumberMax).nullish(),
+  "fileReference": zod.string().max(confirmReconciliationResponseLoansItemFileReferenceMax).nullish().describe('Supporting-document location in the engagement file.'),
+  "leaseChanges": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(confirmReconciliationResponseLoansItemLeaseChangesItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(confirmReconciliationResponseLoansItemLeaseChangesItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(confirmReconciliationResponseLoansItemLeaseChangesItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(confirmReconciliationResponseLoansItemLeaseChangesItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(confirmReconciliationResponseLoansItemLeaseChangesItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(confirmReconciliationResponseLoansItemLeaseChangesItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(confirmReconciliationResponseLoansItemLeaseChangesItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(confirmReconciliationResponseLoansItemLeaseChangesItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+})).optional(),
+  "leaseChangeVersion": zod.number().optional(),
+  "id": zod.string(),
+  "fileId": zod.string(),
+  "name": zod.string(),
+  "description": zod.string().optional(),
+  "counterparty": zod.string().nullish(),
+  "isCapitalLease": zod.boolean(),
+  "principal": zod.string(),
+  "downPayment": zod.string().optional(),
+  "interestRate": zod.string(),
+  "rateType": zod.enum(['fixed', 'prime_linked']).optional(),
+  "rateBenchmark": zod.enum(['boc_v80691311', 'boc_v122495']).nullish().describe('Current BoC prime is boc_v80691311; legacy boc_v122495 is returned only as retired, unresolved evidence.'),
+  "contractualPrimeName": zod.string().nullish(),
+  "benchmarkEquivalentToContractualPrime": zod.boolean().nullish(),
+  "rateSpread": zod.string().nullish(),
+  "rateResetFrequency": zod.enum(['immediate', 'monthly', 'quarterly', 'annual']).nullish(),
+  "rateEffectiveConvention": zod.enum(['observation_date', 'next_business_day', 'next_payment_date']).nullish(),
+  "ratePaymentTreatment": zod.enum(['keep_payment', 'keep_maturity']).nullish(),
+  "rateRefreshCheckpointDate": zod.coerce.date().nullish(),
+  "initialFvRateAssumption": zod.record(zod.string(), zod.unknown()).nullish(),
+  "amortizationYears": zod.number(),
+  "termYears": zod.number(),
+  "startDate": zod.coerce.date(),
+  "fiscalYearEnd": zod.coerce.date(),
+  "paymentFrequency": zod.string(),
+  "interestMethod": zod.enum(['actual_365', 'actual_year', 'periodic', 'semi_annual']).nullish().describe('Contractual loan interest calculation; null on a stored loan preserves equal-period legacy schedules.'),
+  "paymentTiming": zod.enum(['beginning', 'end']).describe('Whether scheduled payments are due at the end or beginning of each payment period.'),
+  "graceTermMode": zod.enum(['included', 'added']).describe('Whether grace months are included in the stated term or extend it.'),
+  "firstPaymentDate": zod.coerce.date().nullish(),
+  "semiMonthlyFirstDueDay": zod.number().min(1).max(confirmReconciliationResponseLoansItemSemiMonthlyFirstDueDayMax).nullish(),
+  "semiMonthlySecondDueDay": zod.number().min(1).max(confirmReconciliationResponseLoansItemSemiMonthlySecondDueDayMax).nullish(),
+  "graceMonths": zod.number().optional(),
+  "graceInterestTreatment": zod.enum(['capitalized', 'none']).optional(),
+  "ioMonths": zod.number(),
+  "specificIoMonths": zod.string(),
+  "balloonPayment": zod.string(),
+  "transferOfOwnership": zod.boolean(),
+  "bargainPurchaseOption": zod.boolean(),
+  "leaseTermPct": zod.string(),
+  "pvPctFairValue": zod.string(),
+  "fairValue": zod.string().optional(),
+  "specializedAsset": zod.boolean(),
+  "assetDescription": zod.string().optional(),
+  "assetCost": zod.string().optional(),
+  "assetUsefulLife": zod.number().optional(),
+  "securityClauses": zod.array(zod.string()).nullish(),
+  "collateralType": zod.string().nullish(),
+  "collateralDescription": zod.string().nullish(),
+  "collateralDepreciableCost": zod.string().nullish(),
+  "collateralLandCost": zod.string().nullish(),
+  "collateralInServiceDate": zod.coerce.date().nullish(),
+  "collateralMethod": zod.string().nullish(),
+  "collateralUsefulLifeYears": zod.number().nullish(),
+  "collateralDecliningRate": zod.string().nullish(),
+  "collateralSalvageValue": zod.string().nullish(),
+  "capitalLeaseRationale": zod.string().optional(),
+  "monthlyPayment": zod.string().optional(),
+  "paymentOverride": zod.string().nullish(),
+  "firstPaymentAmount": zod.string().nullish().describe('Contractual first installment when it differs from the regular payment.'),
+  "leaseAssessmentRate": zod.string().nullish().describe('Lease assessment discount rate, separate from contractual interest.'),
+  "leaseEndingTerms": zod.record(zod.string(), zod.unknown()).nullish().describe('Versioned lease ending evidence. Null retains legacy accounting; non-null is validated deterministically.'),
+  "termMonths": zod.number().optional(),
+  "isOfficeProperty": zod.boolean(),
+  "freeRentMonths": zod.number(),
+  "rentEscalationRate": zod.string(),
+  "rentSteps": zod.array(zod.object({
+  "fromYear": zod.number(),
+  "toYear": zod.number(),
+  "monthlyRent": zod.number(),
+  "annualRatePerSquareFoot": zod.number().nullish()
+})).nullish(),
+  "tenantImprovementAllowance": zod.string(),
+  "otherInducements": zod.string(),
+  "camMonthly": zod.string().nullish(),
+  "inducementReceivedInCash": zod.boolean(),
+  "covenantViolation": zod.boolean(),
+  "rolledFromId": zod.string().optional(),
+  "predecessorAgreementId": zod.string().nullish().describe('Explicit user-selected predecessor agreement; never inferred from annual roll-forward lineage.'),
+  "modificationEffectiveDate": zod.coerce.date().nullish(),
+  "modificationAssessment": zod.object({
+  "status": zod.enum(['confirmed']),
+  "assessmentDate": zod.coerce.date(),
+  "confirmedAt": zod.coerce.date(),
+  "confirmedBy": zod.string().min(1),
+  "evidence": zod.object({
+  "changeSummary": zod.string().min(1),
+  "contractualChanges": zod.array(zod.object({
+  "term": zod.string().min(1),
+  "predecessorValue": zod.string().min(1),
+  "successorValue": zod.string().min(1),
+  "significance": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "qualitativeFactors": zod.array(zod.string().min(1)),
+  "facts": zod.object({
+  "creditorChanged": zod.boolean(),
+  "creditorChangedEvidence": zod.string().optional(),
+  "legalDischarge": zod.boolean(),
+  "legalDischargeEvidence": zod.string().optional(),
+  "relatedParty": zod.boolean(),
+  "relatedPartyEvidence": zod.string().optional()
+}),
+  "quantitativeTest": zod.object({
+  "method": zod.string().min(1),
+  "originalEffectiveRate": zod.number(),
+  "carryingAmount": zod.number(),
+  "originalRemainingCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "modifiedCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "sameDayPaymentTreatment": zod.enum(['include', 'exclude']),
+  "creditorFees": zod.number(),
+  "otherTransactionCosts": zod.number(),
+  "accruedInterest": zod.number(),
+  "accruedInterestTreatment": zod.enum(['included_in_carrying_amount', 'include_in_cash_flows', 'add_to_carrying_amount', 'exclude']),
+  "predecessorAmount": zod.number().optional(),
+  "successorAmount": zod.number().optional(),
+  "presentValueOfOriginalRemainingCashFlows": zod.number().describe('Canonical server-computed denominator: present value of remaining original cash flows at the original effective rate.'),
+  "presentValueOfModifiedCashFlows": zod.number().describe('Canonical server-computed present value of modified cash flows, including applicable creditor fees and accrued interest treatment.'),
+  "differenceAmount": zod.number(),
+  "differencePercent": zod.number(),
+  "retainedFeesAndCosts": zod.number().min(confirmReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin).describe('Separately evidenced prior unamortized fees and costs; never includes current transaction costs.'),
+  "retainedFeesAndCostsSourceReference": zod.string().min(1),
+  "newFeesAndCosts": zod.number().min(confirmReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin).describe('Resulting-basis input equal to creditorFees plus otherTransactionCosts.'),
+  "settlementConsideration": zod.number().min(confirmReconciliationResponseLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin).optional().describe('Explicit settlement consideration. Required and greater than zero when the accountant concludes extinguishment; never inferred from present value.'),
+  "recommendation": zod.enum(['derecognize_original', 'account_as_modification'])
+}).nullish()
+}),
+  "conclusion": zod.object({
+  "agreementChangeType": zod.enum(['renewal', 'modification']),
+  "accountingTreatment": zod.enum(['continuation', 'extinguishment', 'new_lease']),
+  "rationale": zod.string().min(1),
+  "leaseTransition": zod.object({
+  "predecessorLeaseType": zod.enum(['operating', 'capital']),
+  "originalLeaseTerminated": zod.boolean(),
+  "replacementLeaseExecuted": zod.boolean(),
+  "terminationEvidenceReference": zod.string().min(1),
+  "entryDate": zod.coerce.date(),
+  "debitAccount": zod.string().min(1),
+  "creditAccount": zod.string().min(1),
+  "amount": zod.number(),
+  "entryEvidenceReference": zod.string().min(1),
+  "predecessorDeferredRentAsset": zod.number().min(confirmReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin).nullable(),
+  "predecessorDeferredRentLiability": zod.number().min(confirmReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin).nullable(),
+  "predecessorAssetCost": zod.number().min(confirmReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin).nullable(),
+  "predecessorAccumulatedDepreciation": zod.number().min(confirmReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin).nullable(),
+  "successorInitialAmount": zod.number().min(confirmReconciliationResponseLoansItemModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin)
+}).optional()
+})
+}).nullish(),
+  "masterAgreementId": zod.string().nullish(),
+  "fvRate": zod.string().optional(),
+  "fvDecision": zod.enum(['use_fv', 'trivial', 'immaterial']).optional(),
+  "fvDecisionNote": zod.string().optional(),
+  "dismissedFindings": zod.array(zod.string()).nullish(),
+  "sourceDocumentName": zod.string().nullish(),
+  "currentRevisionId": zod.string().nullish(),
+  "currentRevisionHash": zod.string().nullish(),
+  "calculationVersion": zod.string().nullish(),
+  "activeEventSetId": zod.string().nullish(),
+  "activeEventSetVersion": zod.number(),
+  "activeEventSetHash": zod.string().nullish(),
+  "activeEvents": zod.array(zod.object({
+  "kind": zod.enum(['principal_prepayment']),
+  "effectiveDate": zod.coerce.date(),
+  "ordering": zod.enum(['before_scheduled_payment', 'after_scheduled_payment']),
+  "sequence": zod.number().min(1),
+  "amount": zod.number().gt(confirmReconciliationResponseLoansItemActiveEventsItemOneAmountExclusiveMin),
+  "treatment": zod.enum(['keep_payment', 'keep_maturity']),
+  "classification": zod.enum(['ordinary', 'agreement_change']),
+  "source": zod.string().min(1),
+  "reason": zod.string().min(1),
+  "authoredAt": zod.coerce.date(),
+  "author": zod.string().nullish(),
+  "supersedesEventId": zod.string().nullish(),
+  "originEventId": zod.string().nullish()
+}).and(zod.object({
+  "id": zod.string(),
+  "setId": zod.string(),
+  "loanId": zod.string(),
+  "termRevisionId": zod.string()
+}))).describe('Events in the active immutable event set, in canonical effective-date, ordering, and sequence order.'),
+  "activeRateEvents": zod.array(zod.record(zod.string(), zod.unknown())).optional().describe('Active immutable sourced or overridden rate-reset segments.'),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})),
+  "fiscalYearEnd": zod.string(),
+  "clientName": zod.string(),
+  "priorYear": zod.object({
+  "fiscalYearEnd": zod.string(),
+  "loans": zod.array(zod.object({
+  "assetPolicyAdoptions": zod.array(zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin).max(confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin).max(confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "expectedVersion": zod.number().min(confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoExpectedVersionMin),
+  "inServiceDate": zod.string().regex(confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp),
+  "cost": zod.number().min(confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoCostMin),
+  "landCost": zod.number().min(confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoLandCostMin),
+  "assetKey": zod.string().min(1).max(confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoAssetKeyMax),
+  "sourceReference": zod.string().min(1).max(confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoSourceReferenceMax),
+  "rationale": zod.string().min(1).max(confirmReconciliationResponsePriorYearLoansItemAssetPolicyAdoptionsItemOneTwoRationaleMax),
+  "clientPolicyVersion": zod.number().nullish()
+})).and(zod.object({
+  "version": zod.number(),
+  "effectiveYearEnd": zod.string(),
+  "adoptedAt": zod.string(),
+  "adoptedBy": zod.string()
+}))).nullish(),
+  "agreementNumber": zod.string().max(confirmReconciliationResponsePriorYearLoansItemAgreementNumberMax).nullish(),
+  "fileReference": zod.string().max(confirmReconciliationResponsePriorYearLoansItemFileReferenceMax).nullish().describe('Supporting-document location in the engagement file.'),
+  "leaseChanges": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(confirmReconciliationResponsePriorYearLoansItemLeaseChangesItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+})).optional(),
+  "leaseChangeVersion": zod.number().optional(),
+  "id": zod.string(),
+  "fileId": zod.string(),
+  "name": zod.string(),
+  "description": zod.string().optional(),
+  "counterparty": zod.string().nullish(),
+  "isCapitalLease": zod.boolean(),
+  "principal": zod.string(),
+  "downPayment": zod.string().optional(),
+  "interestRate": zod.string(),
+  "rateType": zod.enum(['fixed', 'prime_linked']).optional(),
+  "rateBenchmark": zod.enum(['boc_v80691311', 'boc_v122495']).nullish().describe('Current BoC prime is boc_v80691311; legacy boc_v122495 is returned only as retired, unresolved evidence.'),
+  "contractualPrimeName": zod.string().nullish(),
+  "benchmarkEquivalentToContractualPrime": zod.boolean().nullish(),
+  "rateSpread": zod.string().nullish(),
+  "rateResetFrequency": zod.enum(['immediate', 'monthly', 'quarterly', 'annual']).nullish(),
+  "rateEffectiveConvention": zod.enum(['observation_date', 'next_business_day', 'next_payment_date']).nullish(),
+  "ratePaymentTreatment": zod.enum(['keep_payment', 'keep_maturity']).nullish(),
+  "rateRefreshCheckpointDate": zod.coerce.date().nullish(),
+  "initialFvRateAssumption": zod.record(zod.string(), zod.unknown()).nullish(),
+  "amortizationYears": zod.number(),
+  "termYears": zod.number(),
+  "startDate": zod.coerce.date(),
+  "fiscalYearEnd": zod.coerce.date(),
+  "paymentFrequency": zod.string(),
+  "interestMethod": zod.enum(['actual_365', 'actual_year', 'periodic', 'semi_annual']).nullish().describe('Contractual loan interest calculation; null on a stored loan preserves equal-period legacy schedules.'),
+  "paymentTiming": zod.enum(['beginning', 'end']).describe('Whether scheduled payments are due at the end or beginning of each payment period.'),
+  "graceTermMode": zod.enum(['included', 'added']).describe('Whether grace months are included in the stated term or extend it.'),
+  "firstPaymentDate": zod.coerce.date().nullish(),
+  "semiMonthlyFirstDueDay": zod.number().min(1).max(confirmReconciliationResponsePriorYearLoansItemSemiMonthlyFirstDueDayMax).nullish(),
+  "semiMonthlySecondDueDay": zod.number().min(1).max(confirmReconciliationResponsePriorYearLoansItemSemiMonthlySecondDueDayMax).nullish(),
+  "graceMonths": zod.number().optional(),
+  "graceInterestTreatment": zod.enum(['capitalized', 'none']).optional(),
+  "ioMonths": zod.number(),
+  "specificIoMonths": zod.string(),
+  "balloonPayment": zod.string(),
+  "transferOfOwnership": zod.boolean(),
+  "bargainPurchaseOption": zod.boolean(),
+  "leaseTermPct": zod.string(),
+  "pvPctFairValue": zod.string(),
+  "fairValue": zod.string().optional(),
+  "specializedAsset": zod.boolean(),
+  "assetDescription": zod.string().optional(),
+  "assetCost": zod.string().optional(),
+  "assetUsefulLife": zod.number().optional(),
+  "securityClauses": zod.array(zod.string()).nullish(),
+  "collateralType": zod.string().nullish(),
+  "collateralDescription": zod.string().nullish(),
+  "collateralDepreciableCost": zod.string().nullish(),
+  "collateralLandCost": zod.string().nullish(),
+  "collateralInServiceDate": zod.coerce.date().nullish(),
+  "collateralMethod": zod.string().nullish(),
+  "collateralUsefulLifeYears": zod.number().nullish(),
+  "collateralDecliningRate": zod.string().nullish(),
+  "collateralSalvageValue": zod.string().nullish(),
+  "capitalLeaseRationale": zod.string().optional(),
+  "monthlyPayment": zod.string().optional(),
+  "paymentOverride": zod.string().nullish(),
+  "firstPaymentAmount": zod.string().nullish().describe('Contractual first installment when it differs from the regular payment.'),
+  "leaseAssessmentRate": zod.string().nullish().describe('Lease assessment discount rate, separate from contractual interest.'),
+  "leaseEndingTerms": zod.record(zod.string(), zod.unknown()).nullish().describe('Versioned lease ending evidence. Null retains legacy accounting; non-null is validated deterministically.'),
+  "termMonths": zod.number().optional(),
+  "isOfficeProperty": zod.boolean(),
+  "freeRentMonths": zod.number(),
+  "rentEscalationRate": zod.string(),
+  "rentSteps": zod.array(zod.object({
+  "fromYear": zod.number(),
+  "toYear": zod.number(),
+  "monthlyRent": zod.number(),
+  "annualRatePerSquareFoot": zod.number().nullish()
+})).nullish(),
+  "tenantImprovementAllowance": zod.string(),
+  "otherInducements": zod.string(),
+  "camMonthly": zod.string().nullish(),
+  "inducementReceivedInCash": zod.boolean(),
+  "covenantViolation": zod.boolean(),
+  "rolledFromId": zod.string().optional(),
+  "predecessorAgreementId": zod.string().nullish().describe('Explicit user-selected predecessor agreement; never inferred from annual roll-forward lineage.'),
+  "modificationEffectiveDate": zod.coerce.date().nullish(),
+  "modificationAssessment": zod.object({
+  "status": zod.enum(['confirmed']),
+  "assessmentDate": zod.coerce.date(),
+  "confirmedAt": zod.coerce.date(),
+  "confirmedBy": zod.string().min(1),
+  "evidence": zod.object({
+  "changeSummary": zod.string().min(1),
+  "contractualChanges": zod.array(zod.object({
+  "term": zod.string().min(1),
+  "predecessorValue": zod.string().min(1),
+  "successorValue": zod.string().min(1),
+  "significance": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "qualitativeFactors": zod.array(zod.string().min(1)),
+  "facts": zod.object({
+  "creditorChanged": zod.boolean(),
+  "creditorChangedEvidence": zod.string().optional(),
+  "legalDischarge": zod.boolean(),
+  "legalDischargeEvidence": zod.string().optional(),
+  "relatedParty": zod.boolean(),
+  "relatedPartyEvidence": zod.string().optional()
+}),
+  "quantitativeTest": zod.object({
+  "method": zod.string().min(1),
+  "originalEffectiveRate": zod.number(),
+  "carryingAmount": zod.number(),
+  "originalRemainingCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "modifiedCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "sameDayPaymentTreatment": zod.enum(['include', 'exclude']),
+  "creditorFees": zod.number(),
+  "otherTransactionCosts": zod.number(),
+  "accruedInterest": zod.number(),
+  "accruedInterestTreatment": zod.enum(['included_in_carrying_amount', 'include_in_cash_flows', 'add_to_carrying_amount', 'exclude']),
+  "predecessorAmount": zod.number().optional(),
+  "successorAmount": zod.number().optional(),
+  "presentValueOfOriginalRemainingCashFlows": zod.number().describe('Canonical server-computed denominator: present value of remaining original cash flows at the original effective rate.'),
+  "presentValueOfModifiedCashFlows": zod.number().describe('Canonical server-computed present value of modified cash flows, including applicable creditor fees and accrued interest treatment.'),
+  "differenceAmount": zod.number(),
+  "differencePercent": zod.number(),
+  "retainedFeesAndCosts": zod.number().min(confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin).describe('Separately evidenced prior unamortized fees and costs; never includes current transaction costs.'),
+  "retainedFeesAndCostsSourceReference": zod.string().min(1),
+  "newFeesAndCosts": zod.number().min(confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin).describe('Resulting-basis input equal to creditorFees plus otherTransactionCosts.'),
+  "settlementConsideration": zod.number().min(confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin).optional().describe('Explicit settlement consideration. Required and greater than zero when the accountant concludes extinguishment; never inferred from present value.'),
+  "recommendation": zod.enum(['derecognize_original', 'account_as_modification'])
+}).nullish()
+}),
+  "conclusion": zod.object({
+  "agreementChangeType": zod.enum(['renewal', 'modification']),
+  "accountingTreatment": zod.enum(['continuation', 'extinguishment', 'new_lease']),
+  "rationale": zod.string().min(1),
+  "leaseTransition": zod.object({
+  "predecessorLeaseType": zod.enum(['operating', 'capital']),
+  "originalLeaseTerminated": zod.boolean(),
+  "replacementLeaseExecuted": zod.boolean(),
+  "terminationEvidenceReference": zod.string().min(1),
+  "entryDate": zod.coerce.date(),
+  "debitAccount": zod.string().min(1),
+  "creditAccount": zod.string().min(1),
+  "amount": zod.number(),
+  "entryEvidenceReference": zod.string().min(1),
+  "predecessorDeferredRentAsset": zod.number().min(confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin).nullable(),
+  "predecessorDeferredRentLiability": zod.number().min(confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin).nullable(),
+  "predecessorAssetCost": zod.number().min(confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin).nullable(),
+  "predecessorAccumulatedDepreciation": zod.number().min(confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin).nullable(),
+  "successorInitialAmount": zod.number().min(confirmReconciliationResponsePriorYearLoansItemModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin)
+}).optional()
+})
+}).nullish(),
+  "masterAgreementId": zod.string().nullish(),
+  "fvRate": zod.string().optional(),
+  "fvDecision": zod.enum(['use_fv', 'trivial', 'immaterial']).optional(),
+  "fvDecisionNote": zod.string().optional(),
+  "dismissedFindings": zod.array(zod.string()).nullish(),
+  "sourceDocumentName": zod.string().nullish(),
+  "currentRevisionId": zod.string().nullish(),
+  "currentRevisionHash": zod.string().nullish(),
+  "calculationVersion": zod.string().nullish(),
+  "activeEventSetId": zod.string().nullish(),
+  "activeEventSetVersion": zod.number(),
+  "activeEventSetHash": zod.string().nullish(),
+  "activeEvents": zod.array(zod.object({
+  "kind": zod.enum(['principal_prepayment']),
+  "effectiveDate": zod.coerce.date(),
+  "ordering": zod.enum(['before_scheduled_payment', 'after_scheduled_payment']),
+  "sequence": zod.number().min(1),
+  "amount": zod.number().gt(confirmReconciliationResponsePriorYearLoansItemActiveEventsItemOneAmountExclusiveMin),
+  "treatment": zod.enum(['keep_payment', 'keep_maturity']),
+  "classification": zod.enum(['ordinary', 'agreement_change']),
+  "source": zod.string().min(1),
+  "reason": zod.string().min(1),
+  "authoredAt": zod.coerce.date(),
+  "author": zod.string().nullish(),
+  "supersedesEventId": zod.string().nullish(),
+  "originEventId": zod.string().nullish()
+}).and(zod.object({
+  "id": zod.string(),
+  "setId": zod.string(),
+  "loanId": zod.string(),
+  "termRevisionId": zod.string()
+}))).describe('Events in the active immutable event set, in canonical effective-date, ordering, and sequence order.'),
+  "activeRateEvents": zod.array(zod.record(zod.string(), zod.unknown())).optional().describe('Active immutable sourced or overridden rate-reset segments.'),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+}))
+}).optional()
+})
+
+
+export const GetDepreciationPoliciesParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const getDepreciationPoliciesResponseOneUsefulLifeYearsExclusiveMin = 0;
+export const getDepreciationPoliciesResponseOneUsefulLifeYearsMax = 200;
+
+export const getDepreciationPoliciesResponseOneDecliningRateExclusiveMin = 0;
+export const getDepreciationPoliciesResponseOneDecliningRateMax = 100;
+
+export const getDepreciationPoliciesResponseOneSalvageMin = 0;
+
+
+
+export const GetDepreciationPoliciesResponseItem = zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(getDepreciationPoliciesResponseOneUsefulLifeYearsExclusiveMin).max(getDepreciationPoliciesResponseOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(getDepreciationPoliciesResponseOneDecliningRateExclusiveMin).max(getDepreciationPoliciesResponseOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(getDepreciationPoliciesResponseOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "label": zod.string(),
+  "sourceReference": zod.string(),
+  "version": zod.number(),
+  "adoptedAt": zod.string(),
+  "adoptedBy": zod.string()
+}))
+export const GetDepreciationPoliciesResponse = zod.array(GetDepreciationPoliciesResponseItem)
+
+
+export const AdoptClientDepreciationPolicyParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const adoptClientDepreciationPolicyBodyOneUsefulLifeYearsExclusiveMin = 0;
+export const adoptClientDepreciationPolicyBodyOneUsefulLifeYearsMax = 200;
+
+export const adoptClientDepreciationPolicyBodyOneDecliningRateExclusiveMin = 0;
+export const adoptClientDepreciationPolicyBodyOneDecliningRateMax = 100;
+
+export const adoptClientDepreciationPolicyBodyOneSalvageMin = 0;
+
+export const adoptClientDepreciationPolicyBodyTwoLabelMax = 150;
+
+export const adoptClientDepreciationPolicyBodyTwoSourceReferenceMax = 1000;
+
+export const adoptClientDepreciationPolicyBodyTwoExpectedVersionMin = 0;
+
+
+
+export const AdoptClientDepreciationPolicyBody = zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(adoptClientDepreciationPolicyBodyOneUsefulLifeYearsExclusiveMin).max(adoptClientDepreciationPolicyBodyOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(adoptClientDepreciationPolicyBodyOneDecliningRateExclusiveMin).max(adoptClientDepreciationPolicyBodyOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(adoptClientDepreciationPolicyBodyOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "label": zod.string().min(1).max(adoptClientDepreciationPolicyBodyTwoLabelMax),
+  "sourceReference": zod.string().min(1).max(adoptClientDepreciationPolicyBodyTwoSourceReferenceMax),
+  "expectedVersion": zod.number().min(adoptClientDepreciationPolicyBodyTwoExpectedVersionMin)
+}))
+
+export const adoptClientDepreciationPolicyResponseOneUsefulLifeYearsExclusiveMin = 0;
+export const adoptClientDepreciationPolicyResponseOneUsefulLifeYearsMax = 200;
+
+export const adoptClientDepreciationPolicyResponseOneDecliningRateExclusiveMin = 0;
+export const adoptClientDepreciationPolicyResponseOneDecliningRateMax = 100;
+
+export const adoptClientDepreciationPolicyResponseOneSalvageMin = 0;
+
+
+
+export const AdoptClientDepreciationPolicyResponseItem = zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(adoptClientDepreciationPolicyResponseOneUsefulLifeYearsExclusiveMin).max(adoptClientDepreciationPolicyResponseOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(adoptClientDepreciationPolicyResponseOneDecliningRateExclusiveMin).max(adoptClientDepreciationPolicyResponseOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(adoptClientDepreciationPolicyResponseOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "label": zod.string(),
+  "sourceReference": zod.string(),
+  "version": zod.number(),
+  "adoptedAt": zod.string(),
+  "adoptedBy": zod.string()
+}))
+export const AdoptClientDepreciationPolicyResponse = zod.array(AdoptClientDepreciationPolicyResponseItem)
+
+
+export const AdoptAssetPolicyParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const adoptAssetPolicyBodyOneUsefulLifeYearsExclusiveMin = 0;
+export const adoptAssetPolicyBodyOneUsefulLifeYearsMax = 200;
+
+export const adoptAssetPolicyBodyOneDecliningRateExclusiveMin = 0;
+export const adoptAssetPolicyBodyOneDecliningRateMax = 100;
+
+export const adoptAssetPolicyBodyOneSalvageMin = 0;
+
+export const adoptAssetPolicyBodyTwoExpectedVersionMin = 0;
+
+export const adoptAssetPolicyBodyTwoInServiceDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const adoptAssetPolicyBodyTwoCostMin = 0;
+
+export const adoptAssetPolicyBodyTwoLandCostMin = 0;
+
+export const adoptAssetPolicyBodyTwoAssetKeyMax = 150;
+
+export const adoptAssetPolicyBodyTwoSourceReferenceMax = 1000;
+
+export const adoptAssetPolicyBodyTwoRationaleMax = 3000;
+
+
+
+export const AdoptAssetPolicyBody = zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(adoptAssetPolicyBodyOneUsefulLifeYearsExclusiveMin).max(adoptAssetPolicyBodyOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(adoptAssetPolicyBodyOneDecliningRateExclusiveMin).max(adoptAssetPolicyBodyOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(adoptAssetPolicyBodyOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "expectedVersion": zod.number().min(adoptAssetPolicyBodyTwoExpectedVersionMin),
+  "inServiceDate": zod.string().regex(adoptAssetPolicyBodyTwoInServiceDateRegExp),
+  "cost": zod.number().min(adoptAssetPolicyBodyTwoCostMin),
+  "landCost": zod.number().min(adoptAssetPolicyBodyTwoLandCostMin),
+  "assetKey": zod.string().min(1).max(adoptAssetPolicyBodyTwoAssetKeyMax),
+  "sourceReference": zod.string().min(1).max(adoptAssetPolicyBodyTwoSourceReferenceMax),
+  "rationale": zod.string().min(1).max(adoptAssetPolicyBodyTwoRationaleMax),
+  "clientPolicyVersion": zod.number().nullish()
+}))
+
+export const adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin = 0;
+export const adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax = 200;
+
+export const adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin = 0;
+export const adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneOneDecliningRateMax = 100;
+
+export const adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneOneSalvageMin = 0;
+
+export const adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoExpectedVersionMin = 0;
+
+export const adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoCostMin = 0;
+
+export const adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoLandCostMin = 0;
+
+export const adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoAssetKeyMax = 150;
+
+export const adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoSourceReferenceMax = 1000;
+
+export const adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoRationaleMax = 3000;
+
+export const adoptAssetPolicyResponseAgreementNumberMax = 255;
+
+export const adoptAssetPolicyResponseFileReferenceMax = 255;
+
+export const adoptAssetPolicyResponseLeaseChangesItemCashFlowsItemAmountMin = 0;
+
+export const adoptAssetPolicyResponseLeaseChangesItemCashFlowsMax = 1200;
+
+export const adoptAssetPolicyResponseLeaseChangesItemSettlementPrincipalMin = 0;
+
+export const adoptAssetPolicyResponseLeaseChangesItemSettlementInterestMin = 0;
+
+export const adoptAssetPolicyResponseLeaseChangesItemFeesMin = 0;
+
+export const adoptAssetPolicyResponseLeaseChangesItemTaxMin = 0;
+
+export const adoptAssetPolicyResponseLeaseChangesItemRemainingAssetLifeMonthsMax = 1200;
+
+export const adoptAssetPolicyResponseLeaseChangesItemOtherTermsMax = 50;
+
+export const adoptAssetPolicyResponseSemiMonthlyFirstDueDayMax = 31;
+
+export const adoptAssetPolicyResponseSemiMonthlySecondDueDayMax = 31;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+export const adoptAssetPolicyResponseModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin = 0;
+
+
+export const adoptAssetPolicyResponseModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin = 0;
+
+export const adoptAssetPolicyResponseModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin = 0;
+
+
+
+
+
+
+export const adoptAssetPolicyResponseModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin = 0;
+
+export const adoptAssetPolicyResponseModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin = 0;
+
+export const adoptAssetPolicyResponseModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin = 0;
+
+export const adoptAssetPolicyResponseModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin = 0;
+
+export const adoptAssetPolicyResponseModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin = 0;
+
+
+export const adoptAssetPolicyResponseActiveEventsItemOneAmountExclusiveMin = 0;
+
+
+
+
+
+export const AdoptAssetPolicyResponse = zod.object({
+  "assetPolicyAdoptions": zod.array(zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin).max(adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin).max(adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "expectedVersion": zod.number().min(adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoExpectedVersionMin),
+  "inServiceDate": zod.string().regex(adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp),
+  "cost": zod.number().min(adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoCostMin),
+  "landCost": zod.number().min(adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoLandCostMin),
+  "assetKey": zod.string().min(1).max(adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoAssetKeyMax),
+  "sourceReference": zod.string().min(1).max(adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoSourceReferenceMax),
+  "rationale": zod.string().min(1).max(adoptAssetPolicyResponseAssetPolicyAdoptionsItemOneTwoRationaleMax),
+  "clientPolicyVersion": zod.number().nullish()
+})).and(zod.object({
+  "version": zod.number(),
+  "effectiveYearEnd": zod.string(),
+  "adoptedAt": zod.string(),
+  "adoptedBy": zod.string()
+}))).nullish(),
+  "agreementNumber": zod.string().max(adoptAssetPolicyResponseAgreementNumberMax).nullish(),
+  "fileReference": zod.string().max(adoptAssetPolicyResponseFileReferenceMax).nullish().describe('Supporting-document location in the engagement file.'),
+  "leaseChanges": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(adoptAssetPolicyResponseLeaseChangesItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(adoptAssetPolicyResponseLeaseChangesItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(adoptAssetPolicyResponseLeaseChangesItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(adoptAssetPolicyResponseLeaseChangesItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(adoptAssetPolicyResponseLeaseChangesItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(adoptAssetPolicyResponseLeaseChangesItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(adoptAssetPolicyResponseLeaseChangesItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(adoptAssetPolicyResponseLeaseChangesItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+})).optional(),
+  "leaseChangeVersion": zod.number().optional(),
+  "id": zod.string(),
+  "fileId": zod.string(),
+  "name": zod.string(),
+  "description": zod.string().optional(),
+  "counterparty": zod.string().nullish(),
+  "isCapitalLease": zod.boolean(),
+  "principal": zod.string(),
+  "downPayment": zod.string().optional(),
+  "interestRate": zod.string(),
+  "rateType": zod.enum(['fixed', 'prime_linked']).optional(),
+  "rateBenchmark": zod.enum(['boc_v80691311', 'boc_v122495']).nullish().describe('Current BoC prime is boc_v80691311; legacy boc_v122495 is returned only as retired, unresolved evidence.'),
+  "contractualPrimeName": zod.string().nullish(),
+  "benchmarkEquivalentToContractualPrime": zod.boolean().nullish(),
+  "rateSpread": zod.string().nullish(),
+  "rateResetFrequency": zod.enum(['immediate', 'monthly', 'quarterly', 'annual']).nullish(),
+  "rateEffectiveConvention": zod.enum(['observation_date', 'next_business_day', 'next_payment_date']).nullish(),
+  "ratePaymentTreatment": zod.enum(['keep_payment', 'keep_maturity']).nullish(),
+  "rateRefreshCheckpointDate": zod.coerce.date().nullish(),
+  "initialFvRateAssumption": zod.record(zod.string(), zod.unknown()).nullish(),
+  "amortizationYears": zod.number(),
+  "termYears": zod.number(),
+  "startDate": zod.coerce.date(),
+  "fiscalYearEnd": zod.coerce.date(),
+  "paymentFrequency": zod.string(),
+  "interestMethod": zod.enum(['actual_365', 'actual_year', 'periodic', 'semi_annual']).nullish().describe('Contractual loan interest calculation; null on a stored loan preserves equal-period legacy schedules.'),
+  "paymentTiming": zod.enum(['beginning', 'end']).describe('Whether scheduled payments are due at the end or beginning of each payment period.'),
+  "graceTermMode": zod.enum(['included', 'added']).describe('Whether grace months are included in the stated term or extend it.'),
+  "firstPaymentDate": zod.coerce.date().nullish(),
+  "semiMonthlyFirstDueDay": zod.number().min(1).max(adoptAssetPolicyResponseSemiMonthlyFirstDueDayMax).nullish(),
+  "semiMonthlySecondDueDay": zod.number().min(1).max(adoptAssetPolicyResponseSemiMonthlySecondDueDayMax).nullish(),
+  "graceMonths": zod.number().optional(),
+  "graceInterestTreatment": zod.enum(['capitalized', 'none']).optional(),
+  "ioMonths": zod.number(),
+  "specificIoMonths": zod.string(),
+  "balloonPayment": zod.string(),
+  "transferOfOwnership": zod.boolean(),
+  "bargainPurchaseOption": zod.boolean(),
+  "leaseTermPct": zod.string(),
+  "pvPctFairValue": zod.string(),
+  "fairValue": zod.string().optional(),
+  "specializedAsset": zod.boolean(),
+  "assetDescription": zod.string().optional(),
+  "assetCost": zod.string().optional(),
+  "assetUsefulLife": zod.number().optional(),
+  "securityClauses": zod.array(zod.string()).nullish(),
+  "collateralType": zod.string().nullish(),
+  "collateralDescription": zod.string().nullish(),
+  "collateralDepreciableCost": zod.string().nullish(),
+  "collateralLandCost": zod.string().nullish(),
+  "collateralInServiceDate": zod.coerce.date().nullish(),
+  "collateralMethod": zod.string().nullish(),
+  "collateralUsefulLifeYears": zod.number().nullish(),
+  "collateralDecliningRate": zod.string().nullish(),
+  "collateralSalvageValue": zod.string().nullish(),
+  "capitalLeaseRationale": zod.string().optional(),
+  "monthlyPayment": zod.string().optional(),
+  "paymentOverride": zod.string().nullish(),
+  "firstPaymentAmount": zod.string().nullish().describe('Contractual first installment when it differs from the regular payment.'),
+  "leaseAssessmentRate": zod.string().nullish().describe('Lease assessment discount rate, separate from contractual interest.'),
+  "leaseEndingTerms": zod.record(zod.string(), zod.unknown()).nullish().describe('Versioned lease ending evidence. Null retains legacy accounting; non-null is validated deterministically.'),
+  "termMonths": zod.number().optional(),
+  "isOfficeProperty": zod.boolean(),
+  "freeRentMonths": zod.number(),
+  "rentEscalationRate": zod.string(),
+  "rentSteps": zod.array(zod.object({
+  "fromYear": zod.number(),
+  "toYear": zod.number(),
+  "monthlyRent": zod.number(),
+  "annualRatePerSquareFoot": zod.number().nullish()
+})).nullish(),
+  "tenantImprovementAllowance": zod.string(),
+  "otherInducements": zod.string(),
+  "camMonthly": zod.string().nullish(),
+  "inducementReceivedInCash": zod.boolean(),
+  "covenantViolation": zod.boolean(),
+  "rolledFromId": zod.string().optional(),
+  "predecessorAgreementId": zod.string().nullish().describe('Explicit user-selected predecessor agreement; never inferred from annual roll-forward lineage.'),
+  "modificationEffectiveDate": zod.coerce.date().nullish(),
+  "modificationAssessment": zod.object({
+  "status": zod.enum(['confirmed']),
+  "assessmentDate": zod.coerce.date(),
+  "confirmedAt": zod.coerce.date(),
+  "confirmedBy": zod.string().min(1),
+  "evidence": zod.object({
+  "changeSummary": zod.string().min(1),
+  "contractualChanges": zod.array(zod.object({
+  "term": zod.string().min(1),
+  "predecessorValue": zod.string().min(1),
+  "successorValue": zod.string().min(1),
+  "significance": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "qualitativeFactors": zod.array(zod.string().min(1)),
+  "facts": zod.object({
+  "creditorChanged": zod.boolean(),
+  "creditorChangedEvidence": zod.string().optional(),
+  "legalDischarge": zod.boolean(),
+  "legalDischargeEvidence": zod.string().optional(),
+  "relatedParty": zod.boolean(),
+  "relatedPartyEvidence": zod.string().optional()
+}),
+  "quantitativeTest": zod.object({
+  "method": zod.string().min(1),
+  "originalEffectiveRate": zod.number(),
+  "carryingAmount": zod.number(),
+  "originalRemainingCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "modifiedCashFlows": zod.array(zod.object({
+  "date": zod.coerce.date(),
+  "amount": zod.number(),
+  "description": zod.string().min(1),
+  "sourceReference": zod.string().min(1)
+})).min(1),
+  "sameDayPaymentTreatment": zod.enum(['include', 'exclude']),
+  "creditorFees": zod.number(),
+  "otherTransactionCosts": zod.number(),
+  "accruedInterest": zod.number(),
+  "accruedInterestTreatment": zod.enum(['included_in_carrying_amount', 'include_in_cash_flows', 'add_to_carrying_amount', 'exclude']),
+  "predecessorAmount": zod.number().optional(),
+  "successorAmount": zod.number().optional(),
+  "presentValueOfOriginalRemainingCashFlows": zod.number().describe('Canonical server-computed denominator: present value of remaining original cash flows at the original effective rate.'),
+  "presentValueOfModifiedCashFlows": zod.number().describe('Canonical server-computed present value of modified cash flows, including applicable creditor fees and accrued interest treatment.'),
+  "differenceAmount": zod.number(),
+  "differencePercent": zod.number(),
+  "retainedFeesAndCosts": zod.number().min(adoptAssetPolicyResponseModificationAssessmentOneEvidenceQuantitativeTestOneRetainedFeesAndCostsMin).describe('Separately evidenced prior unamortized fees and costs; never includes current transaction costs.'),
+  "retainedFeesAndCostsSourceReference": zod.string().min(1),
+  "newFeesAndCosts": zod.number().min(adoptAssetPolicyResponseModificationAssessmentOneEvidenceQuantitativeTestOneNewFeesAndCostsMin).describe('Resulting-basis input equal to creditorFees plus otherTransactionCosts.'),
+  "settlementConsideration": zod.number().min(adoptAssetPolicyResponseModificationAssessmentOneEvidenceQuantitativeTestOneSettlementConsiderationMin).optional().describe('Explicit settlement consideration. Required and greater than zero when the accountant concludes extinguishment; never inferred from present value.'),
+  "recommendation": zod.enum(['derecognize_original', 'account_as_modification'])
+}).nullish()
+}),
+  "conclusion": zod.object({
+  "agreementChangeType": zod.enum(['renewal', 'modification']),
+  "accountingTreatment": zod.enum(['continuation', 'extinguishment', 'new_lease']),
+  "rationale": zod.string().min(1),
+  "leaseTransition": zod.object({
+  "predecessorLeaseType": zod.enum(['operating', 'capital']),
+  "originalLeaseTerminated": zod.boolean(),
+  "replacementLeaseExecuted": zod.boolean(),
+  "terminationEvidenceReference": zod.string().min(1),
+  "entryDate": zod.coerce.date(),
+  "debitAccount": zod.string().min(1),
+  "creditAccount": zod.string().min(1),
+  "amount": zod.number(),
+  "entryEvidenceReference": zod.string().min(1),
+  "predecessorDeferredRentAsset": zod.number().min(adoptAssetPolicyResponseModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentAssetMin).nullable(),
+  "predecessorDeferredRentLiability": zod.number().min(adoptAssetPolicyResponseModificationAssessmentOneConclusionLeaseTransitionPredecessorDeferredRentLiabilityMin).nullable(),
+  "predecessorAssetCost": zod.number().min(adoptAssetPolicyResponseModificationAssessmentOneConclusionLeaseTransitionPredecessorAssetCostMin).nullable(),
+  "predecessorAccumulatedDepreciation": zod.number().min(adoptAssetPolicyResponseModificationAssessmentOneConclusionLeaseTransitionPredecessorAccumulatedDepreciationMin).nullable(),
+  "successorInitialAmount": zod.number().min(adoptAssetPolicyResponseModificationAssessmentOneConclusionLeaseTransitionSuccessorInitialAmountMin)
+}).optional()
+})
+}).nullish(),
+  "masterAgreementId": zod.string().nullish(),
+  "fvRate": zod.string().optional(),
+  "fvDecision": zod.enum(['use_fv', 'trivial', 'immaterial']).optional(),
+  "fvDecisionNote": zod.string().optional(),
+  "dismissedFindings": zod.array(zod.string()).nullish(),
+  "sourceDocumentName": zod.string().nullish(),
+  "currentRevisionId": zod.string().nullish(),
+  "currentRevisionHash": zod.string().nullish(),
+  "calculationVersion": zod.string().nullish(),
+  "activeEventSetId": zod.string().nullish(),
+  "activeEventSetVersion": zod.number(),
+  "activeEventSetHash": zod.string().nullish(),
+  "activeEvents": zod.array(zod.object({
+  "kind": zod.enum(['principal_prepayment']),
+  "effectiveDate": zod.coerce.date(),
+  "ordering": zod.enum(['before_scheduled_payment', 'after_scheduled_payment']),
+  "sequence": zod.number().min(1),
+  "amount": zod.number().gt(adoptAssetPolicyResponseActiveEventsItemOneAmountExclusiveMin),
+  "treatment": zod.enum(['keep_payment', 'keep_maturity']),
+  "classification": zod.enum(['ordinary', 'agreement_change']),
+  "source": zod.string().min(1),
+  "reason": zod.string().min(1),
+  "authoredAt": zod.coerce.date(),
+  "author": zod.string().nullish(),
+  "supersedesEventId": zod.string().nullish(),
+  "originEventId": zod.string().nullish()
+}).and(zod.object({
+  "id": zod.string(),
+  "setId": zod.string(),
+  "loanId": zod.string(),
+  "termRevisionId": zod.string()
+}))).describe('Events in the active immutable event set, in canonical effective-date, ordering, and sequence order.'),
+  "activeRateEvents": zod.array(zod.record(zod.string(), zod.unknown())).optional().describe('Active immutable sourced or overridden rate-reset segments.'),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+export const GetLeaseChangesParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const getLeaseChangesResponseDraftCashFlowsItemAmountMin = 0;
+
+export const getLeaseChangesResponseDraftCashFlowsMax = 1200;
+
+export const getLeaseChangesResponseDraftSettlementPrincipalMin = 0;
+
+export const getLeaseChangesResponseDraftSettlementInterestMin = 0;
+
+export const getLeaseChangesResponseDraftFeesMin = 0;
+
+export const getLeaseChangesResponseDraftTaxMin = 0;
+
+export const getLeaseChangesResponseDraftRemainingAssetLifeMonthsMax = 1200;
+
+export const getLeaseChangesResponseDraftOtherTermsMax = 50;
+
+export const getLeaseChangesResponseConfirmedItemCashFlowsItemAmountMin = 0;
+
+export const getLeaseChangesResponseConfirmedItemCashFlowsMax = 1200;
+
+export const getLeaseChangesResponseConfirmedItemSettlementPrincipalMin = 0;
+
+export const getLeaseChangesResponseConfirmedItemSettlementInterestMin = 0;
+
+export const getLeaseChangesResponseConfirmedItemFeesMin = 0;
+
+export const getLeaseChangesResponseConfirmedItemTaxMin = 0;
+
+export const getLeaseChangesResponseConfirmedItemRemainingAssetLifeMonthsMax = 1200;
+
+export const getLeaseChangesResponseConfirmedItemOtherTermsMax = 50;
+
+
+
+export const GetLeaseChangesResponse = zod.object({
+  "version": zod.number(),
+  "revisionId": zod.string(),
+  "draft": zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(getLeaseChangesResponseDraftCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(getLeaseChangesResponseDraftCashFlowsMax),
+  "settlementPrincipal": zod.number().min(getLeaseChangesResponseDraftSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(getLeaseChangesResponseDraftSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(getLeaseChangesResponseDraftFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(getLeaseChangesResponseDraftTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(getLeaseChangesResponseDraftRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(getLeaseChangesResponseDraftOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+}).optional(),
+  "confirmed": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(getLeaseChangesResponseConfirmedItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(getLeaseChangesResponseConfirmedItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(getLeaseChangesResponseConfirmedItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(getLeaseChangesResponseConfirmedItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(getLeaseChangesResponseConfirmedItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(getLeaseChangesResponseConfirmedItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(getLeaseChangesResponseConfirmedItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(getLeaseChangesResponseConfirmedItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+}))
+})
+
+
+export const SaveLeaseChangeDraftParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const saveLeaseChangeDraftBodyExpectedVersionMin = 0;
+
+export const saveLeaseChangeDraftBodyChangeCashFlowsItemAmountMin = 0;
+
+export const saveLeaseChangeDraftBodyChangeCashFlowsMax = 1200;
+
+export const saveLeaseChangeDraftBodyChangeSettlementPrincipalMin = 0;
+
+export const saveLeaseChangeDraftBodyChangeSettlementInterestMin = 0;
+
+export const saveLeaseChangeDraftBodyChangeFeesMin = 0;
+
+export const saveLeaseChangeDraftBodyChangeTaxMin = 0;
+
+export const saveLeaseChangeDraftBodyChangeRemainingAssetLifeMonthsMax = 1200;
+
+export const saveLeaseChangeDraftBodyChangeOtherTermsMax = 50;
+
+
+
+export const SaveLeaseChangeDraftBody = zod.object({
+  "expectedVersion": zod.number().min(saveLeaseChangeDraftBodyExpectedVersionMin),
+  "expectedRevisionId": zod.string(),
+  "change": zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(saveLeaseChangeDraftBodyChangeCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(saveLeaseChangeDraftBodyChangeCashFlowsMax),
+  "settlementPrincipal": zod.number().min(saveLeaseChangeDraftBodyChangeSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(saveLeaseChangeDraftBodyChangeSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(saveLeaseChangeDraftBodyChangeFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(saveLeaseChangeDraftBodyChangeTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(saveLeaseChangeDraftBodyChangeRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(saveLeaseChangeDraftBodyChangeOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+}).optional(),
+  "previewHash": zod.string().optional(),
+  "cancel": zod.boolean().optional()
+})
+
+export const saveLeaseChangeDraftResponseDraftCashFlowsItemAmountMin = 0;
+
+export const saveLeaseChangeDraftResponseDraftCashFlowsMax = 1200;
+
+export const saveLeaseChangeDraftResponseDraftSettlementPrincipalMin = 0;
+
+export const saveLeaseChangeDraftResponseDraftSettlementInterestMin = 0;
+
+export const saveLeaseChangeDraftResponseDraftFeesMin = 0;
+
+export const saveLeaseChangeDraftResponseDraftTaxMin = 0;
+
+export const saveLeaseChangeDraftResponseDraftRemainingAssetLifeMonthsMax = 1200;
+
+export const saveLeaseChangeDraftResponseDraftOtherTermsMax = 50;
+
+export const saveLeaseChangeDraftResponseConfirmedItemCashFlowsItemAmountMin = 0;
+
+export const saveLeaseChangeDraftResponseConfirmedItemCashFlowsMax = 1200;
+
+export const saveLeaseChangeDraftResponseConfirmedItemSettlementPrincipalMin = 0;
+
+export const saveLeaseChangeDraftResponseConfirmedItemSettlementInterestMin = 0;
+
+export const saveLeaseChangeDraftResponseConfirmedItemFeesMin = 0;
+
+export const saveLeaseChangeDraftResponseConfirmedItemTaxMin = 0;
+
+export const saveLeaseChangeDraftResponseConfirmedItemRemainingAssetLifeMonthsMax = 1200;
+
+export const saveLeaseChangeDraftResponseConfirmedItemOtherTermsMax = 50;
+
+
+
+export const SaveLeaseChangeDraftResponse = zod.object({
+  "version": zod.number(),
+  "revisionId": zod.string(),
+  "draft": zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(saveLeaseChangeDraftResponseDraftCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(saveLeaseChangeDraftResponseDraftCashFlowsMax),
+  "settlementPrincipal": zod.number().min(saveLeaseChangeDraftResponseDraftSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(saveLeaseChangeDraftResponseDraftSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(saveLeaseChangeDraftResponseDraftFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(saveLeaseChangeDraftResponseDraftTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(saveLeaseChangeDraftResponseDraftRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(saveLeaseChangeDraftResponseDraftOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+}).optional(),
+  "confirmed": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(saveLeaseChangeDraftResponseConfirmedItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(saveLeaseChangeDraftResponseConfirmedItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(saveLeaseChangeDraftResponseConfirmedItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(saveLeaseChangeDraftResponseConfirmedItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(saveLeaseChangeDraftResponseConfirmedItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(saveLeaseChangeDraftResponseConfirmedItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(saveLeaseChangeDraftResponseConfirmedItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(saveLeaseChangeDraftResponseConfirmedItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+}))
+})
+
+
+export const PreviewLeaseChangeParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const previewLeaseChangeBodyExpectedVersionMin = 0;
+
+export const previewLeaseChangeBodyChangeCashFlowsItemAmountMin = 0;
+
+export const previewLeaseChangeBodyChangeCashFlowsMax = 1200;
+
+export const previewLeaseChangeBodyChangeSettlementPrincipalMin = 0;
+
+export const previewLeaseChangeBodyChangeSettlementInterestMin = 0;
+
+export const previewLeaseChangeBodyChangeFeesMin = 0;
+
+export const previewLeaseChangeBodyChangeTaxMin = 0;
+
+export const previewLeaseChangeBodyChangeRemainingAssetLifeMonthsMax = 1200;
+
+export const previewLeaseChangeBodyChangeOtherTermsMax = 50;
+
+
+
+export const PreviewLeaseChangeBody = zod.object({
+  "expectedVersion": zod.number().min(previewLeaseChangeBodyExpectedVersionMin),
+  "expectedRevisionId": zod.string(),
+  "change": zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(previewLeaseChangeBodyChangeCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(previewLeaseChangeBodyChangeCashFlowsMax),
+  "settlementPrincipal": zod.number().min(previewLeaseChangeBodyChangeSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(previewLeaseChangeBodyChangeSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(previewLeaseChangeBodyChangeFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(previewLeaseChangeBodyChangeTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(previewLeaseChangeBodyChangeRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(previewLeaseChangeBodyChangeOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+}).optional(),
+  "previewHash": zod.string().optional(),
+  "cancel": zod.boolean().optional()
+})
+
+export const PreviewLeaseChangeResponse = zod.object({
+  "previewHash": zod.string(),
+  "liabilityBefore": zod.number(),
+  "liabilityAfter": zod.number(),
+  "assetAdjustment": zod.number(),
+  "accruedInterest": zod.number(),
+  "gainLoss": zod.number(),
+  "cash": zod.number(),
+  "assetBefore": zod.number(),
+  "assetAfter": zod.number(),
+  "proposedTreatment": zod.string(),
+  "beforeMaturity": zod.string(),
+  "afterMaturity": zod.string(),
+  "lines": zod.array(zod.object({
+  "account": zod.string(),
+  "debit": zod.number(),
+  "credit": zod.number()
+}))
+})
+
+
+export const ConfirmLeaseChangeParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const confirmLeaseChangeBodyExpectedVersionMin = 0;
+
+export const confirmLeaseChangeBodyChangeCashFlowsItemAmountMin = 0;
+
+export const confirmLeaseChangeBodyChangeCashFlowsMax = 1200;
+
+export const confirmLeaseChangeBodyChangeSettlementPrincipalMin = 0;
+
+export const confirmLeaseChangeBodyChangeSettlementInterestMin = 0;
+
+export const confirmLeaseChangeBodyChangeFeesMin = 0;
+
+export const confirmLeaseChangeBodyChangeTaxMin = 0;
+
+export const confirmLeaseChangeBodyChangeRemainingAssetLifeMonthsMax = 1200;
+
+export const confirmLeaseChangeBodyChangeOtherTermsMax = 50;
+
+
+
+export const ConfirmLeaseChangeBody = zod.object({
+  "expectedVersion": zod.number().min(confirmLeaseChangeBodyExpectedVersionMin),
+  "expectedRevisionId": zod.string(),
+  "change": zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(confirmLeaseChangeBodyChangeCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(confirmLeaseChangeBodyChangeCashFlowsMax),
+  "settlementPrincipal": zod.number().min(confirmLeaseChangeBodyChangeSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(confirmLeaseChangeBodyChangeSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(confirmLeaseChangeBodyChangeFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(confirmLeaseChangeBodyChangeTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(confirmLeaseChangeBodyChangeRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(confirmLeaseChangeBodyChangeOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+}).optional(),
+  "previewHash": zod.string().optional(),
+  "cancel": zod.boolean().optional()
+})
+
+export const confirmLeaseChangeResponseDraftCashFlowsItemAmountMin = 0;
+
+export const confirmLeaseChangeResponseDraftCashFlowsMax = 1200;
+
+export const confirmLeaseChangeResponseDraftSettlementPrincipalMin = 0;
+
+export const confirmLeaseChangeResponseDraftSettlementInterestMin = 0;
+
+export const confirmLeaseChangeResponseDraftFeesMin = 0;
+
+export const confirmLeaseChangeResponseDraftTaxMin = 0;
+
+export const confirmLeaseChangeResponseDraftRemainingAssetLifeMonthsMax = 1200;
+
+export const confirmLeaseChangeResponseDraftOtherTermsMax = 50;
+
+export const confirmLeaseChangeResponseConfirmedItemCashFlowsItemAmountMin = 0;
+
+export const confirmLeaseChangeResponseConfirmedItemCashFlowsMax = 1200;
+
+export const confirmLeaseChangeResponseConfirmedItemSettlementPrincipalMin = 0;
+
+export const confirmLeaseChangeResponseConfirmedItemSettlementInterestMin = 0;
+
+export const confirmLeaseChangeResponseConfirmedItemFeesMin = 0;
+
+export const confirmLeaseChangeResponseConfirmedItemTaxMin = 0;
+
+export const confirmLeaseChangeResponseConfirmedItemRemainingAssetLifeMonthsMax = 1200;
+
+export const confirmLeaseChangeResponseConfirmedItemOtherTermsMax = 50;
+
+
+
+export const ConfirmLeaseChangeResponse = zod.object({
+  "version": zod.number(),
+  "revisionId": zod.string(),
+  "draft": zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(confirmLeaseChangeResponseDraftCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(confirmLeaseChangeResponseDraftCashFlowsMax),
+  "settlementPrincipal": zod.number().min(confirmLeaseChangeResponseDraftSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(confirmLeaseChangeResponseDraftSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(confirmLeaseChangeResponseDraftFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(confirmLeaseChangeResponseDraftTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(confirmLeaseChangeResponseDraftRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(confirmLeaseChangeResponseDraftOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+}).optional(),
+  "confirmed": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(confirmLeaseChangeResponseConfirmedItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(confirmLeaseChangeResponseConfirmedItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(confirmLeaseChangeResponseConfirmedItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(confirmLeaseChangeResponseConfirmedItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(confirmLeaseChangeResponseConfirmedItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(confirmLeaseChangeResponseConfirmedItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(confirmLeaseChangeResponseConfirmedItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(confirmLeaseChangeResponseConfirmedItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+}))
+})
+
+
+export const ImportLeaseChangeParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const ImportLeaseChangeBody = zod.object({
+  "file": zod.instanceof(File),
+  "kind": zod.enum(['amendment', 'buyout'])
+})
+
+export const importLeaseChangeResponseCashFlowsItemAmountMin = 0;
+
+export const importLeaseChangeResponseCashFlowsMax = 1200;
+
+export const importLeaseChangeResponseSettlementPrincipalMin = 0;
+
+export const importLeaseChangeResponseSettlementInterestMin = 0;
+
+export const importLeaseChangeResponseFeesMin = 0;
+
+export const importLeaseChangeResponseTaxMin = 0;
+
+export const importLeaseChangeResponseRemainingAssetLifeMonthsMax = 1200;
+
+export const importLeaseChangeResponseOtherTermsMax = 50;
+
+
+
+export const ImportLeaseChangeResponse = zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(importLeaseChangeResponseCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(importLeaseChangeResponseCashFlowsMax),
+  "settlementPrincipal": zod.number().min(importLeaseChangeResponseSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(importLeaseChangeResponseSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(importLeaseChangeResponseFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(importLeaseChangeResponseTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(importLeaseChangeResponseRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(importLeaseChangeResponseOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+})
+
+
+export const GetLeaseChangeDocumentParams = zod.object({
+  "id": zod.coerce.string(),
+  "changeId": zod.coerce.string()
+})
+
+
 /**
  * Returns server health status
  * @summary Health check
@@ -255,6 +3628,47 @@ export const ListLoansParams = zod.object({
   "id": zod.coerce.string()
 })
 
+export const listLoansResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin = 0;
+export const listLoansResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax = 200;
+
+export const listLoansResponseAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin = 0;
+export const listLoansResponseAssetPolicyAdoptionsItemOneOneDecliningRateMax = 100;
+
+export const listLoansResponseAssetPolicyAdoptionsItemOneOneSalvageMin = 0;
+
+export const listLoansResponseAssetPolicyAdoptionsItemOneTwoExpectedVersionMin = 0;
+
+export const listLoansResponseAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const listLoansResponseAssetPolicyAdoptionsItemOneTwoCostMin = 0;
+
+export const listLoansResponseAssetPolicyAdoptionsItemOneTwoLandCostMin = 0;
+
+export const listLoansResponseAssetPolicyAdoptionsItemOneTwoAssetKeyMax = 150;
+
+export const listLoansResponseAssetPolicyAdoptionsItemOneTwoSourceReferenceMax = 1000;
+
+export const listLoansResponseAssetPolicyAdoptionsItemOneTwoRationaleMax = 3000;
+
+export const listLoansResponseAgreementNumberMax = 255;
+
+export const listLoansResponseFileReferenceMax = 255;
+
+export const listLoansResponseLeaseChangesItemCashFlowsItemAmountMin = 0;
+
+export const listLoansResponseLeaseChangesItemCashFlowsMax = 1200;
+
+export const listLoansResponseLeaseChangesItemSettlementPrincipalMin = 0;
+
+export const listLoansResponseLeaseChangesItemSettlementInterestMin = 0;
+
+export const listLoansResponseLeaseChangesItemFeesMin = 0;
+
+export const listLoansResponseLeaseChangesItemTaxMin = 0;
+
+export const listLoansResponseLeaseChangesItemRemainingAssetLifeMonthsMax = 1200;
+
+export const listLoansResponseLeaseChangesItemOtherTermsMax = 50;
+
 export const listLoansResponseSemiMonthlyFirstDueDayMax = 31;
 
 export const listLoansResponseSemiMonthlySecondDueDayMax = 31;
@@ -305,6 +3719,63 @@ export const listLoansResponseActiveEventsItemOneAmountExclusiveMin = 0;
 
 
 export const ListLoansResponseItem = zod.object({
+  "assetPolicyAdoptions": zod.array(zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(listLoansResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin).max(listLoansResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(listLoansResponseAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin).max(listLoansResponseAssetPolicyAdoptionsItemOneOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(listLoansResponseAssetPolicyAdoptionsItemOneOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "expectedVersion": zod.number().min(listLoansResponseAssetPolicyAdoptionsItemOneTwoExpectedVersionMin),
+  "inServiceDate": zod.string().regex(listLoansResponseAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp),
+  "cost": zod.number().min(listLoansResponseAssetPolicyAdoptionsItemOneTwoCostMin),
+  "landCost": zod.number().min(listLoansResponseAssetPolicyAdoptionsItemOneTwoLandCostMin),
+  "assetKey": zod.string().min(1).max(listLoansResponseAssetPolicyAdoptionsItemOneTwoAssetKeyMax),
+  "sourceReference": zod.string().min(1).max(listLoansResponseAssetPolicyAdoptionsItemOneTwoSourceReferenceMax),
+  "rationale": zod.string().min(1).max(listLoansResponseAssetPolicyAdoptionsItemOneTwoRationaleMax),
+  "clientPolicyVersion": zod.number().nullish()
+})).and(zod.object({
+  "version": zod.number(),
+  "effectiveYearEnd": zod.string(),
+  "adoptedAt": zod.string(),
+  "adoptedBy": zod.string()
+}))).nullish(),
+  "agreementNumber": zod.string().max(listLoansResponseAgreementNumberMax).nullish(),
+  "fileReference": zod.string().max(listLoansResponseFileReferenceMax).nullish().describe('Supporting-document location in the engagement file.'),
+  "leaseChanges": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(listLoansResponseLeaseChangesItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(listLoansResponseLeaseChangesItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(listLoansResponseLeaseChangesItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(listLoansResponseLeaseChangesItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(listLoansResponseLeaseChangesItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(listLoansResponseLeaseChangesItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(listLoansResponseLeaseChangesItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(listLoansResponseLeaseChangesItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+})).optional(),
+  "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),
   "fileId": zod.string(),
   "name": zod.string(),
@@ -508,6 +3979,10 @@ export const CreateLoanParams = zod.object({
   "id": zod.coerce.string()
 })
 
+export const createLoanBodyAgreementNumberMax = 255;
+
+export const createLoanBodyFileReferenceMax = 255;
+
 
 export const createLoanBodyInitialEventsItemAmountExclusiveMin = 0;
 
@@ -565,6 +4040,8 @@ export const createLoanBodyModificationAssessmentOneConclusionLeaseTransitionSuc
 
 
 export const CreateLoanBody = zod.object({
+  "agreementNumber": zod.string().max(createLoanBodyAgreementNumberMax).nullish(),
+  "fileReference": zod.string().max(createLoanBodyFileReferenceMax).nullish().describe('Supporting-document location in the engagement file.'),
   "initialEvents": zod.array(zod.object({
   "kind": zod.enum(['principal_prepayment']),
   "effectiveDate": zod.coerce.date(),
@@ -873,6 +4350,47 @@ export const GetLoanParams = zod.object({
   "id": zod.coerce.string()
 })
 
+export const getLoanResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin = 0;
+export const getLoanResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax = 200;
+
+export const getLoanResponseAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin = 0;
+export const getLoanResponseAssetPolicyAdoptionsItemOneOneDecliningRateMax = 100;
+
+export const getLoanResponseAssetPolicyAdoptionsItemOneOneSalvageMin = 0;
+
+export const getLoanResponseAssetPolicyAdoptionsItemOneTwoExpectedVersionMin = 0;
+
+export const getLoanResponseAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const getLoanResponseAssetPolicyAdoptionsItemOneTwoCostMin = 0;
+
+export const getLoanResponseAssetPolicyAdoptionsItemOneTwoLandCostMin = 0;
+
+export const getLoanResponseAssetPolicyAdoptionsItemOneTwoAssetKeyMax = 150;
+
+export const getLoanResponseAssetPolicyAdoptionsItemOneTwoSourceReferenceMax = 1000;
+
+export const getLoanResponseAssetPolicyAdoptionsItemOneTwoRationaleMax = 3000;
+
+export const getLoanResponseAgreementNumberMax = 255;
+
+export const getLoanResponseFileReferenceMax = 255;
+
+export const getLoanResponseLeaseChangesItemCashFlowsItemAmountMin = 0;
+
+export const getLoanResponseLeaseChangesItemCashFlowsMax = 1200;
+
+export const getLoanResponseLeaseChangesItemSettlementPrincipalMin = 0;
+
+export const getLoanResponseLeaseChangesItemSettlementInterestMin = 0;
+
+export const getLoanResponseLeaseChangesItemFeesMin = 0;
+
+export const getLoanResponseLeaseChangesItemTaxMin = 0;
+
+export const getLoanResponseLeaseChangesItemRemainingAssetLifeMonthsMax = 1200;
+
+export const getLoanResponseLeaseChangesItemOtherTermsMax = 50;
+
 export const getLoanResponseSemiMonthlyFirstDueDayMax = 31;
 
 export const getLoanResponseSemiMonthlySecondDueDayMax = 31;
@@ -923,6 +4441,63 @@ export const getLoanResponseActiveEventsItemOneAmountExclusiveMin = 0;
 
 
 export const GetLoanResponse = zod.object({
+  "assetPolicyAdoptions": zod.array(zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(getLoanResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin).max(getLoanResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(getLoanResponseAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin).max(getLoanResponseAssetPolicyAdoptionsItemOneOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(getLoanResponseAssetPolicyAdoptionsItemOneOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "expectedVersion": zod.number().min(getLoanResponseAssetPolicyAdoptionsItemOneTwoExpectedVersionMin),
+  "inServiceDate": zod.string().regex(getLoanResponseAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp),
+  "cost": zod.number().min(getLoanResponseAssetPolicyAdoptionsItemOneTwoCostMin),
+  "landCost": zod.number().min(getLoanResponseAssetPolicyAdoptionsItemOneTwoLandCostMin),
+  "assetKey": zod.string().min(1).max(getLoanResponseAssetPolicyAdoptionsItemOneTwoAssetKeyMax),
+  "sourceReference": zod.string().min(1).max(getLoanResponseAssetPolicyAdoptionsItemOneTwoSourceReferenceMax),
+  "rationale": zod.string().min(1).max(getLoanResponseAssetPolicyAdoptionsItemOneTwoRationaleMax),
+  "clientPolicyVersion": zod.number().nullish()
+})).and(zod.object({
+  "version": zod.number(),
+  "effectiveYearEnd": zod.string(),
+  "adoptedAt": zod.string(),
+  "adoptedBy": zod.string()
+}))).nullish(),
+  "agreementNumber": zod.string().max(getLoanResponseAgreementNumberMax).nullish(),
+  "fileReference": zod.string().max(getLoanResponseFileReferenceMax).nullish().describe('Supporting-document location in the engagement file.'),
+  "leaseChanges": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(getLoanResponseLeaseChangesItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(getLoanResponseLeaseChangesItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(getLoanResponseLeaseChangesItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(getLoanResponseLeaseChangesItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(getLoanResponseLeaseChangesItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(getLoanResponseLeaseChangesItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(getLoanResponseLeaseChangesItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(getLoanResponseLeaseChangesItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+})).optional(),
+  "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),
   "fileId": zod.string(),
   "name": zod.string(),
@@ -1125,6 +4700,10 @@ export const UpdateLoanParams = zod.object({
   "id": zod.coerce.string()
 })
 
+export const updateLoanBodyAgreementNumberMax = 255;
+
+export const updateLoanBodyFileReferenceMax = 255;
+
 export const updateLoanBodySemiMonthlyFirstDueDayMax = 31;
 
 export const updateLoanBodySemiMonthlySecondDueDayMax = 31;
@@ -1172,6 +4751,8 @@ export const updateLoanBodyModificationAssessmentOneConclusionLeaseTransitionSuc
 
 
 export const UpdateLoanBody = zod.object({
+  "agreementNumber": zod.string().max(updateLoanBodyAgreementNumberMax).nullish(),
+  "fileReference": zod.string().max(updateLoanBodyFileReferenceMax).nullish().describe('Supporting-document location in the engagement file. Send null to clear.'),
   "name": zod.string().optional(),
   "description": zod.string().optional(),
   "counterparty": zod.string().nullish(),
@@ -1329,6 +4910,47 @@ export const UpdateLoanBody = zod.object({
   "changeReason": zod.string().optional().describe('Audit reason recorded when schedule-driving terms change.')
 })
 
+export const updateLoanResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin = 0;
+export const updateLoanResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax = 200;
+
+export const updateLoanResponseAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin = 0;
+export const updateLoanResponseAssetPolicyAdoptionsItemOneOneDecliningRateMax = 100;
+
+export const updateLoanResponseAssetPolicyAdoptionsItemOneOneSalvageMin = 0;
+
+export const updateLoanResponseAssetPolicyAdoptionsItemOneTwoExpectedVersionMin = 0;
+
+export const updateLoanResponseAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const updateLoanResponseAssetPolicyAdoptionsItemOneTwoCostMin = 0;
+
+export const updateLoanResponseAssetPolicyAdoptionsItemOneTwoLandCostMin = 0;
+
+export const updateLoanResponseAssetPolicyAdoptionsItemOneTwoAssetKeyMax = 150;
+
+export const updateLoanResponseAssetPolicyAdoptionsItemOneTwoSourceReferenceMax = 1000;
+
+export const updateLoanResponseAssetPolicyAdoptionsItemOneTwoRationaleMax = 3000;
+
+export const updateLoanResponseAgreementNumberMax = 255;
+
+export const updateLoanResponseFileReferenceMax = 255;
+
+export const updateLoanResponseLeaseChangesItemCashFlowsItemAmountMin = 0;
+
+export const updateLoanResponseLeaseChangesItemCashFlowsMax = 1200;
+
+export const updateLoanResponseLeaseChangesItemSettlementPrincipalMin = 0;
+
+export const updateLoanResponseLeaseChangesItemSettlementInterestMin = 0;
+
+export const updateLoanResponseLeaseChangesItemFeesMin = 0;
+
+export const updateLoanResponseLeaseChangesItemTaxMin = 0;
+
+export const updateLoanResponseLeaseChangesItemRemainingAssetLifeMonthsMax = 1200;
+
+export const updateLoanResponseLeaseChangesItemOtherTermsMax = 50;
+
 export const updateLoanResponseSemiMonthlyFirstDueDayMax = 31;
 
 export const updateLoanResponseSemiMonthlySecondDueDayMax = 31;
@@ -1379,6 +5001,63 @@ export const updateLoanResponseActiveEventsItemOneAmountExclusiveMin = 0;
 
 
 export const UpdateLoanResponse = zod.object({
+  "assetPolicyAdoptions": zod.array(zod.object({
+  "method": zod.enum(['straight_line', 'declining_balance']),
+  "usefulLifeYears": zod.number().gt(updateLoanResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsExclusiveMin).max(updateLoanResponseAssetPolicyAdoptionsItemOneOneUsefulLifeYearsMax).nullable(),
+  "decliningRate": zod.number().gt(updateLoanResponseAssetPolicyAdoptionsItemOneOneDecliningRateExclusiveMin).max(updateLoanResponseAssetPolicyAdoptionsItemOneOneDecliningRateMax).nullable(),
+  "salvage": zod.number().min(updateLoanResponseAssetPolicyAdoptionsItemOneOneSalvageMin),
+  "convention": zod.enum(['months_including_in_service', 'actual_days', 'half_year', 'full_year'])
+}).and(zod.object({
+  "expectedVersion": zod.number().min(updateLoanResponseAssetPolicyAdoptionsItemOneTwoExpectedVersionMin),
+  "inServiceDate": zod.string().regex(updateLoanResponseAssetPolicyAdoptionsItemOneTwoInServiceDateRegExp),
+  "cost": zod.number().min(updateLoanResponseAssetPolicyAdoptionsItemOneTwoCostMin),
+  "landCost": zod.number().min(updateLoanResponseAssetPolicyAdoptionsItemOneTwoLandCostMin),
+  "assetKey": zod.string().min(1).max(updateLoanResponseAssetPolicyAdoptionsItemOneTwoAssetKeyMax),
+  "sourceReference": zod.string().min(1).max(updateLoanResponseAssetPolicyAdoptionsItemOneTwoSourceReferenceMax),
+  "rationale": zod.string().min(1).max(updateLoanResponseAssetPolicyAdoptionsItemOneTwoRationaleMax),
+  "clientPolicyVersion": zod.number().nullish()
+})).and(zod.object({
+  "version": zod.number(),
+  "effectiveYearEnd": zod.string(),
+  "adoptedAt": zod.string(),
+  "adoptedBy": zod.string()
+}))).nullish(),
+  "agreementNumber": zod.string().max(updateLoanResponseAgreementNumberMax).nullish(),
+  "fileReference": zod.string().max(updateLoanResponseFileReferenceMax).nullish().describe('Supporting-document location in the engagement file.'),
+  "leaseChanges": zod.array(zod.object({
+  "kind": zod.enum(['amendment', 'buyout']),
+  "effectiveDate": zod.string(),
+  "sameDayPayment": zod.enum(['replace', 'after']),
+  "sourceReference": zod.string(),
+  "documentId": zod.string().optional(),
+  "rationale": zod.string(),
+  "cashFlows": zod.array(zod.object({
+  "date": zod.string(),
+  "amount": zod.number().min(updateLoanResponseLeaseChangesItemCashFlowsItemAmountMin),
+  "sourceReference": zod.string()
+})).max(updateLoanResponseLeaseChangesItemCashFlowsMax),
+  "settlementPrincipal": zod.number().min(updateLoanResponseLeaseChangesItemSettlementPrincipalMin),
+  "settlementInterest": zod.number().min(updateLoanResponseLeaseChangesItemSettlementInterestMin),
+  "settlementInterestTreatment": zod.enum(['separate', 'included_in_principal']).optional(),
+  "fees": zod.number().min(updateLoanResponseLeaseChangesItemFeesMin),
+  "feeTreatment": zod.enum(['expense', 'asset']),
+  "tax": zod.number().min(updateLoanResponseLeaseChangesItemTaxMin),
+  "taxTreatment": zod.enum(['recoverable', 'nonrecoverable', 'excluded', 'unresolved']),
+  "ownership": zod.enum(['unchanged', 'owned', 'returned']),
+  "remainingAssetLifeMonths": zod.number().min(1).max(updateLoanResponseLeaseChangesItemRemainingAssetLifeMonthsMax).optional(),
+  "otherTerms": zod.array(zod.object({
+  "term": zod.string(),
+  "value": zod.string(),
+  "sourceReference": zod.string()
+})).max(updateLoanResponseLeaseChangesItemOtherTermsMax).optional(),
+  "issues": zod.array(zod.string()),
+  "resolvedIssues": zod.array(zod.string()),
+  "id": zod.string().optional(),
+  "confirmedAt": zod.string().optional(),
+  "confirmedBy": zod.string().optional(),
+  "revisionId": zod.string().optional()
+})).optional(),
+  "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),
   "fileId": zod.string(),
   "name": zod.string(),
@@ -2028,9 +5707,15 @@ export const ImportDocumentBody = zod.object({
   "file": zod.instanceof(File)
 })
 
+export const importDocumentResponseLoanOneAgreementNumberMax = 255;
+
 export const importDocumentResponseLoanOneSemiMonthlyFirstDueDayMax = 31;
 
 export const importDocumentResponseLoanOneSemiMonthlySecondDueDayMax = 31;
+
+export const importDocumentResponseLeaseOneAgreementNumberMax = 255;
+
+export const importDocumentResponseFacilitiesItemAgreementNumberMax = 255;
 
 export const importDocumentResponseFacilitiesItemSemiMonthlyFirstDueDayMax = 31;
 
@@ -2051,6 +5736,7 @@ export const ImportDocumentResponse = zod.object({
   "action": zod.string()
 })).optional(),
   "loan": zod.object({
+  "agreementNumber": zod.string().max(importDocumentResponseLoanOneAgreementNumberMax).nullish(),
   "termMonths": zod.number().nullish(),
   "amortizationMonths": zod.number().nullish(),
   "termQuote": zod.string().nullish(),
@@ -2093,6 +5779,7 @@ export const ImportDocumentResponse = zod.object({
 })).nullish()
 }).nullish(),
   "lease": zod.object({
+  "agreementNumber": zod.string().max(importDocumentResponseLeaseOneAgreementNumberMax).nullish(),
   "termQuote": zod.string().nullish(),
   "durationWarnings": zod.array(zod.string()).optional(),
   "name": zod.string().nullish(),
@@ -2142,6 +5829,7 @@ export const ImportDocumentResponse = zod.object({
   "covenantDescription": zod.string().nullish()
 }).nullish(),
   "facilities": zod.array(zod.object({
+  "agreementNumber": zod.string().max(importDocumentResponseFacilitiesItemAgreementNumberMax).nullish(),
   "termMonths": zod.number().nullish(),
   "amortizationMonths": zod.number().nullish(),
   "termQuote": zod.string().nullish(),

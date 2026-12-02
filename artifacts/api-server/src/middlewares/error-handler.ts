@@ -1,5 +1,6 @@
 import { type ErrorRequestHandler } from "express";
 import { EventTimelineError } from "../lib/loan-events";
+import { UserFacingError } from "../lib/azure-settings";
 
 interface PgErrorInfo {
   code?: string;
@@ -54,7 +55,7 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
     res.status(400).json({ error: "Invalid JSON in request body." });
     return;
   }
-  if (err instanceof EventTimelineError) {
+  if (err instanceof EventTimelineError || err instanceof UserFacingError) {
     res.status(err.status).json({ error: err.message });
     return;
   }

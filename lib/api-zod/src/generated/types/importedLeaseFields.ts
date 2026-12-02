@@ -12,6 +12,11 @@ import type { LeaseEstimates } from './leaseEstimates';
 import type { RentStep } from './rentStep';
 
 export interface ImportedLeaseFields {
+  /**
+     * @maxLength 255
+     * @nullable
+     */
+  agreementNumber?: string | null;
   /** @nullable */
   termQuote?: string | null;
   durationWarnings?: string[];

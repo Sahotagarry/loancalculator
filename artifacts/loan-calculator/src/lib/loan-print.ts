@@ -9,6 +9,8 @@ const period = (end?: string | null) =>
   end ? `Reporting year-end: ${end}` : undefined;
 
 function scheduleType(row: ScheduleRow) {
+  if (row.rowType === "lease_change") return `Noncash change: ${money(row.liabilityAdjustment ?? 0)}`;
+  if (row.rowType === "lease_buyout") return "Actual lease buyout";
   if (row.rowType === "principal_event")
     return `Principal event: ${row.eventOrdering === "before_scheduled_payment" ? "before" : "after"} payment, #${row.eventSequence ?? 0}; ${row.eventTreatment === "keep_maturity" ? "recast" : "keep payment"}`;
   if (row.rowType === "accrued_interest_settlement")
@@ -26,6 +28,7 @@ export const scheduleOrientation = (schedule: ScheduleRow[]) =>
     (r) =>
       r.rowType === "principal_event" ||
       r.rowType === "accrued_interest_settlement" ||
+      r.rowType === "lease_change" || r.rowType === "lease_buyout" ||
       r.contractualAnnualRate != null ||
       [r.payment, r.principal, r.interest, r.balance].some(
         (n) => Math.abs(n) >= 100_000_000,
@@ -146,6 +149,7 @@ export function renderAnnualPdf(
   loan?: LoanExportMeta,
   quick = false,
 ) {
+  const changedLease = years.some(r => r.liabilityAdjustment != null);
   const report = new PrintReport({
     title: "Annual Breakdown",
     subject: [name, loan?.clientName].filter(Boolean).join("\n"),
@@ -162,9 +166,11 @@ export function renderAnnualPdf(
     interest: number,
     total: number,
     closing: number | undefined,
+    adjustment = 0,
   ) => [
     label,
     ...(!quick ? [opening == null ? "—" : money(opening)] : []),
+    ...(changedLease ? [money(adjustment)] : []),
     money(principal),
     money(interest),
     money(total),
@@ -177,9 +183,10 @@ export function renderAnnualPdf(
     : [
         "Fiscal year",
         "Opening balance",
+        ...(changedLease ? ["Noncash adjustments"] : []),
         "Principal",
         "Interest",
-        "Total",
+        changedLease ? "Cash payments" : "Total",
         "Closing balance",
       ];
   report.table({
@@ -192,8 +199,9 @@ export function renderAnnualPdf(
         r.opening,
         r.principal,
         r.interest,
-        r.principal + r.interest,
+        r.cashPaid ?? r.principal + r.interest,
         r.closing,
+        r.liabilityAdjustment,
       ),
     ),
     foot: [
@@ -202,8 +210,9 @@ export function renderAnnualPdf(
         years[0]?.opening,
         sum((r) => r.principal),
         sum((r) => r.interest),
-        sum((r) => r.principal + r.interest),
+        sum((r) => r.cashPaid ?? r.principal + r.interest),
         years.at(-1)?.closing,
+        sum((r) => r.liabilityAdjustment ?? 0),
       ),
     ],
   });

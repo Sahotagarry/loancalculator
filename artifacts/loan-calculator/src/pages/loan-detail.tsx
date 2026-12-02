@@ -94,12 +94,17 @@ import { buildLoanWorkpaper, exportLoanWorkpaperPdf, exportLoanWorkpaperXlsx } f
 import { runLoanDiagnostics } from "@/lib/diagnostics";
 import { FindingsList } from "@/components/review-findings";
 import { buildAssetDepreciationSchedule, isOperatingLeaseLoan, calculateBookedSchedule, buildFairValueAccountingEntries } from "@/lib/aspe-utils";
+import { assetSupport, withAssetComparative } from "@/lib/asset-support";
+import { DepreciationPolicyEditor } from "@/components/depreciation-policy-editor";
+import { useGetReconciliation, getGetReconciliationQueryKey } from "@workspace/api-client-react";
 import { needsFvAssessment, needsUrgentFvAssessment } from "@/lib/fv-assessment";
 import { resolveSuggestedFvRate, resolveEffectiveRate, parseFvRateInput, canSaveFvRate, resolveFvRateForDecision, isValidFvRate } from "@/lib/fv-rate";
 import { getFiscalYear, getFyEndParts } from "@/lib/fiscal";
 import { ExtraPrincipalPaymentFields, newExtraPayment } from "@/components/extra-principal-payment-fields";
 import { normalizeEventSequences } from "@/lib/import-events";
 import ModificationAssessment, { type ModificationAssessmentValue } from "@/components/modification-assessment";
+import { LeaseChangePanel } from "@/components/lease-change-panel";
+import { capitalLeaseAssetRows } from "@/lib/aspe-utils";
 
 import { LeaseSaveStatus } from "@/components/lease-save-status";
 import { LeaseCalculationAvailability } from "@/components/lease-calculation-availability";
@@ -202,6 +207,7 @@ export default function LoanDetail() {
   });
 
   const { data: loan } = useGetLoan(loanId);
+  const { data: assetContext } = useGetReconciliation(fileId, { query: { enabled: !!fileId, queryKey: getGetReconciliationQueryKey(fileId) } });
   const { data: fvDecisionHistory } = useGetFvDecisionHistory(loanId, { query: { enabled: !!loanId, queryKey: getGetFvDecisionHistoryQueryKey(loanId) } as any });
   const confirmFvDecision = useConfirmFvDecision({
     mutation: {
@@ -413,7 +419,7 @@ export default function LoanDetail() {
     const fye = parseISO(loan.fiscalYearEnd);
     const yearEndMonth = fye.getUTCMonth();
     const yearEndDay = fye.getUTCDate();
-    const totals: Record<string, { principal: number; interest: number; yearEnd: Date; opening: number; closing: number }> = {};
+    const totals: Record<string, { principal: number; interest: number; yearEnd: Date; opening: number; closing: number; liabilityAdjustment?: number; cashPaid?: number }> = {};
 
     result.schedule.forEach((row) => {
       const date = row.date;
@@ -427,13 +433,17 @@ export default function LoanDetail() {
           interest: 0,
           yearEnd: new Date(fiscalYear, yearEndMonth, yearEndDay),
           // Balance before this period's payment = balance after + principal repaid.
-          opening: row.balance + row.principal,
+          opening: row.openingBalance ?? row.balance + row.principal,
           closing: row.balance,
         };
       }
       totals[key].principal += row.principal;
       totals[key].interest += row.interest;
       totals[key].closing = row.balance;
+      if (loan.leaseChanges?.length) {
+        totals[key].liabilityAdjustment = (totals[key].liabilityAdjustment ?? 0) + (row.liabilityAdjustment ?? 0);
+        totals[key].cashPaid = (totals[key].cashPaid ?? 0) + row.payment;
+      }
     });
 
     return Object.entries(totals)
@@ -590,72 +600,12 @@ export default function LoanDetail() {
 
   const assetDepreciation = useMemo(() => {
     if (!loan) return null;
-    const { month, day } = getFyEndParts(loan.fiscalYearEnd);
-    const reportFY = getFiscalYear(parseISO(loan.fiscalYearEnd), month, day);
-
-    // Prefer the pledged collateral asset (same engine as the disclosed NBV).
-    if (
-      loan.collateralType &&
-      loan.collateralType !== "land" &&
-      Number(loan.collateralDepreciableCost ?? 0) > 0 &&
-      loan.collateralInServiceDate
-    ) {
-      const rows = buildAssetDepreciationSchedule(
-        Number(loan.collateralDepreciableCost),
-        loan.collateralInServiceDate,
-        loan.collateralMethod,
-        loan.collateralUsefulLifeYears,
-        Number(loan.collateralDecliningRate ?? 0),
-        Number(loan.collateralSalvageValue ?? 0),
-        month,
-        day,
-      );
-      if (rows.length) {
-        return {
-          rows,
-          reportFY,
-          description:
-            loan.collateralDescription?.trim() || loan.assetDescription || "Pledged asset",
-          methodLabel:
-            loan.collateralMethod === "declining_balance"
-              ? `Declining balance at ${Number(loan.collateralDecliningRate ?? 0)}% per year`
-              : `Straight-line over ${loan.collateralUsefulLifeYears} years`,
-          cost: Number(loan.collateralDepreciableCost),
-          salvage: Number(loan.collateralSalvageValue ?? 0),
-          landCost:
-            loan.collateralType === "land_and_building"
-              ? Number(loan.collateralLandCost ?? 0)
-              : 0,
-        };
-      }
-    }
-
-    // Fall back to the tracked asset (e.g. capital lease right-of-use asset),
-    // amortized straight-line from the inception date.
-    if (Number(loan.assetCost ?? 0) > 0 && leaseAssetAmortizationYears(loan) > 0 && loan.startDate) {
-      const rows = buildAssetDepreciationSchedule(
-        Number(loan.assetCost),
-        loan.startDate,
-        "straight_line",
-        leaseAssetAmortizationYears(loan),
-        0,
-        0,
-        month,
-        day,
-      );
-      if (rows.length) {
-        return {
-          rows,
-          reportFY,
-          description: loan.assetDescription || "Amortized asset",
-          methodLabel: `Straight-line over ${leaseAssetAmortizationYears(loan)} years${loan.leaseEndingTerms?.assetAmortizationPolicy === "aspe_3065" && !loan.transferOfOwnership && !loan.bargainPurchaseOption ? " (lease term)" : ""}`,
-          cost: Number(loan.assetCost),
-          salvage: 0,
-          landCost: 0,
-        };
-      }
-    }
-    return null;
+    const supported = assetSupport(loan, loan.fiscalYearEnd);
+    const fye = getFyEndParts(loan.fiscalYearEnd);
+    if (supported.nbv == null || !supported.rows.length) return null;
+    return { rows: supported.rows, reportFY: getFiscalYear(parseISO(loan.fiscalYearEnd), fye.month, fye.day),
+      description: loan.isCapitalLease ? loan.assetDescription || "Leased / owned asset" : loan.collateralDescription || "Pledged asset",
+      methodLabel: supported.policyLabel, nbv: supported.nbv, reportingNbv: supported.reportingNbv, leasedNbvEligible: supported.leasedNbvEligible, cost: supported.cost ?? 0, salvage: loan.assetPolicyAdoptions?.at(-1)?.salvage ?? Number(loan.collateralSalvageValue ?? 0), landCost: supported.landCost ?? 0 };
   }, [loan]);
 
   const exportEvidence = loan ? {
@@ -717,6 +667,8 @@ export default function LoanDetail() {
     setEditForm({
       name: loan.name,
       description: loan.description ?? "",
+      fileReference: loan.fileReference ?? "",
+      agreementNumber: loan.agreementNumber ?? "",
       counterparty: loan.counterparty ?? null,
       isCapitalLease: loan.isCapitalLease,
       principal: Number(loan.principal),
@@ -804,6 +756,7 @@ export default function LoanDetail() {
       const wp = buildLoanWorkpaper({ ...loan, predecessorAgreement: linkedPredecessor, fvDecisionHistory, fairValueAccountingEntries: fvAccounting } as any, {
         clientName: client?.name ?? "Client",
         fiscalYearEnd: file.fiscalYearEnd,
+        priorYear: assetContext?.priorYear,
       }, master);
       if (!wp) return;
       if (kind === "pdf") exportLoanWorkpaperPdf(wp);
@@ -963,6 +916,7 @@ export default function LoanDetail() {
                     size="sm"
                     className="gap-2"
                     onClick={() => setReevaluateOpen(true)}
+                    disabled={!!loan.leaseChanges?.length}
                   >
                     <RotateCcw className="h-4 w-4" />
                     Reevaluate Lease
@@ -976,6 +930,17 @@ export default function LoanDetail() {
         }
       />
       <div className="max-w-6xl mx-auto p-4 md:p-8 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+        {(loan.isCapitalLease || loan.collateralType) && <details className="rounded-lg border bg-card p-4">
+          <summary className="cursor-pointer font-semibold">Asset cost, NBV and depreciation policy</summary>
+          <p className="my-2 text-sm text-muted-foreground">Review current and prior-year NBV, missing evidence and the adopted policy. Asset cost is separate from the financing balance.</p>
+          {!assetContext ? <p role="status">Loading authoritative asset and comparative context…</p> :
+            <DepreciationPolicyEditor loan={withAssetComparative(loan, assetContext.priorYear)} clientId={clientId} yearEnd={loan.fiscalYearEnd} canWrite={canWrite}
+              onAdopted={updated => {
+                queryClient.setQueryData(getGetLoanQueryKey(loanId), updated);
+                queryClient.invalidateQueries({ queryKey: getListLoansQueryKey(fileId) });
+                queryClient.invalidateQueries({ queryKey: getGetReconciliationQueryKey(fileId) });
+              }} />}
+        </details>}
         {loan.predecessorAgreementId && !loan.modificationAssessment && (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-950" data-testid="status-modification-unresolved">
             <div><p className="font-semibold">Renewal/modification assessment required</p><p className="text-sm">This agreement has a predecessor link, but the evidence and accountant-confirmed conclusion are incomplete.</p></div>
@@ -996,7 +961,7 @@ export default function LoanDetail() {
                   <CardTitle className="text-base">Extra principal payments</CardTitle>
                   <CardDescription>Record a lump sum paid after the agreement started. It reduces the balance from the payment date, not from day one.</CardDescription>
                 </div>
-                {canWrite && <div className="flex shrink-0 flex-wrap gap-2">
+                {canWrite && !loan.leaseChanges?.length && <div className="flex shrink-0 flex-wrap gap-2">
                   {!!loan.activeEvents?.length && <Button size="sm" variant="outline" onClick={() => openPayments(false)}>Edit payments</Button>}
                   <Button size="sm" onClick={() => openPayments(true)}>Record extra principal payment</Button>
                 </div>}
@@ -1125,6 +1090,7 @@ export default function LoanDetail() {
             primeData={primeData}
           />
 
+          {loan.isCapitalLease && <LeaseChangePanel loan={loan} canWrite={canWrite} />}
           {!isOperatingLeaseLoan(loan) ? (
             <Tabs value={tab} onValueChange={setTab}>
               <TabsList className="gap-1 p-1 bg-muted/60 flex-wrap">
@@ -1179,7 +1145,7 @@ export default function LoanDetail() {
                     <TooltipContent>ASPE 3856 fair value comparison and adjustment</TooltipContent>
                   </Tooltip>
                 )}
-                {(loan.description || loan.sourceDocumentName) && (
+                {(loan.description || loan.sourceDocumentName || loan.fileReference || loan.agreementNumber) && (
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <TabsTrigger value="notes">Notes &amp; Source</TabsTrigger>
@@ -1261,6 +1227,8 @@ export default function LoanDetail() {
                                 <div className="flex items-center gap-2">
                                   <span>{format(row.date, "MMMM d, yyyy")}</span>
                                   {row.rowType === "accrued_interest_settlement" && <span className="text-xs text-muted-foreground">Settlement accrual — not a rental{row.payment === 0 ? "; no cash payment assumed" : ""}</span>}
+                                  {row.rowType === "lease_change" && <span className="text-xs text-muted-foreground">Noncash lease change: {formatCurrency(row.liabilityAdjustment ?? 0)}</span>}
+                                  {row.rowType === "lease_buyout" && <span className="text-xs text-muted-foreground">Actual lease buyout</span>}
                                   {row.isGrace && (
                                     <span className="text-[10px] font-semibold uppercase tracking-wide rounded bg-muted text-muted-foreground px-1.5 py-0.5 whitespace-nowrap">
                                       Grace
@@ -1468,9 +1436,10 @@ export default function LoanDetail() {
                           <TableRow>
                             <TableHead>Year</TableHead>
                             <TableHead className="text-right">Opening Balance</TableHead>
+                            {!!loan.leaseChanges?.length && <TableHead className="text-right">Noncash adjustments</TableHead>}
                             <TableHead className="text-right">Principal</TableHead>
                             <TableHead className="text-right">Interest</TableHead>
-                            <TableHead className="text-right font-bold">Total</TableHead>
+                            <TableHead className="text-right font-bold">{loan.leaseChanges?.length ? "Cash payments" : "Total"}</TableHead>
                             <TableHead className="text-right">Closing Balance</TableHead>
                           </TableRow>
                         </TableHeader>
@@ -1479,6 +1448,7 @@ export default function LoanDetail() {
                             <TableRow key={row.year} className={i % 2 === 1 ? "bg-muted/20" : ""}>
                               <TableCell className="font-medium">{row.label}</TableCell>
                               <TableCell className="text-right">{formatCurrency(row.opening)}</TableCell>
+                              {!!loan.leaseChanges?.length && <TableCell className="text-right">{formatCurrency(row.liabilityAdjustment ?? 0)}</TableCell>}
                               <TableCell className="text-right font-medium">
                                 {formatCurrency(row.principal)}
                               </TableCell>
@@ -1486,7 +1456,7 @@ export default function LoanDetail() {
                                 {formatCurrency(row.interest)}
                               </TableCell>
                               <TableCell className="text-right font-bold">
-                                {formatCurrency(row.principal + row.interest)}
+                                {formatCurrency(row.cashPaid ?? row.principal + row.interest)}
                               </TableCell>
                               <TableCell className="text-right font-semibold">{formatCurrency(row.closing)}</TableCell>
                             </TableRow>
@@ -1496,6 +1466,7 @@ export default function LoanDetail() {
                             <TableCell className="text-right">
                               {formatCurrency(yearlyTotals.length > 0 ? yearlyTotals[0].opening : 0)}
                             </TableCell>
+                            {!!loan.leaseChanges?.length && <TableCell className="text-right">{formatCurrency(yearlyTotals.reduce((s, r) => s + (r.liabilityAdjustment ?? 0), 0))}</TableCell>}
                             <TableCell className="text-right">
                               {formatCurrency(yearlyTotals.reduce((s, r) => s + r.principal, 0))}
                             </TableCell>
@@ -1503,7 +1474,7 @@ export default function LoanDetail() {
                               {formatCurrency(yearlyTotals.reduce((s, r) => s + r.interest, 0))}
                             </TableCell>
                             <TableCell className="text-right">
-                              {formatCurrency(yearlyTotals.reduce((s, r) => s + r.principal + r.interest, 0))}
+                              {formatCurrency(yearlyTotals.reduce((s, r) => s + (r.cashPaid ?? r.principal + r.interest), 0))}
                             </TableCell>
                             <TableCell className="text-right">
                               {formatCurrency(yearlyTotals.length > 0 ? yearlyTotals[yearlyTotals.length - 1].closing : 0)}
@@ -1779,6 +1750,8 @@ export default function LoanDetail() {
                       <CardTitle className="font-display">Asset Amortization Schedule</CardTitle>
                       <CardDescription>
                         {assetDepreciation.description} — {assetDepreciation.methodLabel}
+                        {loan.isCapitalLease && !assetDepreciation.leasedNbvEligible &&
+                          ` Owned-asset support only after confirmed buyout; current leased NBV is ${formatCurrency(assetDepreciation.reportingNbv ?? 0)}. Recorded security is unchanged.`}
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="p-0">
@@ -1798,15 +1771,9 @@ export default function LoanDetail() {
                           </div>
                         )}
                         <div>
-                          <div className="text-muted-foreground">NBV at FY{assetDepreciation.reportFY} Year End</div>
+                          <div className="text-muted-foreground">{loan.isCapitalLease && !assetDepreciation.leasedNbvEligible ? "Owned-asset NBV" : "NBV"} at FY{assetDepreciation.reportFY} Year End</div>
                           <div className="font-semibold">
-                            {formatCurrency(
-                              (assetDepreciation.rows.find((r) => r.fiscalYear === assetDepreciation.reportFY)?.closingNbv ??
-                                (assetDepreciation.reportFY < assetDepreciation.rows[0].fiscalYear
-                                  ? assetDepreciation.cost
-                                  : assetDepreciation.rows[assetDepreciation.rows.length - 1].closingNbv)) +
-                                assetDepreciation.landCost,
-                            )}
+                            {formatCurrency(assetDepreciation.nbv)}
                           </div>
                         </div>
                       </div>
@@ -2054,7 +2021,7 @@ export default function LoanDetail() {
               )}
 
               {/* ── Notes & Source Tab ───────────────────────────────────────── */}
-              {(loan.description || loan.sourceDocumentName) && (
+              {(loan.description || loan.sourceDocumentName || loan.fileReference || loan.agreementNumber) && (
                 <TabsContent value="notes" className="space-y-6">
                   <Card>
                     <CardHeader>
@@ -2062,6 +2029,8 @@ export default function LoanDetail() {
                       <CardDescription>Summary and source document for this {loan.isCapitalLease ? "lease" : "loan"}</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
+                      {loan.fileReference && <p className="text-sm"><strong>File Reference:</strong> {loan.fileReference}</p>}
+                      {loan.agreementNumber && <p className="text-sm"><strong>Loan/Lease No.:</strong> {loan.agreementNumber}</p>}
                       {loan.description && (
                         <p className="text-sm leading-relaxed">{loan.description}</p>
                       )}
@@ -2196,13 +2165,15 @@ export default function LoanDetail() {
               </div>
 
               {/* Notes & Source */}
-              {(loan.description || loan.sourceDocumentName) && (
+              {(loan.description || loan.sourceDocumentName || loan.fileReference || loan.agreementNumber) && (
                 <Card>
                   <CardHeader>
                     <CardTitle className="font-display">Notes &amp; Source</CardTitle>
                     <CardDescription>Summary and source document for this lease</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
+                    {loan.fileReference && <p className="text-sm"><strong>File Reference:</strong> {loan.fileReference}</p>}
+                    {loan.agreementNumber && <p className="text-sm"><strong>Loan/Lease No.:</strong> {loan.agreementNumber}</p>}
                     {loan.description && (
                       <p className="text-sm leading-relaxed">{loan.description}</p>
                     )}
@@ -2648,6 +2619,8 @@ export default function LoanDetail() {
                     data: {
                       name: editForm.name,
                       description: editForm.description || undefined,
+                      fileReference: editForm.fileReference?.trim() || null,
+                      agreementNumber: editForm.agreementNumber?.trim() || null,
                       counterparty: editForm.counterparty,
                       isCapitalLease: editForm.isCapitalLease,
                       principal: editForm.principal,

@@ -21,6 +21,7 @@ const LEGACY_API_VERSION = "2024-10-21";
 // ---------------------------------------------------------------------------
 
 const loanFieldsSchema = z.object({
+  agreementNumber: z.string().trim().max(255).nullish().catch(null),
   termQuote: z.string().max(600).nullish().catch(null),
   amortizationQuote: z.string().max(600).nullish().catch(null),
   paymentScheduleQuote: z.string().max(600).nullish().catch(null),
@@ -67,6 +68,7 @@ const loanFieldsSchema = z.object({
 });
 
 const leaseFieldsSchema = z.object({
+  agreementNumber: z.string().trim().max(255).nullish().catch(null),
   termQuote: z.string().max(600).nullish().catch(null),
   paymentScheduleQuote: z.string().max(600).nullish().catch(null),
   name: z.string().nullable().catch(null),
@@ -256,6 +258,7 @@ Lease ending terms — read all pages, schedules and operative return/sale provi
 - settlementMonth is months from commencement, separate from final rental timing. Do not silently assume it when unclear. none requires documentary support and amount:0. Unknown is unresolved, not none.
 - Tax treatment must distinguish recoverable, nonrecoverable, excluded and unresolved; do not infer recoverability or tax-inclusive asset value from province. Exclude documented services from financing and identify refundable deposits separately from down payments.
 - Only a financing rate belongs in lease interestRate. Default, overdue and penalty rates are not financing rates. A reserve table is not a confirmed implicit rate.
+- Return agreementNumber on each loan, lease and master-agreement facility: the lender-issued loan, lease, contract, agreement or facility number printed in the document. Preserve leading zeros, punctuation and letter case as a string. Do not use a vehicle VIN, serial number, invoice number, application ID, borrower/customer number, or a guessed internal ID. Use null when no unique agreement identifier is supported.
 - Estimates and inferred facts must not populate stated values. Never mark extracted terms reviewed.
 
 Respond with JSON only, matching this shape plus the lease ending fields above:
@@ -271,7 +274,7 @@ Respond with JSON only, matching this shape plus the lease ending fields above:
   "name" should be a short human label like "Truck Loan — TD Bank" based on the document.
 }`;
 
-async function callChatCompletions(
+export async function callChatCompletions(
   settings: AzureSettings,
   messages: Array<{ role: string; content: string }>,
 ): Promise<Response> {
@@ -376,6 +379,12 @@ export async function extractLoanOrLease(settings: AzureSettings, documentText: 
   const validated = extractionSchema.safeParse(parsed);
   if (!validated.success) {
     throw new UserFacingError("The AI response was missing required information. Try again.", 502);
+  }
+  for (const agreement of [validated.data.loan, validated.data.lease, ...(validated.data.facilities ?? [])]) {
+    // A provider-supplied identifier must actually occur in the source text.
+    if (agreement?.agreementNumber && !documentText.replace(/\s+/g, "").includes(agreement.agreementNumber.replace(/\s+/g, ""))) {
+      agreement.agreementNumber = null;
+    }
   }
   for (const loan of [validated.data.loan, ...(validated.data.facilities ?? [])]) {
     if (loan) Object.assign(loan, verifyInterestClause(loan.interestMethod, loan.interestMethodQuote, documentText),

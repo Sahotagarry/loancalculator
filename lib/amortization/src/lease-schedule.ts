@@ -46,5 +46,5 @@ export function calculateLeaseSchedule(a: LeaseCashFlows & { annualRate: number;
   if (Math.abs(balance - residual) > 0.05) throw new Error("Ending liability does not reconcile to the supported settlement. Review rate and opening value.");
   return { schedule, monthlyPayment: a.monthlyPayment, totalInterest,
     totalPayment: schedule.reduce((sum, row) => sum + row.payment, 0) + residual,
-    evidenceMetadata: { leaseEndingTerms: ending, calculationBasis: "lease-payment-dates-v1" } };
+    evidenceMetadata: { leaseEndingTerms: ending, calculationBasis: "lease-payment-dates-v1", effectiveAnnualRate: cappedRate } };
 }

@@ -22,6 +22,17 @@ import type { LoanEventInput } from './loanEventInput';
 import type { RentStep } from './rentStep';
 
 export interface CreateLoan {
+  /**
+     * @maxLength 255
+     * @nullable
+     */
+  agreementNumber?: string | null;
+  /**
+     * Supporting-document location in the engagement file.
+     * @maxLength 255
+     * @nullable
+     */
+  fileReference?: string | null;
   /** Optional complete initial principal-event timeline, saved atomically with the first contractual revision. */
   initialEvents?: LoanEventInput[];
   /** @minLength 1 */

@@ -1,3 +1,5 @@
+import { FileReferenceField } from "./file-reference-field";
+import { AgreementNumberField } from "./agreement-number-field";
 import { DEFAULT_LOAN_INTEREST_METHOD, isDaily, leaseAssetAmortizationYears, type InterestMethod } from "@workspace/amortization";
 import { resolveLeaseFormChange } from "@/lib/lease-form-updates";
 import { AssessedCapitalLeaseForm } from "./assessed-capital-lease-form";
@@ -27,6 +29,8 @@ export interface LoanFormState {
   leaseEndingTerms?: import("@workspace/amortization").LeaseEndingTerms | null;
   name: string;
   description: string;
+  fileReference?: string;
+  agreementNumber?: string;
   counterparty: string | null;
   isCapitalLease: boolean;
   principal: number;
@@ -236,7 +240,8 @@ export function LoanFormFields({ form, setForm: persistForm, mode = "loan", onRe
   type DurationUnit = "years" | "months" | "periods";
 
   const initialUnit = (years: number): DurationUnit => {
-    if (form.importedDurationMonths) return "months";
+    // Unit selection is presentation only; the backing durations stay in years.
+    if (mode === "capital_lease" || form.isCapitalLease || form.importedDurationMonths) return "months";
     if (!(years > 0) || Number.isInteger(years)) return "years";
     if (Number.isInteger(Math.round(years * 12 * 1e6) / 1e6)) return "months";
     return offerPeriods ? "periods" : "months";
@@ -325,6 +330,9 @@ export function LoanFormFields({ form, setForm: persistForm, mode = "loan", onRe
           placeholder="Optional description"
         />
       </div>
+
+      <AgreementNumberField value={form.agreementNumber} onChange={agreementNumber => setForm({ ...form, agreementNumber })} />
+      <FileReferenceField value={form.fileReference} onChange={fileReference => setForm({ ...form, fileReference })} />
 
       {isDebt && (
         <>

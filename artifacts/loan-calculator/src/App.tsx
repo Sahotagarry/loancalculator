@@ -10,6 +10,7 @@ import FileDetail from "@/pages/file-detail";
 import LoanDetail from "@/pages/loan-detail";
 import SettingsPage from "@/pages/settings";
 import AccessSettingsPage from "@/pages/settings-access";
+import ReconciliationPage from "@/pages/reconciliation";
 import TrashPage from "@/pages/trash";
 import { SessionBoundary } from "@/components/session-boundary";
 
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/trash" component={TrashPage} />
       <Route path="/client/:id" component={ClientDetail} />
       <Route path="/client/:id/file/:fileId" component={FileDetail} />
+      <Route path="/client/:id/file/:fileId/reconciliation" component={ReconciliationPage} />
       <Route path="/client/:id/file/:fileId/loan/:loanId" component={LoanDetail} />
       <Route component={NotFound} />
     </Switch>

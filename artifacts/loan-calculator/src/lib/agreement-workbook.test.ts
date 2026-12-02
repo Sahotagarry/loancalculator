@@ -33,7 +33,8 @@ describe("individual Excel workpaper", () => {
       expect(tableXml).toContain("<autoFilter");
     }
     expect(roundTrip.SheetNames).toEqual(["Schedule", "Terms & Security", "Draft Note Disclosure",
-      "Fair Value Assessment (ASPE 3856)".slice(0,31), "Fair Value Decision Status & History".slice(0,31)]);
+      "Fair Value Assessment (ASPE 3856)".slice(0,31), "Fair Value Decision Status & History".slice(0,31),
+      "Asset Cost, Depreciation and NBV Support".slice(0,31), "Asset Depreciation Calculation"]);
     const sheet = roundTrip.Sheets.Schedule;
     for (const [addr, expected] of [["H1", "Principal Repayments"], ["H12", "Continuity"], ["H23", "Balance Sheet Presentation"]] as const) {
       expect(sheet[addr]?.v).toContain(expected);

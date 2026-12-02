@@ -5,6 +5,818 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export type DepreciationPolicyMethod = typeof DepreciationPolicyMethod[keyof typeof DepreciationPolicyMethod];
+
+
+export const DepreciationPolicyMethod = {
+  straight_line: 'straight_line',
+  declining_balance: 'declining_balance',
+} as const;
+
+export type DepreciationPolicyConvention = typeof DepreciationPolicyConvention[keyof typeof DepreciationPolicyConvention];
+
+
+export const DepreciationPolicyConvention = {
+  months_including_in_service: 'months_including_in_service',
+  actual_days: 'actual_days',
+  half_year: 'half_year',
+  full_year: 'full_year',
+} as const;
+
+export interface DepreciationPolicy {
+  method: DepreciationPolicyMethod;
+  /**
+     * @maximum 200
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  usefulLifeYears: number | null;
+  /**
+     * @maximum 100
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  decliningRate: number | null;
+  /** @minimum 0 */
+  salvage: number;
+  convention: DepreciationPolicyConvention;
+}
+
+export type ClientDepreciationPolicyInput = DepreciationPolicy & {
+  /**
+     * @minLength 1
+     * @maxLength 150
+     */
+  label: string;
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     */
+  sourceReference: string;
+  /** @minimum 0 */
+  expectedVersion: number;
+};
+
+export type ClientDepreciationPolicy = DepreciationPolicy & {
+  label: string;
+  sourceReference: string;
+  version: number;
+  adoptedAt: string;
+  adoptedBy: string;
+};
+
+export type AssetPolicyInput = DepreciationPolicy & ({
+  /** @minimum 0 */
+  expectedVersion: number;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  inServiceDate: string;
+  /** @minimum 0 */
+  cost: number;
+  /** @minimum 0 */
+  landCost: number;
+  /**
+     * @minLength 1
+     * @maxLength 150
+     */
+  assetKey: string;
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     */
+  sourceReference: string;
+  /**
+     * @minLength 1
+     * @maxLength 3000
+     */
+  rationale: string;
+  /** @nullable */
+  clientPolicyVersion?: number | null;
+});
+
+export type AssetPolicyAdoption = AssetPolicyInput & {
+  version: number;
+  effectiveYearEnd: string;
+  adoptedAt: string;
+  adoptedBy: string;
+};
+
+export type ReconciliationRowInputTreatment = typeof ReconciliationRowInputTreatment[keyof typeof ReconciliationRowInputTreatment];
+
+
+export const ReconciliationRowInputTreatment = {
+  unresolved: 'unresolved',
+  balance_reclassification: 'balance_reclassification',
+  payment_interest: 'payment_interest',
+  depreciation: 'depreciation',
+  new_recognition: 'new_recognition',
+  settlement: 'settlement',
+  already_recorded: 'already_recorded',
+  scope_difference: 'scope_difference',
+} as const;
+
+export interface ReconciliationRowInput {
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  key: string;
+  /** @nullable */
+  amount: number | null;
+  /** @maxLength 100 */
+  accountNumber: string;
+  /** @maxLength 200 */
+  accountName: string;
+  /** @maxLength 1000 */
+  sourceReference: string;
+  /** @maxLength 3000 */
+  explanation: string;
+  treatment: ReconciliationRowInputTreatment;
+}
+
+export interface ReconciliationInput {
+  /** @minimum 0 */
+  version: number;
+  contextFingerprint: string;
+  /** @maxItems 1000 */
+  rows: ReconciliationRowInput[];
+  /** @maxLength 4000 */
+  scopeExplanation: string;
+}
+
+export interface ReconciliationConfirmation {
+  version: number;
+  confirmedAt: string;
+  confirmedBy: string;
+  contextFingerprint: string;
+  inputFingerprint: string;
+  rows: ReconciliationRowInput[];
+  scopeExplanation: string;
+}
+
+export type ReconciliationStateReviewStatus = typeof ReconciliationStateReviewStatus[keyof typeof ReconciliationStateReviewStatus];
+
+
+export const ReconciliationStateReviewStatus = {
+  unreviewed: 'unreviewed',
+  current: 'current',
+  stale: 'stale',
+} as const;
+
+export type LeaseChangeKind = typeof LeaseChangeKind[keyof typeof LeaseChangeKind];
+
+
+export const LeaseChangeKind = {
+  amendment: 'amendment',
+  buyout: 'buyout',
+} as const;
+
+export type LeaseChangeSameDayPayment = typeof LeaseChangeSameDayPayment[keyof typeof LeaseChangeSameDayPayment];
+
+
+export const LeaseChangeSameDayPayment = {
+  replace: 'replace',
+  after: 'after',
+} as const;
+
+export type LeaseChangeSettlementInterestTreatment = typeof LeaseChangeSettlementInterestTreatment[keyof typeof LeaseChangeSettlementInterestTreatment];
+
+
+export const LeaseChangeSettlementInterestTreatment = {
+  separate: 'separate',
+  included_in_principal: 'included_in_principal',
+} as const;
+
+export type LeaseChangeFeeTreatment = typeof LeaseChangeFeeTreatment[keyof typeof LeaseChangeFeeTreatment];
+
+
+export const LeaseChangeFeeTreatment = {
+  expense: 'expense',
+  asset: 'asset',
+} as const;
+
+export type LeaseChangeTaxTreatment = typeof LeaseChangeTaxTreatment[keyof typeof LeaseChangeTaxTreatment];
+
+
+export const LeaseChangeTaxTreatment = {
+  recoverable: 'recoverable',
+  nonrecoverable: 'nonrecoverable',
+  excluded: 'excluded',
+  unresolved: 'unresolved',
+} as const;
+
+export type LeaseChangeOwnership = typeof LeaseChangeOwnership[keyof typeof LeaseChangeOwnership];
+
+
+export const LeaseChangeOwnership = {
+  unchanged: 'unchanged',
+  owned: 'owned',
+  returned: 'returned',
+} as const;
+
+export type LeaseChangeCashFlowsItem = {
+  date: string;
+  /** @minimum 0 */
+  amount: number;
+  sourceReference: string;
+};
+
+export type LeaseChangeOtherTermsItem = {
+  term: string;
+  value: string;
+  sourceReference: string;
+};
+
+export interface LeaseChange {
+  kind: LeaseChangeKind;
+  effectiveDate: string;
+  sameDayPayment: LeaseChangeSameDayPayment;
+  sourceReference: string;
+  documentId?: string;
+  rationale: string;
+  /** @maxItems 1200 */
+  cashFlows: LeaseChangeCashFlowsItem[];
+  /** @minimum 0 */
+  settlementPrincipal: number;
+  /** @minimum 0 */
+  settlementInterest: number;
+  settlementInterestTreatment?: LeaseChangeSettlementInterestTreatment;
+  /** @minimum 0 */
+  fees: number;
+  feeTreatment: LeaseChangeFeeTreatment;
+  /** @minimum 0 */
+  tax: number;
+  taxTreatment: LeaseChangeTaxTreatment;
+  ownership: LeaseChangeOwnership;
+  /**
+     * @minimum 1
+     * @maximum 1200
+     */
+  remainingAssetLifeMonths?: number;
+  /** @maxItems 50 */
+  otherTerms?: LeaseChangeOtherTermsItem[];
+  issues: string[];
+  resolvedIssues: string[];
+  id?: string;
+  confirmedAt?: string;
+  confirmedBy?: string;
+  revisionId?: string;
+}
+
+export type LoanRateType = typeof LoanRateType[keyof typeof LoanRateType];
+
+
+export const LoanRateType = {
+  fixed: 'fixed',
+  prime_linked: 'prime_linked',
+} as const;
+
+/**
+ * Current BoC prime is boc_v80691311; legacy boc_v122495 is returned only as retired, unresolved evidence.
+ */
+export type LoanRateBenchmark = typeof LoanRateBenchmark[keyof typeof LoanRateBenchmark] | null;
+
+
+export const LoanRateBenchmark = {
+  boc_v80691311: 'boc_v80691311',
+  boc_v122495: 'boc_v122495',
+} as const;
+
+export type LoanRateResetFrequency = typeof LoanRateResetFrequency[keyof typeof LoanRateResetFrequency] | null;
+
+
+export const LoanRateResetFrequency = {
+  immediate: 'immediate',
+  monthly: 'monthly',
+  quarterly: 'quarterly',
+  annual: 'annual',
+} as const;
+
+export type LoanRateEffectiveConvention = typeof LoanRateEffectiveConvention[keyof typeof LoanRateEffectiveConvention] | null;
+
+
+export const LoanRateEffectiveConvention = {
+  observation_date: 'observation_date',
+  next_business_day: 'next_business_day',
+  next_payment_date: 'next_payment_date',
+} as const;
+
+export type LoanRatePaymentTreatment = typeof LoanRatePaymentTreatment[keyof typeof LoanRatePaymentTreatment] | null;
+
+
+export const LoanRatePaymentTreatment = {
+  keep_payment: 'keep_payment',
+  keep_maturity: 'keep_maturity',
+} as const;
+
+/**
+ * Contractual loan interest calculation; null on a stored loan preserves equal-period legacy schedules.
+ */
+export type LoanInterestMethod = typeof LoanInterestMethod[keyof typeof LoanInterestMethod] | null;
+
+
+export const LoanInterestMethod = {
+  actual_365: 'actual_365',
+  actual_year: 'actual_year',
+  periodic: 'periodic',
+  semi_annual: 'semi_annual',
+} as const;
+
+/**
+ * Whether scheduled payments are due at the end or beginning of each payment period.
+ */
+export type LoanPaymentTiming = typeof LoanPaymentTiming[keyof typeof LoanPaymentTiming];
+
+
+export const LoanPaymentTiming = {
+  beginning: 'beginning',
+  end: 'end',
+} as const;
+
+/**
+ * Whether grace months are included in the stated term or extend it.
+ */
+export type LoanGraceTermMode = typeof LoanGraceTermMode[keyof typeof LoanGraceTermMode];
+
+
+export const LoanGraceTermMode = {
+  included: 'included',
+  added: 'added',
+} as const;
+
+export type LoanGraceInterestTreatment = typeof LoanGraceInterestTreatment[keyof typeof LoanGraceInterestTreatment];
+
+
+export const LoanGraceInterestTreatment = {
+  capitalized: 'capitalized',
+  none: 'none',
+} as const;
+
+/**
+ * Versioned lease ending evidence. Null retains legacy accounting; non-null is validated deterministically.
+ * @nullable
+ */
+export type LeaseEndingTerms = { [key: string]: unknown } | null;
+
+export interface RentStep {
+  fromYear: number;
+  toYear: number;
+  monthlyRent: number;
+  annualRatePerSquareFoot?: number | null;
+}
+
+export type AgreementModificationAssessmentStatus = typeof AgreementModificationAssessmentStatus[keyof typeof AgreementModificationAssessmentStatus];
+
+
+export const AgreementModificationAssessmentStatus = {
+  confirmed: 'confirmed',
+} as const;
+
+export interface AgreementContractualChange {
+  /** @minLength 1 */
+  term: string;
+  /** @minLength 1 */
+  predecessorValue: string;
+  /** @minLength 1 */
+  successorValue: string;
+  /** @minLength 1 */
+  significance: string;
+  /** @minLength 1 */
+  sourceReference: string;
+}
+
+export interface AgreementModificationFacts {
+  creditorChanged: boolean;
+  creditorChangedEvidence?: string;
+  legalDischarge: boolean;
+  legalDischargeEvidence?: string;
+  relatedParty: boolean;
+  relatedPartyEvidence?: string;
+}
+
+export interface AgreementCashFlow {
+  date: string;
+  amount: number;
+  /** @minLength 1 */
+  description: string;
+  /** @minLength 1 */
+  sourceReference: string;
+}
+
+export type AgreementQuantitativeTestSameDayPaymentTreatment = typeof AgreementQuantitativeTestSameDayPaymentTreatment[keyof typeof AgreementQuantitativeTestSameDayPaymentTreatment];
+
+
+export const AgreementQuantitativeTestSameDayPaymentTreatment = {
+  include: 'include',
+  exclude: 'exclude',
+} as const;
+
+export type AgreementQuantitativeTestAccruedInterestTreatment = typeof AgreementQuantitativeTestAccruedInterestTreatment[keyof typeof AgreementQuantitativeTestAccruedInterestTreatment];
+
+
+export const AgreementQuantitativeTestAccruedInterestTreatment = {
+  included_in_carrying_amount: 'included_in_carrying_amount',
+  include_in_cash_flows: 'include_in_cash_flows',
+  add_to_carrying_amount: 'add_to_carrying_amount',
+  exclude: 'exclude',
+} as const;
+
+export type AgreementQuantitativeTestRecommendation = typeof AgreementQuantitativeTestRecommendation[keyof typeof AgreementQuantitativeTestRecommendation];
+
+
+export const AgreementQuantitativeTestRecommendation = {
+  derecognize_original: 'derecognize_original',
+  account_as_modification: 'account_as_modification',
+} as const;
+
+export interface AgreementQuantitativeTest {
+  /** @minLength 1 */
+  method: string;
+  originalEffectiveRate: number;
+  carryingAmount: number;
+  /** @minItems 1 */
+  originalRemainingCashFlows: AgreementCashFlow[];
+  /** @minItems 1 */
+  modifiedCashFlows: AgreementCashFlow[];
+  sameDayPaymentTreatment: AgreementQuantitativeTestSameDayPaymentTreatment;
+  creditorFees: number;
+  otherTransactionCosts: number;
+  accruedInterest: number;
+  accruedInterestTreatment: AgreementQuantitativeTestAccruedInterestTreatment;
+  predecessorAmount?: number;
+  successorAmount?: number;
+  /** Canonical server-computed denominator: present value of remaining original cash flows at the original effective rate. */
+  presentValueOfOriginalRemainingCashFlows: number;
+  /** Canonical server-computed present value of modified cash flows, including applicable creditor fees and accrued interest treatment. */
+  presentValueOfModifiedCashFlows: number;
+  differenceAmount: number;
+  differencePercent: number;
+  /**
+     * Separately evidenced prior unamortized fees and costs; never includes current transaction costs.
+     * @minimum 0
+     */
+  retainedFeesAndCosts: number;
+  /** @minLength 1 */
+  retainedFeesAndCostsSourceReference: string;
+  /**
+     * Resulting-basis input equal to creditorFees plus otherTransactionCosts.
+     * @minimum 0
+     */
+  newFeesAndCosts: number;
+  /**
+     * Explicit settlement consideration. Required and greater than zero when the accountant concludes extinguishment; never inferred from present value.
+     * @minimum 0
+     */
+  settlementConsideration?: number;
+  recommendation: AgreementQuantitativeTestRecommendation;
+}
+
+export interface AgreementModificationEvidence {
+  /** @minLength 1 */
+  changeSummary: string;
+  /** @minItems 1 */
+  contractualChanges: AgreementContractualChange[];
+  qualitativeFactors: string[];
+  facts: AgreementModificationFacts;
+  quantitativeTest?: AgreementQuantitativeTest | null;
+}
+
+export type AgreementModificationConclusionAgreementChangeType = typeof AgreementModificationConclusionAgreementChangeType[keyof typeof AgreementModificationConclusionAgreementChangeType];
+
+
+export const AgreementModificationConclusionAgreementChangeType = {
+  renewal: 'renewal',
+  modification: 'modification',
+} as const;
+
+export type AgreementModificationConclusionAccountingTreatment = typeof AgreementModificationConclusionAccountingTreatment[keyof typeof AgreementModificationConclusionAccountingTreatment];
+
+
+export const AgreementModificationConclusionAccountingTreatment = {
+  continuation: 'continuation',
+  extinguishment: 'extinguishment',
+  new_lease: 'new_lease',
+} as const;
+
+export type AgreementLeaseTransitionPredecessorLeaseType = typeof AgreementLeaseTransitionPredecessorLeaseType[keyof typeof AgreementLeaseTransitionPredecessorLeaseType];
+
+
+export const AgreementLeaseTransitionPredecessorLeaseType = {
+  operating: 'operating',
+  capital: 'capital',
+} as const;
+
+export interface AgreementLeaseTransition {
+  predecessorLeaseType: AgreementLeaseTransitionPredecessorLeaseType;
+  originalLeaseTerminated: boolean;
+  replacementLeaseExecuted: boolean;
+  /** @minLength 1 */
+  terminationEvidenceReference: string;
+  entryDate: string;
+  /** @minLength 1 */
+  debitAccount: string;
+  /** @minLength 1 */
+  creditAccount: string;
+  amount: number;
+  /** @minLength 1 */
+  entryEvidenceReference: string;
+  /** @minimum 0 */
+  predecessorDeferredRentAsset: number | null;
+  /** @minimum 0 */
+  predecessorDeferredRentLiability: number | null;
+  /** @minimum 0 */
+  predecessorAssetCost: number | null;
+  /** @minimum 0 */
+  predecessorAccumulatedDepreciation: number | null;
+  /** @minimum 0 */
+  successorInitialAmount: number;
+}
+
+export interface AgreementModificationConclusion {
+  agreementChangeType: AgreementModificationConclusionAgreementChangeType;
+  accountingTreatment: AgreementModificationConclusionAccountingTreatment;
+  /** @minLength 1 */
+  rationale: string;
+  leaseTransition?: AgreementLeaseTransition;
+}
+
+export interface AgreementModificationAssessment {
+  status: AgreementModificationAssessmentStatus;
+  assessmentDate: string;
+  confirmedAt: string;
+  /** @minLength 1 */
+  confirmedBy: string;
+  evidence: AgreementModificationEvidence;
+  conclusion: AgreementModificationConclusion;
+}
+
+export type LoanFvDecision = typeof LoanFvDecision[keyof typeof LoanFvDecision];
+
+
+export const LoanFvDecision = {
+  use_fv: 'use_fv',
+  trivial: 'trivial',
+  immaterial: 'immaterial',
+} as const;
+
+export type LoanEventInputKind = typeof LoanEventInputKind[keyof typeof LoanEventInputKind];
+
+
+export const LoanEventInputKind = {
+  principal_prepayment: 'principal_prepayment',
+} as const;
+
+export type LoanEventInputOrdering = typeof LoanEventInputOrdering[keyof typeof LoanEventInputOrdering];
+
+
+export const LoanEventInputOrdering = {
+  before_scheduled_payment: 'before_scheduled_payment',
+  after_scheduled_payment: 'after_scheduled_payment',
+} as const;
+
+export type LoanEventInputTreatment = typeof LoanEventInputTreatment[keyof typeof LoanEventInputTreatment];
+
+
+export const LoanEventInputTreatment = {
+  keep_payment: 'keep_payment',
+  keep_maturity: 'keep_maturity',
+} as const;
+
+export type LoanEventInputClassification = typeof LoanEventInputClassification[keyof typeof LoanEventInputClassification];
+
+
+export const LoanEventInputClassification = {
+  ordinary: 'ordinary',
+  agreement_change: 'agreement_change',
+} as const;
+
+export interface LoanEventInput {
+  kind: LoanEventInputKind;
+  effectiveDate: string;
+  ordering: LoanEventInputOrdering;
+  /** @minimum 1 */
+  sequence: number;
+  /** @exclusiveMinimum 0 */
+  amount: number;
+  treatment: LoanEventInputTreatment;
+  classification: LoanEventInputClassification;
+  /** @minLength 1 */
+  source: string;
+  /** @minLength 1 */
+  reason: string;
+  authoredAt: string;
+  author?: string | null;
+  supersedesEventId?: string | null;
+  originEventId?: string | null;
+}
+
+export type LoanEvent = LoanEventInput & {
+  id: string;
+  setId: string;
+  loanId: string;
+  termRevisionId: string;
+};
+
+export type LoanInitialFvRateAssumption = { [key: string]: unknown } | null;
+
+export type LoanActiveRateEventsItem = { [key: string]: unknown };
+
+export interface Loan {
+  /** @nullable */
+  assetPolicyAdoptions?: AssetPolicyAdoption[] | null;
+  /**
+     * @maxLength 255
+     * @nullable
+     */
+  agreementNumber?: string | null;
+  /**
+     * Supporting-document location in the engagement file.
+     * @maxLength 255
+     * @nullable
+     */
+  fileReference?: string | null;
+  leaseChanges?: LeaseChange[];
+  leaseChangeVersion?: number;
+  id: string;
+  fileId: string;
+  name: string;
+  description?: string;
+  counterparty?: string | null;
+  isCapitalLease: boolean;
+  principal: string;
+  downPayment?: string;
+  interestRate: string;
+  rateType?: LoanRateType;
+  /** Current BoC prime is boc_v80691311; legacy boc_v122495 is returned only as retired, unresolved evidence. */
+  rateBenchmark?: LoanRateBenchmark;
+  contractualPrimeName?: string | null;
+  benchmarkEquivalentToContractualPrime?: boolean | null;
+  rateSpread?: string | null;
+  rateResetFrequency?: LoanRateResetFrequency;
+  rateEffectiveConvention?: LoanRateEffectiveConvention;
+  ratePaymentTreatment?: LoanRatePaymentTreatment;
+  rateRefreshCheckpointDate?: string | null;
+  initialFvRateAssumption?: LoanInitialFvRateAssumption;
+  amortizationYears: number;
+  termYears: number;
+  startDate: string;
+  fiscalYearEnd: string;
+  paymentFrequency: string;
+  /** Contractual loan interest calculation; null on a stored loan preserves equal-period legacy schedules. */
+  interestMethod?: LoanInterestMethod;
+  /** Whether scheduled payments are due at the end or beginning of each payment period. */
+  paymentTiming: LoanPaymentTiming;
+  /** Whether grace months are included in the stated term or extend it. */
+  graceTermMode: LoanGraceTermMode;
+  firstPaymentDate?: string | null;
+  /**
+     * @minimum 1
+     * @maximum 31
+     */
+  semiMonthlyFirstDueDay?: number | null;
+  /**
+     * @minimum 1
+     * @maximum 31
+     */
+  semiMonthlySecondDueDay?: number | null;
+  graceMonths?: number;
+  graceInterestTreatment?: LoanGraceInterestTreatment;
+  ioMonths: number;
+  specificIoMonths: string;
+  balloonPayment: string;
+  transferOfOwnership: boolean;
+  bargainPurchaseOption: boolean;
+  leaseTermPct: string;
+  pvPctFairValue: string;
+  fairValue?: string;
+  specializedAsset: boolean;
+  assetDescription?: string;
+  assetCost?: string;
+  assetUsefulLife?: number;
+  securityClauses?: string[] | null;
+  collateralType?: string | null;
+  collateralDescription?: string | null;
+  collateralDepreciableCost?: string | null;
+  collateralLandCost?: string | null;
+  collateralInServiceDate?: string | null;
+  collateralMethod?: string | null;
+  collateralUsefulLifeYears?: number | null;
+  collateralDecliningRate?: string | null;
+  collateralSalvageValue?: string | null;
+  capitalLeaseRationale?: string;
+  monthlyPayment?: string;
+  paymentOverride?: string | null;
+  /** Contractual first installment when it differs from the regular payment. */
+  firstPaymentAmount?: string | null;
+  /**
+     * Lease assessment discount rate, separate from contractual interest.
+     * @nullable
+     */
+  leaseAssessmentRate?: string | null;
+  leaseEndingTerms?: LeaseEndingTerms | null;
+  termMonths?: number;
+  isOfficeProperty: boolean;
+  freeRentMonths: number;
+  rentEscalationRate: string;
+  rentSteps?: RentStep[] | null;
+  tenantImprovementAllowance: string;
+  otherInducements: string;
+  camMonthly?: string | null;
+  inducementReceivedInCash: boolean;
+  covenantViolation: boolean;
+  rolledFromId?: string;
+  /** Explicit user-selected predecessor agreement; never inferred from annual roll-forward lineage. */
+  predecessorAgreementId?: string | null;
+  modificationEffectiveDate?: string | null;
+  modificationAssessment?: AgreementModificationAssessment | null;
+  masterAgreementId?: string | null;
+  fvRate?: string;
+  fvDecision?: LoanFvDecision;
+  fvDecisionNote?: string;
+  dismissedFindings?: string[] | null;
+  sourceDocumentName?: string | null;
+  currentRevisionId?: string | null;
+  currentRevisionHash?: string | null;
+  calculationVersion?: string | null;
+  activeEventSetId?: string | null;
+  activeEventSetVersion: number;
+  activeEventSetHash?: string | null;
+  /** Events in the active immutable event set, in canonical effective-date, ordering, and sequence order. */
+  activeEvents: LoanEvent[];
+  /** Active immutable sourced or overridden rate-reset segments. */
+  activeRateEvents?: LoanActiveRateEventsItem[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ReconciliationComparative {
+  fiscalYearEnd: string;
+  loans: Loan[];
+}
+
+export interface ReconciliationState {
+  version: number;
+  contextFingerprint: string;
+  rows: ReconciliationRowInput[];
+  scopeExplanation: string;
+  reviewStatus: ReconciliationStateReviewStatus;
+  confirmations: ReconciliationConfirmation[];
+  loans: Loan[];
+  fiscalYearEnd: string;
+  clientName: string;
+  priorYear?: ReconciliationComparative;
+}
+
+export type LeaseChangeUploadKind = typeof LeaseChangeUploadKind[keyof typeof LeaseChangeUploadKind];
+
+
+export const LeaseChangeUploadKind = {
+  amendment: 'amendment',
+  buyout: 'buyout',
+} as const;
+
+export interface LeaseChangeUpload {
+  file: Blob;
+  kind: LeaseChangeUploadKind;
+}
+
+export interface LeaseChangeRequest {
+  /** @minimum 0 */
+  expectedVersion: number;
+  expectedRevisionId: string;
+  change?: LeaseChange;
+  previewHash?: string;
+  cancel?: boolean;
+}
+
+export interface LeaseChangeHistory {
+  version: number;
+  revisionId: string;
+  draft?: LeaseChange;
+  confirmed: LeaseChange[];
+}
+
+export type LeaseChangePreviewLinesItem = {
+  account: string;
+  debit: number;
+  credit: number;
+};
+
+export interface LeaseChangePreview {
+  previewHash: string;
+  liabilityBefore: number;
+  liabilityAfter: number;
+  assetAdjustment: number;
+  accruedInterest: number;
+  gainLoss: number;
+  cash: number;
+  assetBefore: number;
+  assetAfter: number;
+  proposedTreatment: string;
+  beforeMaturity: string;
+  afterMaturity: string;
+  lines: LeaseChangePreviewLinesItem[];
+}
+
 export type AuthMeRole = typeof AuthMeRole[keyof typeof AuthMeRole];
 
 
@@ -272,477 +1084,6 @@ export interface UpdateFile {
   dismissedFindings?: string[] | null;
 }
 
-/**
- * Versioned lease ending evidence. Null retains legacy accounting; non-null is validated deterministically.
- * @nullable
- */
-export type LeaseEndingTerms = { [key: string]: unknown } | null;
-
-export type LoanRateType = typeof LoanRateType[keyof typeof LoanRateType];
-
-
-export const LoanRateType = {
-  fixed: 'fixed',
-  prime_linked: 'prime_linked',
-} as const;
-
-/**
- * Current BoC prime is boc_v80691311; legacy boc_v122495 is returned only as retired, unresolved evidence.
- */
-export type LoanRateBenchmark = typeof LoanRateBenchmark[keyof typeof LoanRateBenchmark] | null;
-
-
-export const LoanRateBenchmark = {
-  boc_v80691311: 'boc_v80691311',
-  boc_v122495: 'boc_v122495',
-} as const;
-
-export type LoanRateResetFrequency = typeof LoanRateResetFrequency[keyof typeof LoanRateResetFrequency] | null;
-
-
-export const LoanRateResetFrequency = {
-  immediate: 'immediate',
-  monthly: 'monthly',
-  quarterly: 'quarterly',
-  annual: 'annual',
-} as const;
-
-export type LoanRateEffectiveConvention = typeof LoanRateEffectiveConvention[keyof typeof LoanRateEffectiveConvention] | null;
-
-
-export const LoanRateEffectiveConvention = {
-  observation_date: 'observation_date',
-  next_business_day: 'next_business_day',
-  next_payment_date: 'next_payment_date',
-} as const;
-
-export type LoanRatePaymentTreatment = typeof LoanRatePaymentTreatment[keyof typeof LoanRatePaymentTreatment] | null;
-
-
-export const LoanRatePaymentTreatment = {
-  keep_payment: 'keep_payment',
-  keep_maturity: 'keep_maturity',
-} as const;
-
-export type LoanInitialFvRateAssumption = { [key: string]: unknown } | null;
-
-/**
- * Contractual loan interest calculation; null on a stored loan preserves equal-period legacy schedules.
- */
-export type LoanInterestMethod = typeof LoanInterestMethod[keyof typeof LoanInterestMethod] | null;
-
-
-export const LoanInterestMethod = {
-  actual_365: 'actual_365',
-  actual_year: 'actual_year',
-  periodic: 'periodic',
-  semi_annual: 'semi_annual',
-} as const;
-
-/**
- * Whether scheduled payments are due at the end or beginning of each payment period.
- */
-export type LoanPaymentTiming = typeof LoanPaymentTiming[keyof typeof LoanPaymentTiming];
-
-
-export const LoanPaymentTiming = {
-  beginning: 'beginning',
-  end: 'end',
-} as const;
-
-/**
- * Whether grace months are included in the stated term or extend it.
- */
-export type LoanGraceTermMode = typeof LoanGraceTermMode[keyof typeof LoanGraceTermMode];
-
-
-export const LoanGraceTermMode = {
-  included: 'included',
-  added: 'added',
-} as const;
-
-export type LoanGraceInterestTreatment = typeof LoanGraceInterestTreatment[keyof typeof LoanGraceInterestTreatment];
-
-
-export const LoanGraceInterestTreatment = {
-  capitalized: 'capitalized',
-  none: 'none',
-} as const;
-
-export type LoanFvDecision = typeof LoanFvDecision[keyof typeof LoanFvDecision];
-
-
-export const LoanFvDecision = {
-  use_fv: 'use_fv',
-  trivial: 'trivial',
-  immaterial: 'immaterial',
-} as const;
-
-export type LoanActiveRateEventsItem = { [key: string]: unknown };
-
-export interface RentStep {
-  fromYear: number;
-  toYear: number;
-  monthlyRent: number;
-  annualRatePerSquareFoot?: number | null;
-}
-
-export type AgreementModificationAssessmentStatus = typeof AgreementModificationAssessmentStatus[keyof typeof AgreementModificationAssessmentStatus];
-
-
-export const AgreementModificationAssessmentStatus = {
-  confirmed: 'confirmed',
-} as const;
-
-export interface AgreementContractualChange {
-  /** @minLength 1 */
-  term: string;
-  /** @minLength 1 */
-  predecessorValue: string;
-  /** @minLength 1 */
-  successorValue: string;
-  /** @minLength 1 */
-  significance: string;
-  /** @minLength 1 */
-  sourceReference: string;
-}
-
-export interface AgreementModificationFacts {
-  creditorChanged: boolean;
-  creditorChangedEvidence?: string;
-  legalDischarge: boolean;
-  legalDischargeEvidence?: string;
-  relatedParty: boolean;
-  relatedPartyEvidence?: string;
-}
-
-export interface AgreementCashFlow {
-  date: string;
-  amount: number;
-  /** @minLength 1 */
-  description: string;
-  /** @minLength 1 */
-  sourceReference: string;
-}
-
-export type AgreementQuantitativeTestSameDayPaymentTreatment = typeof AgreementQuantitativeTestSameDayPaymentTreatment[keyof typeof AgreementQuantitativeTestSameDayPaymentTreatment];
-
-
-export const AgreementQuantitativeTestSameDayPaymentTreatment = {
-  include: 'include',
-  exclude: 'exclude',
-} as const;
-
-export type AgreementQuantitativeTestAccruedInterestTreatment = typeof AgreementQuantitativeTestAccruedInterestTreatment[keyof typeof AgreementQuantitativeTestAccruedInterestTreatment];
-
-
-export const AgreementQuantitativeTestAccruedInterestTreatment = {
-  included_in_carrying_amount: 'included_in_carrying_amount',
-  include_in_cash_flows: 'include_in_cash_flows',
-  add_to_carrying_amount: 'add_to_carrying_amount',
-  exclude: 'exclude',
-} as const;
-
-export type AgreementQuantitativeTestRecommendation = typeof AgreementQuantitativeTestRecommendation[keyof typeof AgreementQuantitativeTestRecommendation];
-
-
-export const AgreementQuantitativeTestRecommendation = {
-  derecognize_original: 'derecognize_original',
-  account_as_modification: 'account_as_modification',
-} as const;
-
-export interface AgreementQuantitativeTest {
-  /** @minLength 1 */
-  method: string;
-  originalEffectiveRate: number;
-  carryingAmount: number;
-  /** @minItems 1 */
-  originalRemainingCashFlows: AgreementCashFlow[];
-  /** @minItems 1 */
-  modifiedCashFlows: AgreementCashFlow[];
-  sameDayPaymentTreatment: AgreementQuantitativeTestSameDayPaymentTreatment;
-  creditorFees: number;
-  otherTransactionCosts: number;
-  accruedInterest: number;
-  accruedInterestTreatment: AgreementQuantitativeTestAccruedInterestTreatment;
-  predecessorAmount?: number;
-  successorAmount?: number;
-  /** Canonical server-computed denominator: present value of remaining original cash flows at the original effective rate. */
-  presentValueOfOriginalRemainingCashFlows: number;
-  /** Canonical server-computed present value of modified cash flows, including applicable creditor fees and accrued interest treatment. */
-  presentValueOfModifiedCashFlows: number;
-  differenceAmount: number;
-  differencePercent: number;
-  /**
-     * Separately evidenced prior unamortized fees and costs; never includes current transaction costs.
-     * @minimum 0
-     */
-  retainedFeesAndCosts: number;
-  /** @minLength 1 */
-  retainedFeesAndCostsSourceReference: string;
-  /**
-     * Resulting-basis input equal to creditorFees plus otherTransactionCosts.
-     * @minimum 0
-     */
-  newFeesAndCosts: number;
-  /**
-     * Explicit settlement consideration. Required and greater than zero when the accountant concludes extinguishment; never inferred from present value.
-     * @minimum 0
-     */
-  settlementConsideration?: number;
-  recommendation: AgreementQuantitativeTestRecommendation;
-}
-
-export interface AgreementModificationEvidence {
-  /** @minLength 1 */
-  changeSummary: string;
-  /** @minItems 1 */
-  contractualChanges: AgreementContractualChange[];
-  qualitativeFactors: string[];
-  facts: AgreementModificationFacts;
-  quantitativeTest?: AgreementQuantitativeTest | null;
-}
-
-export type AgreementModificationConclusionAgreementChangeType = typeof AgreementModificationConclusionAgreementChangeType[keyof typeof AgreementModificationConclusionAgreementChangeType];
-
-
-export const AgreementModificationConclusionAgreementChangeType = {
-  renewal: 'renewal',
-  modification: 'modification',
-} as const;
-
-export type AgreementModificationConclusionAccountingTreatment = typeof AgreementModificationConclusionAccountingTreatment[keyof typeof AgreementModificationConclusionAccountingTreatment];
-
-
-export const AgreementModificationConclusionAccountingTreatment = {
-  continuation: 'continuation',
-  extinguishment: 'extinguishment',
-  new_lease: 'new_lease',
-} as const;
-
-export type AgreementLeaseTransitionPredecessorLeaseType = typeof AgreementLeaseTransitionPredecessorLeaseType[keyof typeof AgreementLeaseTransitionPredecessorLeaseType];
-
-
-export const AgreementLeaseTransitionPredecessorLeaseType = {
-  operating: 'operating',
-  capital: 'capital',
-} as const;
-
-export interface AgreementLeaseTransition {
-  predecessorLeaseType: AgreementLeaseTransitionPredecessorLeaseType;
-  originalLeaseTerminated: boolean;
-  replacementLeaseExecuted: boolean;
-  /** @minLength 1 */
-  terminationEvidenceReference: string;
-  entryDate: string;
-  /** @minLength 1 */
-  debitAccount: string;
-  /** @minLength 1 */
-  creditAccount: string;
-  amount: number;
-  /** @minLength 1 */
-  entryEvidenceReference: string;
-  /** @minimum 0 */
-  predecessorDeferredRentAsset: number | null;
-  /** @minimum 0 */
-  predecessorDeferredRentLiability: number | null;
-  /** @minimum 0 */
-  predecessorAssetCost: number | null;
-  /** @minimum 0 */
-  predecessorAccumulatedDepreciation: number | null;
-  /** @minimum 0 */
-  successorInitialAmount: number;
-}
-
-export interface AgreementModificationConclusion {
-  agreementChangeType: AgreementModificationConclusionAgreementChangeType;
-  accountingTreatment: AgreementModificationConclusionAccountingTreatment;
-  /** @minLength 1 */
-  rationale: string;
-  leaseTransition?: AgreementLeaseTransition;
-}
-
-export interface AgreementModificationAssessment {
-  status: AgreementModificationAssessmentStatus;
-  assessmentDate: string;
-  confirmedAt: string;
-  /** @minLength 1 */
-  confirmedBy: string;
-  evidence: AgreementModificationEvidence;
-  conclusion: AgreementModificationConclusion;
-}
-
-export type LoanEventInputKind = typeof LoanEventInputKind[keyof typeof LoanEventInputKind];
-
-
-export const LoanEventInputKind = {
-  principal_prepayment: 'principal_prepayment',
-} as const;
-
-export type LoanEventInputOrdering = typeof LoanEventInputOrdering[keyof typeof LoanEventInputOrdering];
-
-
-export const LoanEventInputOrdering = {
-  before_scheduled_payment: 'before_scheduled_payment',
-  after_scheduled_payment: 'after_scheduled_payment',
-} as const;
-
-export type LoanEventInputTreatment = typeof LoanEventInputTreatment[keyof typeof LoanEventInputTreatment];
-
-
-export const LoanEventInputTreatment = {
-  keep_payment: 'keep_payment',
-  keep_maturity: 'keep_maturity',
-} as const;
-
-export type LoanEventInputClassification = typeof LoanEventInputClassification[keyof typeof LoanEventInputClassification];
-
-
-export const LoanEventInputClassification = {
-  ordinary: 'ordinary',
-  agreement_change: 'agreement_change',
-} as const;
-
-export interface LoanEventInput {
-  kind: LoanEventInputKind;
-  effectiveDate: string;
-  ordering: LoanEventInputOrdering;
-  /** @minimum 1 */
-  sequence: number;
-  /** @exclusiveMinimum 0 */
-  amount: number;
-  treatment: LoanEventInputTreatment;
-  classification: LoanEventInputClassification;
-  /** @minLength 1 */
-  source: string;
-  /** @minLength 1 */
-  reason: string;
-  authoredAt: string;
-  author?: string | null;
-  supersedesEventId?: string | null;
-  originEventId?: string | null;
-}
-
-export type LoanEvent = LoanEventInput & {
-  id: string;
-  setId: string;
-  loanId: string;
-  termRevisionId: string;
-};
-
-export interface Loan {
-  id: string;
-  fileId: string;
-  name: string;
-  description?: string;
-  counterparty?: string | null;
-  isCapitalLease: boolean;
-  principal: string;
-  downPayment?: string;
-  interestRate: string;
-  rateType?: LoanRateType;
-  /** Current BoC prime is boc_v80691311; legacy boc_v122495 is returned only as retired, unresolved evidence. */
-  rateBenchmark?: LoanRateBenchmark;
-  contractualPrimeName?: string | null;
-  benchmarkEquivalentToContractualPrime?: boolean | null;
-  rateSpread?: string | null;
-  rateResetFrequency?: LoanRateResetFrequency;
-  rateEffectiveConvention?: LoanRateEffectiveConvention;
-  ratePaymentTreatment?: LoanRatePaymentTreatment;
-  rateRefreshCheckpointDate?: string | null;
-  initialFvRateAssumption?: LoanInitialFvRateAssumption;
-  amortizationYears: number;
-  termYears: number;
-  startDate: string;
-  fiscalYearEnd: string;
-  paymentFrequency: string;
-  /** Contractual loan interest calculation; null on a stored loan preserves equal-period legacy schedules. */
-  interestMethod?: LoanInterestMethod;
-  /** Whether scheduled payments are due at the end or beginning of each payment period. */
-  paymentTiming: LoanPaymentTiming;
-  /** Whether grace months are included in the stated term or extend it. */
-  graceTermMode: LoanGraceTermMode;
-  firstPaymentDate?: string | null;
-  /**
-     * @minimum 1
-     * @maximum 31
-     */
-  semiMonthlyFirstDueDay?: number | null;
-  /**
-     * @minimum 1
-     * @maximum 31
-     */
-  semiMonthlySecondDueDay?: number | null;
-  graceMonths?: number;
-  graceInterestTreatment?: LoanGraceInterestTreatment;
-  ioMonths: number;
-  specificIoMonths: string;
-  balloonPayment: string;
-  transferOfOwnership: boolean;
-  bargainPurchaseOption: boolean;
-  leaseTermPct: string;
-  pvPctFairValue: string;
-  fairValue?: string;
-  specializedAsset: boolean;
-  assetDescription?: string;
-  assetCost?: string;
-  assetUsefulLife?: number;
-  securityClauses?: string[] | null;
-  collateralType?: string | null;
-  collateralDescription?: string | null;
-  collateralDepreciableCost?: string | null;
-  collateralLandCost?: string | null;
-  collateralInServiceDate?: string | null;
-  collateralMethod?: string | null;
-  collateralUsefulLifeYears?: number | null;
-  collateralDecliningRate?: string | null;
-  collateralSalvageValue?: string | null;
-  capitalLeaseRationale?: string;
-  monthlyPayment?: string;
-  paymentOverride?: string | null;
-  /** Contractual first installment when it differs from the regular payment. */
-  firstPaymentAmount?: string | null;
-  /**
-     * Lease assessment discount rate, separate from contractual interest.
-     * @nullable
-     */
-  leaseAssessmentRate?: string | null;
-  leaseEndingTerms?: LeaseEndingTerms | null;
-  termMonths?: number;
-  isOfficeProperty: boolean;
-  freeRentMonths: number;
-  rentEscalationRate: string;
-  rentSteps?: RentStep[] | null;
-  tenantImprovementAllowance: string;
-  otherInducements: string;
-  camMonthly?: string | null;
-  inducementReceivedInCash: boolean;
-  covenantViolation: boolean;
-  rolledFromId?: string;
-  /** Explicit user-selected predecessor agreement; never inferred from annual roll-forward lineage. */
-  predecessorAgreementId?: string | null;
-  modificationEffectiveDate?: string | null;
-  modificationAssessment?: AgreementModificationAssessment | null;
-  masterAgreementId?: string | null;
-  fvRate?: string;
-  fvDecision?: LoanFvDecision;
-  fvDecisionNote?: string;
-  dismissedFindings?: string[] | null;
-  sourceDocumentName?: string | null;
-  currentRevisionId?: string | null;
-  currentRevisionHash?: string | null;
-  calculationVersion?: string | null;
-  activeEventSetId?: string | null;
-  activeEventSetVersion: number;
-  activeEventSetHash?: string | null;
-  /** Events in the active immutable event set, in canonical effective-date, ordering, and sequence order. */
-  activeEvents: LoanEvent[];
-  /** Active immutable sourced or overridden rate-reset segments. */
-  activeRateEvents?: LoanActiveRateEventsItem[];
-  createdAt: string;
-  updatedAt: string;
-}
-
 export type CreateLoanRateType = typeof CreateLoanRateType[keyof typeof CreateLoanRateType];
 
 
@@ -841,6 +1182,17 @@ export const CreateLoanFvDecision = {
 } as const;
 
 export interface CreateLoan {
+  /**
+     * @maxLength 255
+     * @nullable
+     */
+  agreementNumber?: string | null;
+  /**
+     * Supporting-document location in the engagement file.
+     * @maxLength 255
+     * @nullable
+     */
+  fileReference?: string | null;
   /** Optional complete initial principal-event timeline, saved atomically with the first contractual revision. */
   initialEvents?: LoanEventInput[];
   /** @minLength 1 */
@@ -1041,6 +1393,17 @@ export const UpdateLoanGraceInterestTreatment = {
 } as const;
 
 export interface UpdateLoan {
+  /**
+     * @maxLength 255
+     * @nullable
+     */
+  agreementNumber?: string | null;
+  /**
+     * Supporting-document location in the engagement file. Send null to clear.
+     * @maxLength 255
+     * @nullable
+     */
+  fileReference?: string | null;
   name?: string;
   description?: string;
   counterparty?: string | null;
@@ -1371,6 +1734,11 @@ export interface SuggestedLoanEvent {
 }
 
 export interface ImportedLoanFields {
+  /**
+     * @maxLength 255
+     * @nullable
+     */
+  agreementNumber?: string | null;
   /** @nullable */
   termMonths?: number | null;
   /** @nullable */
@@ -1439,6 +1807,11 @@ export interface LeaseEstimates {
 }
 
 export interface ImportedLeaseFields {
+  /**
+     * @maxLength 255
+     * @nullable
+     */
+  agreementNumber?: string | null;
   /** @nullable */
   termQuote?: string | null;
   durationWarnings?: string[];

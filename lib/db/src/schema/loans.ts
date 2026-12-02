@@ -89,10 +89,13 @@ export type AgreementModificationAssessment = {
 };
 
 export const loansTable = pgTable("loans", {
+  assetPolicyAdoptions: jsonb("asset_policy_adoptions").$type<import("@workspace/amortization").AssetPolicyAdoption[]>(),
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   fileId: varchar("file_id").notNull().references(() => filesTable.id, { onDelete: "cascade" }),
   name: text("name").notNull(),
   description: text("description"),
+  fileReference: text("file_reference"),
+  agreementNumber: text("agreement_number"),
   // Counterparty (lender / lessor / landlord)
   counterparty: text("counterparty"),
   // Loan type
@@ -152,6 +155,10 @@ export const loansTable = pgTable("loans", {
   leaseAssessmentRate: numeric("lease_assessment_rate"),
   termMonths: integer("term_months"),
   leaseEndingTerms: jsonb("lease_ending_terms").$type<Record<string, unknown>>(),
+  // Append-only confirmed subsequent agreements; original terms stay unchanged.
+  leaseChanges: jsonb("lease_changes").$type<import("@workspace/amortization").LeaseChange[]>(),
+  leaseChangeDraft: jsonb("lease_change_draft").$type<Record<string, unknown>>(),
+  leaseChangeVersion: integer("lease_change_version").notNull().default(0),
   // Asset tracking
   assetDescription: text("asset_description"),
   assetCost: numeric("asset_cost", { precision: 15, scale: 2 }),

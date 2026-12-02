@@ -23,10 +23,13 @@ import type {
   AppUser,
   AppUserInput,
   AppUserUpdate,
+  AssetPolicyInput,
   AuthMe,
   AzureSettingsInput,
   AzureSettingsStatus,
   Client,
+  ClientDepreciationPolicy,
+  ClientDepreciationPolicyInput,
   ClientMembersInput,
   CreateClient,
   CreateFile,
@@ -43,6 +46,11 @@ import type {
   GetPrimeRateParams,
   GetRateResetStatus200,
   HealthStatus,
+  LeaseChange,
+  LeaseChangeHistory,
+  LeaseChangePreview,
+  LeaseChangeRequest,
+  LeaseChangeUpload,
   Loan,
   LoanEventSet,
   LoanEventSetHistory,
@@ -55,6 +63,8 @@ import type {
   RateRefreshRun,
   RateRestoreInput,
   RateTimeline,
+  ReconciliationInput,
+  ReconciliationState,
   RestoreLoanSourcedRate201,
   RollForwardFileRequest,
   RollForwardFileResult,
@@ -75,6 +85,826 @@ type AwaitedInput<T> = PromiseLike<T> | T;
 
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
+
+
+
+export const getGetReconciliationUrl = (id: string,) => {
+
+
+
+
+  return `/api/files/${id}/reconciliation`
+}
+
+export const getReconciliation = async (id: string, options?: RequestInit): Promise<ReconciliationState> => {
+
+  return customFetch<ReconciliationState>(getGetReconciliationUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetReconciliationQueryKey = (id: string,) => {
+    return [
+    `/api/files/${id}/reconciliation`
+    ] as const;
+    }
+
+
+export const getGetReconciliationQueryOptions = <TData = Awaited<ReturnType<typeof getReconciliation>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getReconciliation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetReconciliationQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getReconciliation>>> = ({ signal }) => getReconciliation(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getReconciliation>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetReconciliationQueryResult = NonNullable<Awaited<ReturnType<typeof getReconciliation>>>
+export type GetReconciliationQueryError = ErrorType<unknown>
+
+
+
+export function useGetReconciliation<TData = Awaited<ReturnType<typeof getReconciliation>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getReconciliation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetReconciliationQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getSaveReconciliationUrl = (id: string,) => {
+
+
+
+
+  return `/api/files/${id}/reconciliation`
+}
+
+export const saveReconciliation = async (id: string,
+    reconciliationInput: ReconciliationInput, options?: RequestInit): Promise<ReconciliationState> => {
+
+  return customFetch<ReconciliationState>(getSaveReconciliationUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      reconciliationInput,)
+  }
+);}
+
+
+
+
+export const getSaveReconciliationMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveReconciliation>>, TError,{id: string;data: BodyType<ReconciliationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof saveReconciliation>>, TError,{id: string;data: BodyType<ReconciliationInput>}, TContext> => {
+
+const mutationKey = ['saveReconciliation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveReconciliation>>, {id: string;data: BodyType<ReconciliationInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  saveReconciliation(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SaveReconciliationMutationResult = NonNullable<Awaited<ReturnType<typeof saveReconciliation>>>
+    export type SaveReconciliationMutationBody = BodyType<ReconciliationInput>
+    export type SaveReconciliationMutationError = ErrorType<void>
+
+    export const useSaveReconciliation = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveReconciliation>>, TError,{id: string;data: BodyType<ReconciliationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof saveReconciliation>>,
+        TError,
+        {id: string;data: BodyType<ReconciliationInput>},
+        TContext
+      > => {
+      return useMutation(getSaveReconciliationMutationOptions(options));
+    }
+
+export const getConfirmReconciliationUrl = (id: string,) => {
+
+
+
+
+  return `/api/files/${id}/reconciliation/confirm`
+}
+
+export const confirmReconciliation = async (id: string,
+    reconciliationInput: ReconciliationInput, options?: RequestInit): Promise<ReconciliationState> => {
+
+  return customFetch<ReconciliationState>(getConfirmReconciliationUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      reconciliationInput,)
+  }
+);}
+
+
+
+
+export const getConfirmReconciliationMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmReconciliation>>, TError,{id: string;data: BodyType<ReconciliationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof confirmReconciliation>>, TError,{id: string;data: BodyType<ReconciliationInput>}, TContext> => {
+
+const mutationKey = ['confirmReconciliation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof confirmReconciliation>>, {id: string;data: BodyType<ReconciliationInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  confirmReconciliation(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConfirmReconciliationMutationResult = NonNullable<Awaited<ReturnType<typeof confirmReconciliation>>>
+    export type ConfirmReconciliationMutationBody = BodyType<ReconciliationInput>
+    export type ConfirmReconciliationMutationError = ErrorType<void>
+
+    export const useConfirmReconciliation = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmReconciliation>>, TError,{id: string;data: BodyType<ReconciliationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof confirmReconciliation>>,
+        TError,
+        {id: string;data: BodyType<ReconciliationInput>},
+        TContext
+      > => {
+      return useMutation(getConfirmReconciliationMutationOptions(options));
+    }
+
+export const getGetDepreciationPoliciesUrl = (id: string,) => {
+
+
+
+
+  return `/api/clients/${id}/depreciation-policies`
+}
+
+export const getDepreciationPolicies = async (id: string, options?: RequestInit): Promise<ClientDepreciationPolicy[]> => {
+
+  return customFetch<ClientDepreciationPolicy[]>(getGetDepreciationPoliciesUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDepreciationPoliciesQueryKey = (id: string,) => {
+    return [
+    `/api/clients/${id}/depreciation-policies`
+    ] as const;
+    }
+
+
+export const getGetDepreciationPoliciesQueryOptions = <TData = Awaited<ReturnType<typeof getDepreciationPolicies>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDepreciationPolicies>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDepreciationPoliciesQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDepreciationPolicies>>> = ({ signal }) => getDepreciationPolicies(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDepreciationPolicies>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetDepreciationPoliciesQueryResult = NonNullable<Awaited<ReturnType<typeof getDepreciationPolicies>>>
+export type GetDepreciationPoliciesQueryError = ErrorType<unknown>
+
+
+
+export function useGetDepreciationPolicies<TData = Awaited<ReturnType<typeof getDepreciationPolicies>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDepreciationPolicies>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetDepreciationPoliciesQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getAdoptClientDepreciationPolicyUrl = (id: string,) => {
+
+
+
+
+  return `/api/clients/${id}/depreciation-policies`
+}
+
+export const adoptClientDepreciationPolicy = async (id: string,
+    clientDepreciationPolicyInput: ClientDepreciationPolicyInput, options?: RequestInit): Promise<ClientDepreciationPolicy[]> => {
+
+  return customFetch<ClientDepreciationPolicy[]>(getAdoptClientDepreciationPolicyUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      clientDepreciationPolicyInput,)
+  }
+);}
+
+
+
+
+export const getAdoptClientDepreciationPolicyMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adoptClientDepreciationPolicy>>, TError,{id: string;data: BodyType<ClientDepreciationPolicyInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof adoptClientDepreciationPolicy>>, TError,{id: string;data: BodyType<ClientDepreciationPolicyInput>}, TContext> => {
+
+const mutationKey = ['adoptClientDepreciationPolicy'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof adoptClientDepreciationPolicy>>, {id: string;data: BodyType<ClientDepreciationPolicyInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  adoptClientDepreciationPolicy(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AdoptClientDepreciationPolicyMutationResult = NonNullable<Awaited<ReturnType<typeof adoptClientDepreciationPolicy>>>
+    export type AdoptClientDepreciationPolicyMutationBody = BodyType<ClientDepreciationPolicyInput>
+    export type AdoptClientDepreciationPolicyMutationError = ErrorType<unknown>
+
+    export const useAdoptClientDepreciationPolicy = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adoptClientDepreciationPolicy>>, TError,{id: string;data: BodyType<ClientDepreciationPolicyInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof adoptClientDepreciationPolicy>>,
+        TError,
+        {id: string;data: BodyType<ClientDepreciationPolicyInput>},
+        TContext
+      > => {
+      return useMutation(getAdoptClientDepreciationPolicyMutationOptions(options));
+    }
+
+export const getAdoptAssetPolicyUrl = (id: string,) => {
+
+
+
+
+  return `/api/loans/${id}/asset-policy`
+}
+
+export const adoptAssetPolicy = async (id: string,
+    assetPolicyInput: AssetPolicyInput, options?: RequestInit): Promise<Loan> => {
+
+  return customFetch<Loan>(getAdoptAssetPolicyUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      assetPolicyInput,)
+  }
+);}
+
+
+
+
+export const getAdoptAssetPolicyMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adoptAssetPolicy>>, TError,{id: string;data: BodyType<AssetPolicyInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof adoptAssetPolicy>>, TError,{id: string;data: BodyType<AssetPolicyInput>}, TContext> => {
+
+const mutationKey = ['adoptAssetPolicy'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof adoptAssetPolicy>>, {id: string;data: BodyType<AssetPolicyInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  adoptAssetPolicy(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AdoptAssetPolicyMutationResult = NonNullable<Awaited<ReturnType<typeof adoptAssetPolicy>>>
+    export type AdoptAssetPolicyMutationBody = BodyType<AssetPolicyInput>
+    export type AdoptAssetPolicyMutationError = ErrorType<unknown>
+
+    export const useAdoptAssetPolicy = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adoptAssetPolicy>>, TError,{id: string;data: BodyType<AssetPolicyInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof adoptAssetPolicy>>,
+        TError,
+        {id: string;data: BodyType<AssetPolicyInput>},
+        TContext
+      > => {
+      return useMutation(getAdoptAssetPolicyMutationOptions(options));
+    }
+
+export const getGetLeaseChangesUrl = (id: string,) => {
+
+
+
+
+  return `/api/loans/${id}/lease-changes`
+}
+
+export const getLeaseChanges = async (id: string, options?: RequestInit): Promise<LeaseChangeHistory> => {
+
+  return customFetch<LeaseChangeHistory>(getGetLeaseChangesUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLeaseChangesQueryKey = (id: string,) => {
+    return [
+    `/api/loans/${id}/lease-changes`
+    ] as const;
+    }
+
+
+export const getGetLeaseChangesQueryOptions = <TData = Awaited<ReturnType<typeof getLeaseChanges>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLeaseChanges>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLeaseChangesQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeaseChanges>>> = ({ signal }) => getLeaseChanges(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLeaseChanges>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetLeaseChangesQueryResult = NonNullable<Awaited<ReturnType<typeof getLeaseChanges>>>
+export type GetLeaseChangesQueryError = ErrorType<unknown>
+
+
+
+export function useGetLeaseChanges<TData = Awaited<ReturnType<typeof getLeaseChanges>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLeaseChanges>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetLeaseChangesQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getSaveLeaseChangeDraftUrl = (id: string,) => {
+
+
+
+
+  return `/api/loans/${id}/lease-changes/draft`
+}
+
+export const saveLeaseChangeDraft = async (id: string,
+    leaseChangeRequest: LeaseChangeRequest, options?: RequestInit): Promise<LeaseChangeHistory> => {
+
+  return customFetch<LeaseChangeHistory>(getSaveLeaseChangeDraftUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      leaseChangeRequest,)
+  }
+);}
+
+
+
+
+export const getSaveLeaseChangeDraftMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveLeaseChangeDraft>>, TError,{id: string;data: BodyType<LeaseChangeRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof saveLeaseChangeDraft>>, TError,{id: string;data: BodyType<LeaseChangeRequest>}, TContext> => {
+
+const mutationKey = ['saveLeaseChangeDraft'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveLeaseChangeDraft>>, {id: string;data: BodyType<LeaseChangeRequest>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  saveLeaseChangeDraft(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SaveLeaseChangeDraftMutationResult = NonNullable<Awaited<ReturnType<typeof saveLeaseChangeDraft>>>
+    export type SaveLeaseChangeDraftMutationBody = BodyType<LeaseChangeRequest>
+    export type SaveLeaseChangeDraftMutationError = ErrorType<unknown>
+
+    export const useSaveLeaseChangeDraft = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveLeaseChangeDraft>>, TError,{id: string;data: BodyType<LeaseChangeRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof saveLeaseChangeDraft>>,
+        TError,
+        {id: string;data: BodyType<LeaseChangeRequest>},
+        TContext
+      > => {
+      return useMutation(getSaveLeaseChangeDraftMutationOptions(options));
+    }
+
+export const getPreviewLeaseChangeUrl = (id: string,) => {
+
+
+
+
+  return `/api/loans/${id}/lease-changes/preview`
+}
+
+export const previewLeaseChange = async (id: string,
+    leaseChangeRequest: LeaseChangeRequest, options?: RequestInit): Promise<LeaseChangePreview> => {
+
+  return customFetch<LeaseChangePreview>(getPreviewLeaseChangeUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      leaseChangeRequest,)
+  }
+);}
+
+
+
+
+export const getPreviewLeaseChangeMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewLeaseChange>>, TError,{id: string;data: BodyType<LeaseChangeRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof previewLeaseChange>>, TError,{id: string;data: BodyType<LeaseChangeRequest>}, TContext> => {
+
+const mutationKey = ['previewLeaseChange'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof previewLeaseChange>>, {id: string;data: BodyType<LeaseChangeRequest>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  previewLeaseChange(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PreviewLeaseChangeMutationResult = NonNullable<Awaited<ReturnType<typeof previewLeaseChange>>>
+    export type PreviewLeaseChangeMutationBody = BodyType<LeaseChangeRequest>
+    export type PreviewLeaseChangeMutationError = ErrorType<unknown>
+
+    export const usePreviewLeaseChange = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewLeaseChange>>, TError,{id: string;data: BodyType<LeaseChangeRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof previewLeaseChange>>,
+        TError,
+        {id: string;data: BodyType<LeaseChangeRequest>},
+        TContext
+      > => {
+      return useMutation(getPreviewLeaseChangeMutationOptions(options));
+    }
+
+export const getConfirmLeaseChangeUrl = (id: string,) => {
+
+
+
+
+  return `/api/loans/${id}/lease-changes/confirm`
+}
+
+export const confirmLeaseChange = async (id: string,
+    leaseChangeRequest: LeaseChangeRequest, options?: RequestInit): Promise<LeaseChangeHistory> => {
+
+  return customFetch<LeaseChangeHistory>(getConfirmLeaseChangeUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      leaseChangeRequest,)
+  }
+);}
+
+
+
+
+export const getConfirmLeaseChangeMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmLeaseChange>>, TError,{id: string;data: BodyType<LeaseChangeRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof confirmLeaseChange>>, TError,{id: string;data: BodyType<LeaseChangeRequest>}, TContext> => {
+
+const mutationKey = ['confirmLeaseChange'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof confirmLeaseChange>>, {id: string;data: BodyType<LeaseChangeRequest>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  confirmLeaseChange(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConfirmLeaseChangeMutationResult = NonNullable<Awaited<ReturnType<typeof confirmLeaseChange>>>
+    export type ConfirmLeaseChangeMutationBody = BodyType<LeaseChangeRequest>
+    export type ConfirmLeaseChangeMutationError = ErrorType<unknown>
+
+    export const useConfirmLeaseChange = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmLeaseChange>>, TError,{id: string;data: BodyType<LeaseChangeRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof confirmLeaseChange>>,
+        TError,
+        {id: string;data: BodyType<LeaseChangeRequest>},
+        TContext
+      > => {
+      return useMutation(getConfirmLeaseChangeMutationOptions(options));
+    }
+
+export const getImportLeaseChangeUrl = (id: string,) => {
+
+
+
+
+  return `/api/loans/${id}/lease-changes/import`
+}
+
+export const importLeaseChange = async (id: string,
+    leaseChangeUpload: LeaseChangeUpload, options?: RequestInit): Promise<LeaseChange> => {
+    const formData = new FormData();
+formData.append(`file`, leaseChangeUpload.file);
+formData.append(`kind`, leaseChangeUpload.kind);
+
+  return customFetch<LeaseChange>(getImportLeaseChangeUrl(id),
+  {
+    ...options,
+    method: 'POST'
+    ,
+    body:
+      formData,
+  }
+);}
+
+
+
+
+export const getImportLeaseChangeMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof importLeaseChange>>, TError,{id: string;data: BodyType<LeaseChangeUpload>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof importLeaseChange>>, TError,{id: string;data: BodyType<LeaseChangeUpload>}, TContext> => {
+
+const mutationKey = ['importLeaseChange'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof importLeaseChange>>, {id: string;data: BodyType<LeaseChangeUpload>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  importLeaseChange(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ImportLeaseChangeMutationResult = NonNullable<Awaited<ReturnType<typeof importLeaseChange>>>
+    export type ImportLeaseChangeMutationBody = BodyType<LeaseChangeUpload>
+    export type ImportLeaseChangeMutationError = ErrorType<unknown>
+
+    export const useImportLeaseChange = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof importLeaseChange>>, TError,{id: string;data: BodyType<LeaseChangeUpload>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof importLeaseChange>>,
+        TError,
+        {id: string;data: BodyType<LeaseChangeUpload>},
+        TContext
+      > => {
+      return useMutation(getImportLeaseChangeMutationOptions(options));
+    }
+
+export const getGetLeaseChangeDocumentUrl = (id: string,
+    changeId: string,) => {
+
+
+
+
+  return `/api/loans/${id}/lease-changes/${changeId}/document`
+}
+
+export const getLeaseChangeDocument = async (id: string,
+    changeId: string, options?: RequestInit): Promise<Blob> => {
+
+  return customFetch<Blob>(getGetLeaseChangeDocumentUrl(id,changeId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLeaseChangeDocumentQueryKey = (id: string,
+    changeId: string,) => {
+    return [
+    `/api/loans/${id}/lease-changes/${changeId}/document`
+    ] as const;
+    }
+
+
+export const getGetLeaseChangeDocumentQueryOptions = <TData = Awaited<ReturnType<typeof getLeaseChangeDocument>>, TError = ErrorType<unknown>>(id: string,
+    changeId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLeaseChangeDocument>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLeaseChangeDocumentQueryKey(id,changeId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeaseChangeDocument>>> = ({ signal }) => getLeaseChangeDocument(id,changeId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id && changeId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLeaseChangeDocument>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetLeaseChangeDocumentQueryResult = NonNullable<Awaited<ReturnType<typeof getLeaseChangeDocument>>>
+export type GetLeaseChangeDocumentQueryError = ErrorType<unknown>
+
+
+
+export function useGetLeaseChangeDocument<TData = Awaited<ReturnType<typeof getLeaseChangeDocument>>, TError = ErrorType<unknown>>(
+ id: string,
+    changeId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLeaseChangeDocument>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetLeaseChangeDocumentQueryOptions(id,changeId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
 
 
 

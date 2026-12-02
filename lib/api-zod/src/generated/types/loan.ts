@@ -6,6 +6,8 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { AgreementModificationAssessment } from './agreementModificationAssessment';
+import type { AssetPolicyAdoption } from './assetPolicyAdoption';
+import type { LeaseChange } from './leaseChange';
 import type { LeaseEndingTerms } from './leaseEndingTerms';
 import type { LoanActiveRateEventsItem } from './loanActiveRateEventsItem';
 import type { LoanEvent } from './loanEvent';
@@ -23,6 +25,21 @@ import type { LoanRateType } from './loanRateType';
 import type { RentStep } from './rentStep';
 
 export interface Loan {
+  /** @nullable */
+  assetPolicyAdoptions?: AssetPolicyAdoption[] | null;
+  /**
+     * @maxLength 255
+     * @nullable
+     */
+  agreementNumber?: string | null;
+  /**
+     * Supporting-document location in the engagement file.
+     * @maxLength 255
+     * @nullable
+     */
+  fileReference?: string | null;
+  leaseChanges?: LeaseChange[];
+  leaseChangeVersion?: number;
   id: string;
   fileId: string;
   name: string;

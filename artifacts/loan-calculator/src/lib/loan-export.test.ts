@@ -107,7 +107,9 @@ describe("serialized Excel reports", () => {
     expect(a.first.F8?.f).toBeUndefined();
     eqSubtotal(a.first.C8, 80000);
     expect(l.book.SheetNames).toEqual(["Lead Sheet"]);
-    expect(p.first).toEqual(l.first);
+    for (const cell of ["A6", "B6", "C6", "D6", "E6", "F6", "G6", "H6"])
+      expect(p.first[cell].v).toEqual(l.first[cell].v);
+    expect(p.first.E6.f).toContain("Detail");
     expect(l.first.E6.v).toBeCloseTo(65803.89, 2);
     expect(l.first.E6.v).toBeCloseTo(a.first.F2.v, 5);
     expect(l.first.H6.v).toBeCloseTo(2106.72, 2);
@@ -124,8 +126,8 @@ describe("serialized Excel reports", () => {
     eqSubtotal(l.first[`D${op}`], l.first[`D${op - 1}`].v);
     eqSubtotal(l.first[`F${op}`], 60000);
     expect(l.first[`E${op}`]?.f).toBeUndefined();
-    expect(p.book.SheetNames.slice(1, 3)).toEqual(["Loan Repayment Summary", "Capital Lease Summary"]);
-    const names = p.book.SheetNames.filter(n => !["Loan Repayment Summary", "Capital Lease Summary"].includes(n));
+    expect(p.book.SheetNames.slice(1, 4)).toEqual(["Annual Summary", "Loan Repayment Summary", "Capital Lease Summary"]);
+    const names = p.book.SheetNames.filter(n => !["Annual Summary", "Loan Repayment Summary", "Capital Lease Summary"].includes(n));
     expect(names.map((n) => n.split(" - ")[0])).toEqual([
       "Lead Sheet",
       "01 Detail",
@@ -201,8 +203,8 @@ describe("serialized Excel reports", () => {
     const pkg = await reopen(buildFileWorkbook({ ...file, loans: [operating] }, true)!);
     expect(pkg.first.A6).toMatchObject({ t: "s", v: "$123.00" });
     expect(pkg.first.B6).toMatchObject({ t: "s", v: "=1+1" });
-    expect(pkg.book.SheetNames.length).toBe(2);
-    expect(data(pkg.book.Sheets[pkg.book.SheetNames[1]]).flat()).toContain("=1+1");
+    expect(pkg.book.SheetNames.length).toBe(3);
+    expect(data(pkg.book.Sheets[pkg.book.SheetNames[2]]).flat()).toContain("=1+1");
   });
   it("retains day-one and annual journals and cumulative support in both standalone reports", async () => {
     const accounting = buildFairValueAccountingEntries({

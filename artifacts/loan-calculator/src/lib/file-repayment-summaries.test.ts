@@ -60,7 +60,7 @@ describe("consolidated repayment disclosure support", () => {
       expect(sheet.getCell("A1").alignment.horizontal).toBe("left");
       expect(sheet.pageSetup.printTitlesRow).toBe("1:3");
     }
-    expect(wb.worksheets.slice(0, 3).map(s => s.name)).toEqual(["Lead Sheet", "Loan Repayment Summary", "Capital Lease Summary"]);
+    expect(wb.worksheets.slice(0, 4).map(s => s.name)).toEqual(["Lead Sheet", "Annual Summary", "Loan Repayment Summary", "Capital Lease Summary"]);
     const book = XLSX.read(await wb.xlsx.writeBuffer(), { type: "buffer" });
     const rows = XLSX.utils.sheet_to_json<Array<string | number>>(book.Sheets["Capital Lease Summary"], { header: 1 });
     const amount = (label: string) => Number(rows.find(r => r[0] === label)![1]);

@@ -212,6 +212,50 @@ describe("loan API classification persistence", () => {
     expect((await reopen()).body.interestRate).toBe("6");
   });
 
+  it.each(["loan", "capital", "operating"])("saves, edits and clears a %s file reference while preserving prior accounting evidence", async kind => {
+    const { leaseEndingTerms: _ending, leaseAssessmentRate: _rate, termMonths: _months, ...loan } = operating;
+    const input = kind === "loan" ? { ...loan, interestRate: 6 }
+      : kind === "capital" ? { ...operating, isCapitalLease: true, interestRate: 6, fairValue: 11000, assetUsefulLife: 1 }
+      : operating;
+    expect((await create({ ...input, fileReference: " LL.203 " })).status).toBe(201);
+    expect((await reopen()).body.fileReference).toBe("LL.203");
+    const original = structuredClone(store.revisions);
+    expect((await patch({ fileReference: "KK.303-1" })).status).toBe(200);
+    expect((await reopen()).body.fileReference).toBe("KK.303-1");
+    expect((await patch({ name: "Renamed" })).status).toBe(200);
+    expect((await reopen()).body.fileReference).toBe("KK.303-1");
+    expect((await patch({ fileReference: null })).status).toBe(200);
+    expect((await reopen()).body.fileReference).toBeNull();
+    expect((await patch({ fileReference: "   " })).status).toBe(200);
+    expect((await reopen()).body.fileReference).toBeNull();
+    expect(store.revisions.slice(0, original.length)).toEqual(original);
+  });
+
+  it("rejects oversized file references before writing", async () => {
+    const response = await create({ ...operating, fileReference: "A".repeat(256) });
+    expect(response.status).toBe(400);
+    expect(store.writes).not.toHaveBeenCalled();
+  });
+
+  it.each(["loan", "capital", "operating"])("persists and clears the lender identifier independently for %s agreements", async kind => {
+    const { leaseEndingTerms: _ending, leaseAssessmentRate: _rate, termMonths: _months, ...loan } = operating;
+    const input = kind === "loan" ? { ...loan, interestRate: 6 }
+      : kind === "capital" ? { ...operating, isCapitalLease: true, interestRate: 6, fairValue: 11000, assetUsefulLife: 1 }
+      : operating;
+    expect((await create({ ...input, agreementNumber: " 001-Ab/29 ", fileReference: "LL.203" })).status).toBe(201);
+    expect((await reopen()).body).toMatchObject({ agreementNumber: "001-Ab/29", fileReference: "LL.203" });
+    expect((await patch({ agreementNumber: "0002-KK.3-1" })).status).toBe(200);
+    expect((await reopen()).body).toMatchObject({ agreementNumber: "0002-KK.3-1", fileReference: "LL.203" });
+    expect((await patch({ fileReference: "KK.303-1" })).status).toBe(200);
+    expect((await reopen()).body.agreementNumber).toBe("0002-KK.3-1");
+    expect((await patch({ agreementNumber: null })).status).toBe(200);
+    expect((await reopen()).body).toMatchObject({ agreementNumber: null, fileReference: "KK.303-1" });
+  });
+  it("rejects oversized lender identifiers", async () => {
+    expect((await create({ ...operating, agreementNumber: "A".repeat(256) })).status).toBe(400);
+    expect(store.writes).not.toHaveBeenCalled();
+  });
+
   it("does not reinterpret or convert an existing inconsistent record when reading it", async () => {
     expect((await create(operating)).status).toBe(201);
     store.loans[0].interestRate = "6";

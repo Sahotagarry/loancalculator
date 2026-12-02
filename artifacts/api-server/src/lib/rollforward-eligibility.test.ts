@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Loan, LoanEvent } from "@workspace/db";
 import { isLoanOutstandingAt } from "./rollforward-eligibility";
+import type { LeaseChange } from "@workspace/amortization";
 
 const loan = {
   id: "loan-1",
@@ -46,6 +47,25 @@ const event = (amount: string): LoanEvent => ({
 });
 
 describe("roll-forward event-adjusted eligibility", () => {
+  it("uses confirmed lease extensions and settlements, not the original maturity", () => {
+    const source = { ...loan, isCapitalLease: true, principal: "12000", paymentOverride: "1000",
+      assetCost: "12000", assetUsefulLife: 3, amortizationYears: 1, termYears: 1, termMonths: 12 };
+    const amendment: LeaseChange = { kind: "amendment", effectiveDate: "2025-07-01", sameDayPayment: "replace",
+      sourceReference: "Amendment clause 2", rationale: "Extend the continuing lease.", cashFlows: [
+        { date: "2025-07-01", amount: 1000, sourceReference: "Clause 2" },
+        { date: "2026-07-01", amount: 6000, sourceReference: "Clause 2" },
+      ], settlementPrincipal: 0, settlementInterest: 0, fees: 0, feeTreatment: "expense", tax: 0,
+      taxTreatment: "excluded", ownership: "unchanged", issues: [], resolvedIssues: [] };
+    expect(isLoanOutstandingAt({ ...source, leaseChanges: [amendment] }, [], "2025-12-31")).toBe(true);
+    const buyout: LeaseChange = { ...amendment, kind: "buyout", cashFlows: [], settlementPrincipal: 5500,
+      settlementInterestTreatment: "separate", ownership: "owned", remainingAssetLifeMonths: 24 };
+    // Settlement closes the liability, but owned-asset depreciation and its
+    // immutable settlement evidence must remain available in the next file.
+    expect(isLoanOutstandingAt({ ...source, leaseChanges: [buyout] }, [], "2025-12-31")).toBe(true);
+    expect(isLoanOutstandingAt({ ...source, leaseChanges: [{ ...buyout, ownership: "returned" }] }, [], "2025-12-31")).toBe(false);
+    expect(isLoanOutstandingAt({ ...source, leaseChanges: [buyout] }, [], "2027-12-31")).toBe(false);
+    expect(isLoanOutstandingAt({ ...source, leaseChanges: [buyout] }, [], "2025-06-30")).toBe(true);
+  });
   it("excludes a keep-payment loan paid off before FYE", () => {
     expect(isLoanOutstandingAt(loan, [event("916.67")], "2025-06-30")).toBe(false);
   });
