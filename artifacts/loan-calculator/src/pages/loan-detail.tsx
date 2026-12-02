@@ -1077,6 +1077,7 @@ export default function LoanDetail() {
 
           {/* ASPE 3856 Fair Value Assessment */}
           <FvDecisionPanel
+            previewLoan={{ ...loan, predecessorAgreement: linkedPredecessor }}
             loan={loan}
             file={file}
             isLowRate={isLowRate}

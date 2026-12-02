@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { AlertTriangle, CheckCircle2, Pencil, RotateCcw, XCircle, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,8 +6,10 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import { formatCurrency } from "@/lib/format";
-import { canSaveFvRate, parseFvRateInput } from "@/lib/fv-rate";
+import { parseFvRateInput } from "@/lib/fv-rate";
 import { format } from "date-fns";
+import { previewFvAssessment } from "@/lib/fv-assessment-preview";
+import { confirmedFvMeasurement } from "@/lib/fv-assessment-evidence";
 
 export function FvDecisionPanel({
   loan,
@@ -21,12 +23,14 @@ export function FvDecisionPanel({
   suggestedFvRate,
   fvDiff,
   primeData,
+  previewLoan,
   readOnly
 }: any) {
   const [expanded, setExpanded] = useState(false);
   const history = fvDecisionHistory;
   const current = history?.current;
   const status = history?.status || "incomplete";
+  const confirmedMeasurement = confirmedFvMeasurement(current?.evidence);
 
   const isConfirmed = status === "current";
   const isStale = status === "stale";
@@ -39,6 +43,11 @@ export function FvDecisionPanel({
   );
   const [note, setNote] = useState<string>(current?.rationaleNote || "");
   const [confirmedBy, setConfirmedBy] = useState<string>("");
+  const [rateEdited, setRateEdited] = useState(false);
+  const preview = useMemo(
+    () => file ? previewFvAssessment(previewLoan ?? loan, marketRate, file) : null,
+    [previewLoan, loan, marketRate, file],
+  );
 
   useEffect(() => {
     if (!expanded && current) {
@@ -47,10 +56,13 @@ export function FvDecisionPanel({
       setNote(current.rationaleNote || "");
     }
   }, [expanded, current]);
+  useEffect(() => {
+    if (!current && !rateEdited && suggestedFvRate > 0) setMarketRate(String(suggestedFvRate));
+  }, [current, rateEdited, suggestedFvRate]);
 
   // Handle rate-only save logic
 
-  if (!isLowRate && status === "incomplete") return null;
+  if (!file || (!isLowRate && status === "incomplete")) return null;
 
   const handleConfirm = () => {
     if (readOnly) return;
@@ -59,16 +71,17 @@ export function FvDecisionPanel({
       data: {
         expectedVersion: current?.version ?? 0,
         treatment: treatment as any,
-        marketEffectiveRate: treatment === "use_fv" ? Number(marketRate) : null,
+        marketEffectiveRate: preview?.marketRate ?? null,
         rationaleNote: treatment !== "use_fv" ? note : null,
         confirmedBy: confirmedBy || "Auditor"
       }
-    });
-    setExpanded(false);
+    }, { onSuccess: () => { setExpanded(false); setRateEdited(false); } });
   };
 
   const isFormValid = () => {
     if (!confirmedBy.trim()) return false;
+    if (!preview) return false;
+    if (loan.rateType === "prime_linked" && !loan.initialFvRateAssumption?.approved) return false;
     if (treatment === "use_fv") {
       const parsed = parseFvRateInput(marketRate);
       if (parsed == null || parsed <= 0) return false;
@@ -130,7 +143,7 @@ export function FvDecisionPanel({
                         min="0"
                         className="h-8 w-28 bg-white text-xs"
                         value={marketRate}
-                        onChange={(e) => setMarketRate(e.target.value)}
+                        onChange={(e) => { setRateEdited(true); setMarketRate(e.target.value); }}
                         disabled={readOnly}
                       />
                       {primeData?.suggestedRate != null &&
@@ -141,6 +154,7 @@ export function FvDecisionPanel({
                             className="h-8 text-xs"
                             disabled={readOnly}
                             onClick={() => {
+                              setRateEdited(true);
                               setMarketRate(String(primeData.suggestedRate));
                             }}
                           >
@@ -154,11 +168,15 @@ export function FvDecisionPanel({
                           : "Enter the market rate to use for the fair value calculation."}
                     </p>
                   </div>
-                  {fvDiff != null && (
-                    <span className="text-xs font-medium pb-6">
-                      FV adjustment: ${Math.abs(fvDiff).toLocaleString()} ({fvDiff >= 0 ? "higher" : "lower"})
-                    </span>
-                  )}
+                  <div className="text-xs space-y-1 pb-2" aria-live="polite">
+                    {preview ? <>
+                      <p className="font-medium">Preview FV difference at {preview.marketRate}%: {formatCurrency(Math.abs(preview.difference))}</p>
+                      <p>Fair value is {preview.difference >= 0 ? "lower" : "higher"} than the financed amount by this difference.</p>
+                      <p>Triviality threshold: {file.trivialThreshold != null ? formatCurrency(Number(file.trivialThreshold)) : "Not set"} · Materiality: {file.materiality != null ? formatCurrency(Number(file.materiality)) : "Not set"}</p>
+                      {preview.suggestedTreatment && <p>Threshold comparison: {preview.suggestedTreatment === "trivial" ? "trivial" : preview.suggestedTreatment === "immaterial" ? "immaterial, but not trivial" : "exceeds configured thresholds"}.</p>}
+                      <p className="text-muted-foreground">Draft preview only. Booked amounts remain unchanged until you confirm an assessment.</p>
+                    </> : <p className="text-destructive">Enter a valid market rate greater than zero to calculate the FV difference.</p>}
+                  </div>
                 </div>
               </div>
 
@@ -203,7 +221,7 @@ export function FvDecisionPanel({
                 </div>
               )}
 
-              {treatment === "use_fv" && loan.rateType === "prime_linked" && !loan.initialFvRateAssumption?.approved && (
+              {loan.rateType === "prime_linked" && !loan.initialFvRateAssumption?.approved && (
                 <div className="flex items-start gap-2 rounded-md border border-red-300 bg-red-50 p-2 text-xs text-red-800">
                   <XCircle className="h-4 w-4 shrink-0 mt-0.5" />
                   <span>Fair value on a prime-linked agreement requires the initial expected-rate assumption to be approved. Go to the Rate Timeline tab, freeze the day-one assumptions, and explicitly approve them first.</span>
@@ -259,6 +277,13 @@ export function FvDecisionPanel({
                 ) : (
                   <p className="text-muted-foreground">Booked at contractual terms. Rationale: {current.rationaleNote}</p>
                 )}
+                {confirmedMeasurement ? (
+                  <p className="text-muted-foreground">
+                    Confirmed day-one FV difference: {formatCurrency(confirmedMeasurement.absoluteDifference)} at {confirmedMeasurement.marketRate}%.
+                  </p>
+                ) : current.treatment !== "use_fv" ? (
+                  <p className="text-muted-foreground">The amount assessed was not retained in this historical confirmation. Review and reconfirm to record it.</p>
+                ) : null}
                 <div className="pt-1 text-[11px] text-muted-foreground flex items-center gap-1">
                   <Clock className="h-3 w-3" />
                   Confirmed by {current.confirmedBy} on {format(new Date(current.confirmedAt), "MMM d, yyyy h:mm a")}

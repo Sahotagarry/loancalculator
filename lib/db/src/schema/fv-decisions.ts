@@ -29,6 +29,15 @@ export type FvDecisionEvidence = {
   frozenPrimeLinkedDayOneAssumption: Record<string, unknown> | null;
   contractualRate: number;
   marketEffectiveRate: number | null;
+  /** Optional on historical confirmations; never reconstruct missing reviewed evidence. */
+  assessment?: {
+    marketRate: number;
+    financedAmount: number;
+    fairValue: number;
+    difference: number;
+    absoluteDifference: number;
+    basis: "day_one_fixed_contractual_cash_flows";
+  } | null;
   reportingContext: {
     fileId: string;
     fiscalYearEnd: string;

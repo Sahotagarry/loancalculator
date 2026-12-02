@@ -8,6 +8,8 @@ import {
 } from "@workspace/amortization";
 import { logger } from "./logger";
 import { fetchPrimeObservation } from "./prime-rates";
+import { measureFvAssessment } from "./fv-assessment";
+import { toPrincipalPaymentEvents } from "./rollforward-eligibility";
 
 export const FV_EVIDENCE_VERSION = "1";
 
@@ -84,6 +86,10 @@ export function validateFvConfirmation(loan: Loan, input: FvConfirmationInput) {
     throw new FvDecisionError("expectedVersion must be a non-negative integer");
   }
   if (!input.confirmedBy.trim()) throw new FvDecisionError("confirmedBy is required");
+  if (input.marketEffectiveRate != null &&
+      (!Number.isFinite(input.marketEffectiveRate) || input.marketEffectiveRate <= 0)) {
+    throw new FvDecisionError("marketEffectiveRate must be finite and greater than zero");
+  }
   if (input.treatment === "use_fv") {
     if (input.marketEffectiveRate == null || !Number.isFinite(input.marketEffectiveRate) || input.marketEffectiveRate <= 0) {
       throw new FvDecisionError("use_fv requires a finite marketEffectiveRate greater than zero");
@@ -126,6 +132,17 @@ export async function confirmFvDecision(loanId: string, input: FvConfirmationInp
       );
     }
     const context = contextFor(loan, file);
+    const events = loan.activeEventSetId
+      ? await tx.select().from(loanEventsTable).where(eq(loanEventsTable.setId, loan.activeEventSetId))
+      : [];
+    let assessment = null;
+    if (input.marketEffectiveRate != null) {
+      try {
+        assessment = measureFvAssessment(loan, input.marketEffectiveRate, toPrincipalPaymentEvents(events));
+      } catch (error) {
+        throw new FvDecisionError(error instanceof Error ? error.message : "Cannot measure FV difference");
+      }
+    }
     const evidence = {
       contractualCashFlowVersion: loan.calculationVersion,
       contractualCashFlowFingerprint: loan.currentRevisionHash,
@@ -143,7 +160,8 @@ export async function confirmFvDecision(loanId: string, input: FvConfirmationInp
       frozenPrimeLinkedDayOneAssumption:
         loan.rateType === "prime_linked" ? loan.initialFvRateAssumption : null,
       contractualRate: Number(loan.interestRate),
-      marketEffectiveRate: input.treatment === "use_fv" ? input.marketEffectiveRate! : null,
+      marketEffectiveRate: input.marketEffectiveRate ?? null,
+      assessment,
       reportingContext: {
         fileId: file.id,
         fiscalYearEnd: file.fiscalYearEnd,
@@ -173,7 +191,7 @@ export async function confirmFvDecision(loanId: string, input: FvConfirmationInp
       sourceFileId: null,
       version: currentVersion + 1,
       treatment: input.treatment,
-      marketEffectiveRate: input.treatment === "use_fv" ? String(input.marketEffectiveRate) : null,
+      marketEffectiveRate: input.marketEffectiveRate != null ? String(input.marketEffectiveRate) : null,
       rationaleNote: input.rationaleNote?.trim() || null,
       confirmedBy: input.confirmedBy.trim(),
       canonicalFingerprint,

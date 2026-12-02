@@ -26,6 +26,7 @@ import { getFiscalYear, getFyEndParts } from "./fiscal";
 import { assetSupport, withAssetComparative } from "./asset-support";
 import { buildReconciliation, RECONCILIATION_SIGN_CONVENTION, reconciliationDifference } from "./reconciliation";
 import type { Loan, ReconciliationState } from "@workspace/api-client-react";
+import { confirmedFvMeasurement } from "./fv-assessment-evidence";
 
 // Standalone presentation/disclosure exports. Existing lead-sheet and
 // supporting-workpaper exports below remain unchanged.
@@ -53,6 +54,7 @@ export {
 export type WorkpaperLoanInput = Omit<Parameters<typeof buildLoanSummary>[0], "activeEvents"> & {
   agreementNumber?: string | null;
   fileReference?: string | null;
+  fvDecisionNote?: string | null;
   rolledFromId?: string | null;
   description?: string | null;
   masterAgreementId?: string | null;
@@ -500,7 +502,31 @@ function buildDebtWorkpaper(
     const fvRows: (string | number)[][] = [
       ["Assessment", fvDecisionLabel(loan.fvDecision)],
     ];
-    if (usesFairValue(loan)) {
+    const confirmation = loan.fvDecisionHistory?.current;
+    const measured = confirmedFvMeasurement(confirmation?.evidence);
+    if (measured) {
+      const context = confirmation?.evidence.reportingContext as Record<string, unknown> | undefined;
+      fvRows.push(
+        ["Assessment status", loan.fvDecisionHistory?.status === "current" ? "Confirmed" : "Historical assessment — review/reconfirmation required"],
+        ["Market rate assessed", cells.rate(measured.marketRate)],
+        ["Financed amount assessed", cells.amount(measured.financedAmount)],
+        ["Fair value at inception assessed", cells.amount(measured.fairValue)],
+        ["FV difference assessed (absolute)", cells.amount(measured.absoluteDifference)],
+        ["Difference direction", measured.difference >= 0 ? "Fair value lower than financed amount (discount)" : "Fair value higher than financed amount (premium)"],
+        ["Measurement basis", "Day-one present value of unchanged contractual cash flows; not the year-end carrying-value adjustment"],
+        ["Triviality threshold at confirmation", context?.trivialThreshold != null ? cells.amount(Number(context.trivialThreshold)) : "Not configured"],
+        ["Materiality at confirmation", context?.materiality != null ? cells.amount(Number(context.materiality)) : "Not configured"],
+        ["Assessment rationale", confirmation?.rationaleNote || "—"],
+        ["Confirmed by", confirmation?.confirmedBy ?? "—"],
+        ["Confirmed at", String(confirmation?.confirmedAt ?? "—")],
+      );
+    } else if (loan.fvDecision === "trivial" || loan.fvDecision === "immaterial") {
+      fvRows.push(
+        ["FV difference assessed", "Not retained in this historical assessment. Review and reconfirm to record the rate and amount assessed."],
+        ["Assessment rationale", confirmation?.rationaleNote || loan.fvDecisionNote || "—"],
+      );
+    }
+    if (usesFairValue(loan) && !measured) {
       fvRows.push(["Market (effective) rate", cells.rate(Number(loan.fvRate))]);
       if (booked.fairValue != null) {
         fvRows.push(["Fair value at inception", cells.amount(booked.fairValue)]);
