@@ -42,22 +42,35 @@ export function withAssetComparative<T extends AssetInput & { id: string }>(
     (!loan.rolledFromId && loan.predecessorAgreementId ? candidates.find(p => p.id === loan.predecessorAgreementId) : null);
   return { ...loan, comparativeYearEnd: priorYear.fiscalYearEnd, comparativeAsset: prior ?? null };
 }
-export function aggregateAssetNbv(assets: Array<AssetInput | null>, yearEnd: string) {
+export function reviewAssetNbv(assets: Array<AssetInput | null>, yearEnd: string) {
   const seen = new Map<string, string>(), included: number[] = [];
+  const issues: { index: number; reason: string }[] = [];
   let value = 0;
   for (const [index, loan] of assets.entries()) {
     if (!loan || (!loan.isCapitalLease && !loan.collateralType)) continue;
     // An explicitly bought-out asset is outside this population, not missing evidence.
     if (effectiveLeaseBuyout(loan, yearEnd)) continue;
     const a = assetSupport(loan, yearEnd);
-    if (!a.assetKey || a.reportingNbv == null) return { value: null, included: [] as number[] };
+    if (a.reportingNbv == null) {
+      issues.push({ index, reason: `NBV calculation unavailable: ${a.issues.join("; ") || "review asset inputs"}` });
+      continue;
+    }
+    if (!a.assetKey) {
+      issues.push({ index, reason: "Missing asset key. Review the agreement's Depreciation Policy / Asset key." });
+      continue;
+    }
     const signature = JSON.stringify([!!loan.isCapitalLease, a.cost, a.landCost, a.nbv, a.accumulated, a.depreciation]);
     if (seen.has(a.assetKey)) {
-      if (seen.get(a.assetKey) !== signature) return { value: null, included: [] as number[] };
+      if (seen.get(a.assetKey) !== signature)
+        issues.push({ index, reason: `Asset key "${a.assetKey}" has conflicting asset amounts or policies. Review all agreements with this key.` });
       continue;
     }
     seen.set(a.assetKey, signature); included.push(index); value += a.reportingNbv;
   }
+  return issues.length ? { value: null, included: [] as number[], issues } : { value, included, issues };
+}
+export function aggregateAssetNbv(assets: Array<AssetInput | null>, yearEnd: string) {
+  const { value, included } = reviewAssetNbv(assets, yearEnd);
   return { value, included };
 }
 function atDate(loan: AssetInput, yearEnd: string): Omit<AssetSupport, "priorNbv" | "priorReportingNbv" | "policyAdjustment"> {

@@ -3,7 +3,7 @@ import { format, parseISO, subYears } from "date-fns";
 import { amount, calendarDay, column, dateFormat, font, heading, moneyFormat, rateFormat, reportTable, workpaperHeader } from "./excel-report-style";
 import type { AnnualWorkbookRow, AnnualAmounts } from "./workbook-annual-support";
 import type { AmortizationRow } from "@workspace/amortization";
-import { aggregateAssetNbv } from "./asset-support";
+import { reviewAssetNbv } from "./asset-support";
 import { effectiveLeaseBuyout } from "./aspe-utils";
 
 export const sheetRef = (name: string) => `'${name.replace(/'/g, "''")}'`;
@@ -130,12 +130,17 @@ export function annualSummarySheet(wb: Workbook, supports: SummarySupport[], cli
     worksheetLink(s.ws.name),
     ...keys.map(key => sourceFormula(s.ws, s.cells[key])),
     sourceFormula(s.ws, s.cells.basis),
-  ]));
+  ]), "Total", true);
+  const reviewNotes: string[] = [];
   // reportTable caches only raw numeric inputs. Cache linked-formula totals too.
   keys.forEach((key, index) => {
     if (key === "CurrentNbv" || key === "PriorNbv") {
       const prior = key === "PriorNbv";
-      const aggregate = aggregateAssetNbv(supports.map(s => prior ? s.row.priorLoan : s.row.priorOnly ? null : s.row.loan), prior ? supports[0]?.row.priorEnd ?? yearEnd : yearEnd);
+      const aggregate = reviewAssetNbv(supports.map(s => prior ? s.row.priorLoan : s.row.priorOnly ? null : s.row.loan), prior ? supports[0]?.row.priorEnd ?? yearEnd : yearEnd);
+      for (const issue of aggregate.issues) {
+        const support = supports[issue.index];
+        reviewNotes.push(`${prior ? "Prior" : "Current"} NBV — ${support.row.loan.name} [${support.ws.name}]: ${issue.reason}`);
+      }
       const refs = aggregate.included.map(i => `${index === 0 ? "F" : "J"}${6 + i}`);
       ws.getCell(6 + supports.length, index + 6).value = aggregate.value == null ? "Incomplete — confirm asset identities" :
         formula(refs.length ? `SUM(${refs.join(",")})` : "0", aggregate.value);
@@ -151,6 +156,21 @@ export function annualSummarySheet(wb: Workbook, supports: SummarySupport[], cli
   ws.mergeCells(note, 1, note, 14);
   ws.getCell(note, 1).value = `Current year end: ${yearEnd}. Prior year end: ${supports[0]?.row.priorEnd ?? "Not available"}. Capital-lease NBV excludes confirmed buyouts from their effective date, even when the asset is retained; owned-asset depreciation remains separate. Prior NBV follows prior-date eligibility. Per-facility asset NBVs can repeat for shared collateral; NBV totals count confirmed asset identities once. Missing/conflicting identities make the aggregate incomplete, not zero. Operating-lease NBV/principal/interest are not applicable. Other totals sum available amounts only.`;
   ws.getCell(note, 1).alignment = { wrapText: true }; ws.getRow(note).height = 75;
+  if (reviewNotes.length) {
+    heading(ws, note + 2, 14, "NBV totals — agreements requiring review", true);
+    reviewNotes.forEach((text, index) => {
+      const row = note + 3 + index;
+      ws.mergeCells(row, 1, row, 14);
+      ws.getCell(row, 1).value = text;
+      ws.getCell(row, 1).alignment = { wrapText: true, vertical: "top" };
+      ws.getRow(row).height = 42;
+    });
+    const row = note + 3 + reviewNotes.length;
+    ws.mergeCells(row, 1, row, 14);
+    ws.getCell(row, 1).value = "Use distinct asset keys for distinct assets, and the same key only for the same shared asset. Prior-year issues must be reviewed in the prior Year-End File. Re-export after confirming the supporting information; do not change depreciation policy merely to remove this warning.";
+    ws.getCell(row, 1).alignment = { wrapText: true };
+    ws.getRow(row).height = 42;
+  }
   ws.views = [{ state: "frozen", xSplit: 5, ySplit: 5 }];
   backToLeadSheet(ws, 15);
   ws.pageSetup.orientation = "landscape";

@@ -83,6 +83,7 @@ export function reportTable(
   cols: ReportColumn[],
   rows: CellValue[][],
   totalsLabel = "Total",
+  totalsOutsideTable = false,
 ) {
   const totals = cols.some((c) => c.sum);
   // ExcelJS serializes empty structured tables, but Excel may reject them
@@ -94,13 +95,15 @@ export function reportTable(
       name,
       ref: `A${start}`,
       headerRow: true,
-      totalsRow: totals,
+      // Linked/deduplicated totals may contain non-SUBTOTAL formulas or review
+      // messages. Keep these outside Excel's automatic table-total metadata.
+      totalsRow: totals && !totalsOutsideTable,
       style: tableStyle,
       columns: cols.map((c, i) => ({
         name: c.name,
         filterButton: true,
-        ...(totals && !i ? { totalsRowLabel: totalsLabel } : {}),
-        ...(c.sum ? { totalsRowFunction: "sum" as const } : {}),
+        ...(totals && !totalsOutsideTable && !i ? { totalsRowLabel: totalsLabel } : {}),
+        ...(c.sum && !totalsOutsideTable ? { totalsRowFunction: "sum" as const } : {}),
       })),
       rows,
     });
@@ -141,7 +144,7 @@ export function reportTable(
       );
     if (totals) {
       const cell = ws.getCell(start + 1 + rows.length, i + 1);
-      if (!hasTable && i === 0) cell.value = totalsLabel;
+      if ((!hasTable || totalsOutsideTable) && i === 0) cell.value = totalsLabel;
       cell.font = { ...font, bold: true };
       cell.border = { top: { style: "thin", color: { argb: "FF37704C" } } };
       if (c.sum) {

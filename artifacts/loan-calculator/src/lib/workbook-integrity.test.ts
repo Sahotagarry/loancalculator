@@ -6,6 +6,7 @@ import { buildAgreementWorkbook } from "./agreement-workbook";
 import { buildFileWorkpapers } from "./workpaper-export";
 import { amount, column, newBook, reportTable } from "./excel-report-style";
 import type { Workbook } from "exceljs";
+import { aggregateAssetNbv, reviewAssetNbv } from "./asset-support";
 
 // These semantic checks complement parsing: tolerant readers and the Open XML
 // schema validator accept ExcelJS empty tables that desktop Excel may reject.
@@ -67,4 +68,49 @@ it("also avoids empty tables in an individual repaid agreement's workpaper", asy
   const cells = Object.values(ws).filter(value => value && typeof value === "object" && "v" in value) as XLSX.CellObject[];
   expect(cells.some(c => c.v === "Total")).toBe(true);
   expect(cells.some(c => c.f?.includes("PrincipalMaturities["))).toBe(false);
+});
+
+const asset = { ...file.loans[1], id: "asset-one", name: "Equipment lease",
+  assetCost: 12000, assetUsefulLife: 5, transferOfOwnership: true };
+
+it("keeps linked and incomplete summary totals outside automatic table totals", async () => {
+  const wb = buildFileWorkbook({ ...file, loans: [asset] }, true)!;
+  const book = await checkWorkbook(wb);
+  for (const [path, entry] of Object.entries(book.files)) {
+    if (!/^xl\/tables\/table\d+\.xml$/.test(path)) continue;
+    const xml = new TextDecoder().decode(entry.content);
+    if (!/displayName="(?:DebtLead|AnnualSummary)"/.test(xml)) continue;
+    expect(xml).toContain(/DebtLead/.test(xml) ? 'ref="A5:M6"' : 'ref="A5:N6"');
+    expect(xml).not.toContain('totalsRowCount="1"');
+    expect(xml).not.toContain('totalsRowFunction="sum"');
+  }
+  expect(book.Sheets["Lead Sheet"].A7.v).toBe("Total debt");
+  expect(book.Sheets["Lead Sheet"].M7.f).toBe("'Annual Summary'!F7");
+  expect(book.Sheets["Annual Summary"].F7.v).toBe("Incomplete — confirm asset identities");
+  expect(book.Sheets["Annual Summary"].G7.f).toContain("SUBTOTAL(109,AnnualSummary[");
+  const text = Object.values(book.Sheets["Annual Summary"])
+    .filter(v => v && typeof v === "object" && "v" in v).map(v => v.v).join("\n");
+  expect(text).toContain("Current NBV — Equipment lease");
+  expect(text).toContain("Missing asset key");
+  expect(text).toContain("Prior NBV — Equipment lease");
+});
+
+it("reports missing keys separately from unavailable calculations without changing totals", () => {
+  const invalid = { ...asset, id: "invalid", assetCost: null };
+  const result = reviewAssetNbv([asset, invalid], file.fiscalYearEnd);
+  expect(result.value).toBeNull();
+  expect(result.issues).toEqual([
+    { index: 0, reason: expect.stringContaining("Missing asset key") },
+    { index: 1, reason: expect.stringContaining("NBV calculation unavailable") },
+  ]);
+  expect(aggregateAssetNbv([asset, invalid], file.fiscalYearEnd)).toEqual({ value: null, included: [] });
+});
+
+it("preserves linked, formula-driven zero totals for empty external-total sections", async () => {
+  const wb = newBook(), ws = wb.addWorksheet("Empty");
+  reportTable(ws, "EmptySummary", 1, [column("Name", 25), amount("Balance", true)], [], "Total", true);
+  const book = await checkWorkbook(wb);
+  expect(book.Sheets.Empty.A2.v).toBe("Total");
+  expect(book.Sheets.Empty.B2.v).toBe(0);
+  expect(book.Sheets.Empty.B2.f).toBeUndefined();
 });

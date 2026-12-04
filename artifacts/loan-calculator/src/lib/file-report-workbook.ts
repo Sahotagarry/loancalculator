@@ -203,6 +203,7 @@ export function buildFileWorkbook(input: FileWorkpaperInput, includeDetails: boo
           ...(includeDetails ? ["", "", "", ""] : []),
         ]),
         "Total debt",
+        includeDetails,
       ) + 1;
     for (const r of lead.debtBreakdownRows) {
       ws.mergeCells(row, 1, row, 5);
