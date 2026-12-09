@@ -12,6 +12,7 @@ export interface LeaseChangeRequest {
   expectedVersion: number;
   expectedRevisionId: string;
   change?: LeaseChange;
+  replaceChangeId?: string;
   previewHash?: string;
   cancel?: boolean;
 }

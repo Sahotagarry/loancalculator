@@ -48,4 +48,5 @@ export interface LeaseChange {
   confirmedAt?: string;
   confirmedBy?: string;
   revisionId?: string;
+  replaceChangeId?: string;
 }

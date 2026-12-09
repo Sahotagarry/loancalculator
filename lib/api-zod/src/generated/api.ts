@@ -296,7 +296,8 @@ export const GetReconciliationResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 })).optional(),
   "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),
@@ -551,7 +552,8 @@ export const GetReconciliationResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 })).optional(),
   "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),
@@ -1072,7 +1074,8 @@ export const SaveReconciliationResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 })).optional(),
   "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),
@@ -1327,7 +1330,8 @@ export const SaveReconciliationResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 })).optional(),
   "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),
@@ -1848,7 +1852,8 @@ export const ConfirmReconciliationResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 })).optional(),
   "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),
@@ -2103,7 +2108,8 @@ export const ConfirmReconciliationResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 })).optional(),
   "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),
@@ -2580,7 +2586,8 @@ export const AdoptAssetPolicyResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 })).optional(),
   "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),
@@ -2850,7 +2857,8 @@ export const GetLeaseChangesResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 }).optional(),
   "confirmed": zod.array(zod.object({
   "kind": zod.enum(['amendment', 'buyout']),
@@ -2883,7 +2891,8 @@ export const GetLeaseChangesResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 }))
 })
 
@@ -2946,8 +2955,10 @@ export const SaveLeaseChangeDraftBody = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 }).optional(),
+  "replaceChangeId": zod.string().optional(),
   "previewHash": zod.string().optional(),
   "cancel": zod.boolean().optional()
 })
@@ -3020,7 +3031,8 @@ export const SaveLeaseChangeDraftResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 }).optional(),
   "confirmed": zod.array(zod.object({
   "kind": zod.enum(['amendment', 'buyout']),
@@ -3053,7 +3065,8 @@ export const SaveLeaseChangeDraftResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 }))
 })
 
@@ -3116,8 +3129,10 @@ export const PreviewLeaseChangeBody = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 }).optional(),
+  "replaceChangeId": zod.string().optional(),
   "previewHash": zod.string().optional(),
   "cancel": zod.boolean().optional()
 })
@@ -3201,8 +3216,10 @@ export const ConfirmLeaseChangeBody = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 }).optional(),
+  "replaceChangeId": zod.string().optional(),
   "previewHash": zod.string().optional(),
   "cancel": zod.boolean().optional()
 })
@@ -3275,7 +3292,8 @@ export const ConfirmLeaseChangeResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 }).optional(),
   "confirmed": zod.array(zod.object({
   "kind": zod.enum(['amendment', 'buyout']),
@@ -3308,7 +3326,8 @@ export const ConfirmLeaseChangeResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 }))
 })
 
@@ -3371,7 +3390,8 @@ export const ImportLeaseChangeResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 })
 
 
@@ -3773,7 +3793,8 @@ export const ListLoansResponseItem = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 })).optional(),
   "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),
@@ -4495,7 +4516,8 @@ export const GetLoanResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 })).optional(),
   "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),
@@ -5055,7 +5077,8 @@ export const UpdateLoanResponse = zod.object({
   "id": zod.string().optional(),
   "confirmedAt": zod.string().optional(),
   "confirmedBy": zod.string().optional(),
-  "revisionId": zod.string().optional()
+  "revisionId": zod.string().optional(),
+  "replaceChangeId": zod.string().optional()
 })).optional(),
   "leaseChangeVersion": zod.number().optional(),
   "id": zod.string(),

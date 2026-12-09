@@ -48,24 +48,43 @@ async function baseSchedule(tx: Tx, loan: Loan, visited = new Set<string>()): Pr
   }
   return baseline;
 }
-async function preview(tx: Tx, loan: Loan, change: LeaseChange) {
+function resolveTarget(loan: Loan, replaceChangeId?: string): { targetIndex: number; target?: LeaseChange } {
+  if (!replaceChangeId) return { targetIndex: -1 };
+  const existing = loan.leaseChanges ?? [];
+  const targetIndex = existing.findIndex(c => c.id === replaceChangeId);
+  if (targetIndex < 0) throw new UserFacingError("Confirmed lease change not found.", 404);
+  return { targetIndex, target: existing[targetIndex] };
+}
+async function preview(tx: Tx, loan: Loan, change: LeaseChange, replaceChangeId?: string) {
+  const { targetIndex, target } = resolveTarget(loan, replaceChangeId);
+  if (target && change.kind !== target.kind) {
+    throw new UserFacingError(`Cannot replace a confirmed ${target.kind} with a ${change.kind}.`, 400);
+  }
   const baseline = await baseSchedule(tx, loan);
-  const before = applyLeaseChanges(loan, baseline);
-  const after = applyLeaseChanges(loan, baseline, [...loan.leaseChanges ?? [], change]);
-  const impact = after.leaseChangeImpacts.at(-1)!;
+  const existing = loan.leaseChanges ?? [];
+  const before = applyLeaseChanges(loan, baseline, target ? existing.slice(0, targetIndex) : existing);
+  const nextChanges = target
+    ? existing.map((c, i) => (i === targetIndex ? { ...change, id: target.id } : c))
+    : [...existing, change];
+  const after = applyLeaseChanges(loan, baseline, nextChanges);
+  const impact = after.leaseChangeImpacts[target ? targetIndex : after.leaseChangeImpacts.length - 1]!;
   const result = { ...impact, assetBefore: impact.assetBefore ?? 0, assetAfter: impact.assetAfter ?? 0,
     beforeMaturity: before.schedule.at(-1)?.date.toISOString().slice(0, 10) ?? loan.startDate,
     afterMaturity: after.schedule.at(-1)?.date.toISOString().slice(0, 10) ?? change.effectiveDate };
-  const previewHash = createHash("sha256").update(JSON.stringify({ revision: loan.currentRevisionId, version: loan.leaseChangeVersion, events: loan.activeEventSetHash, result })).digest("hex");
+  const previewHash = createHash("sha256").update(JSON.stringify({
+    revision: loan.currentRevisionId, version: loan.leaseChangeVersion, events: loan.activeEventSetHash,
+    replaceChangeId: replaceChangeId ?? null, result,
+  })).digest("hex");
   return { ...result, previewHash };
 }
 function editable(change: LeaseChange): LeaseChange {
   // All confirmation identity, timestamps and revision bindings are server-owned.
-  const { id: _id, confirmedAt: _at, confirmedBy: _by, revisionId: _revision, ...input } = change;
+  const { id: _id, confirmedAt: _at, confirmedBy: _by, revisionId: _revision, replaceChangeId: _replace, ...input } = change;
   return input;
 }
-async function validateDocument(req: Express.Request, loan: Loan, change: LeaseChange) {
+async function validateDocument(req: Express.Request, loan: Loan, change: LeaseChange, existingDocumentId?: string) {
   if (!change.documentId) return;
+  if (existingDocumentId && change.documentId === existingDocumentId) return;
   const [file] = await db.select().from(filesTable).where(and(eq(filesTable.id, loan.fileId), isNull(filesTable.deletedAt)));
   if (!file || !await documentBelongsTo(change.documentId, { ...req.auth!, clientId: file.clientId, fileId: file.id })) {
     throw new UserFacingError("The supporting document does not belong to this Year-End File.", 400);
@@ -90,26 +109,40 @@ for (const action of ["draft", "preview", "confirm"] as const) {
         fresh(loan, data);
         if (action === "draft") {
           if (!data.cancel && !data.change) throw new UserFacingError("A draft or explicit cancellation is required.", 400);
-          if (data.change) await validateDocument(req, loan, data.change);
+          const { target } = data.cancel ? { target: undefined } : resolveTarget(loan, data.replaceChangeId);
+          if (target && data.change && data.change.kind !== target.kind) {
+            throw new UserFacingError(`Cannot replace a confirmed ${target.kind} with a ${data.change.kind}.`, 400);
+          }
+          if (data.change) await validateDocument(req, loan, data.change, target?.documentId);
           const [saved] = await tx.update(loansTable).set({
-            leaseChangeDraft: data.cancel ? null : { ...editable(data.change!), revisionId: loan.currentRevisionId! } as unknown as Record<string, unknown>,
+            leaseChangeDraft: data.cancel ? null : {
+              ...editable(data.change!),
+              revisionId: loan.currentRevisionId!,
+              ...(data.replaceChangeId ? { replaceChangeId: data.replaceChangeId } : {}),
+            } as unknown as Record<string, unknown>,
             leaseChangeVersion: loan.leaseChangeVersion + 1,
           }).where(eq(loansTable.id, id)).returning();
           return history(saved);
         }
         if (!data.change) throw new UserFacingError("Lease change terms are required.", 400);
+        const { targetIndex, target } = resolveTarget(loan, data.replaceChangeId);
         const change = editable(data.change);
-        await validateDocument(req, loan, change);
-        const impact = await preview(tx, loan, change);
+        await validateDocument(req, loan, change, target?.documentId);
+        const impact = await preview(tx, loan, change, data.replaceChangeId);
         if (action === "preview") return impact;
         if (!data.previewHash || data.previewHash !== impact.previewHash) throw new UserFacingError("The financial preview is stale. Review a new preview before confirming.", 409);
-        const confirmed = { ...change, id: randomUUID(), confirmedAt: new Date().toISOString(),
+        const confirmed: LeaseChange = { ...change, id: target?.id ?? randomUUID(), confirmedAt: new Date().toISOString(),
           confirmedBy: req.auth!.objectId, revisionId: loan.currentRevisionId! };
-        const [saved] = await tx.update(loansTable).set({ leaseChanges: [...loan.leaseChanges ?? [], confirmed],
+        const existing = loan.leaseChanges ?? [];
+        const nextChanges = target ? existing.map((c, i) => (i === targetIndex ? confirmed : c)) : [...existing, confirmed];
+        const [saved] = await tx.update(loansTable).set({ leaseChanges: nextChanges,
           leaseChangeDraft: null, leaseChangeVersion: loan.leaseChangeVersion + 1,
         }).where(eq(loansTable.id, id)).returning();
         const [latest] = await tx.select().from(loanContractRevisionsTable).where(eq(loanContractRevisionsTable.loanId, id)).orderBy(desc(loanContractRevisionsTable.revisionNumber)).limit(1);
-        return history(await appendContractRevision(tx, saved, (latest?.revisionNumber ?? 0) + 1, `Confirmed capital lease ${change.kind} effective ${change.effectiveDate}`));
+        const reason = target
+          ? `Updated capital lease ${change.kind} effective ${change.effectiveDate}${target.effectiveDate !== change.effectiveDate ? ` (was ${target.effectiveDate})` : ""}`
+          : `Confirmed capital lease ${change.kind} effective ${change.effectiveDate}`;
+        return history(await appendContractRevision(tx, saved, (latest?.revisionNumber ?? 0) + 1, reason));
       });
       res.json(result);
     } catch (error) {

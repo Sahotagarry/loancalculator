@@ -1374,6 +1374,7 @@ components:
         confirmedAt: { type: string }
         confirmedBy: { type: string }
         revisionId: { type: string }
+        replaceChangeId: { type: string }
     LeaseChangeRequest:
       type: object
       required: [expectedVersion, expectedRevisionId]
@@ -1381,6 +1382,7 @@ components:
         expectedVersion: { type: integer, minimum: 0 }
         expectedRevisionId: { type: string }
         change: { $ref: "#/components/schemas/LeaseChange" }
+        replaceChangeId: { type: string }
         previewHash: { type: string }
         cancel: { type: boolean }
     LeaseChangeHistory:

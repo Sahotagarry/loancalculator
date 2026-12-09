@@ -15,7 +15,7 @@ import {
   type LeaseChangePreview,
   type Loan,
 } from "@workspace/api-client-react";
-import { AlertTriangle, FileDown, FilePlus2, FileUp, Plus, RefreshCw, Trash2, Wand2 } from "lucide-react";
+import { AlertTriangle, FileDown, FilePlus2, FileUp, Pencil, Plus, RefreshCw, Trash2, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -136,6 +136,7 @@ export function LeaseChangePanel({ loan, canWrite }: { loan: Loan; canWrite: boo
 
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<Form | null>(null);
+  const [editingChangeId, setEditingChangeId] = useState<string | null>(null);
   const [base, setBase] = useState<Base | null>(null);
   const [editedSinceImport, setEdited] = useState(true);
   const [result, setResult] = useState<LeaseChangePreview | null>(null);
@@ -170,11 +171,12 @@ export function LeaseChangePanel({ loan, canWrite }: { loan: Loan; canWrite: boo
     toast({ title, description: msg, variant: "destructive" });
   };
 
-  const start = (f: Form, imported: boolean) => {
+  const start = (f: Form, imported: boolean, replaceId?: string, fromDraft = false) => {
     if (!data) return;
     setBase({ version: data.version, revisionId: data.revisionId });
+    setEditingChangeId(replaceId ?? null);
     setForm(f); setEdited(!imported || !f.issues.length); setResult(null); setReviewed(false); setError(null); setConflict(false);
-    if (f.revisionId && f.revisionId !== data.revisionId) {
+    if (fromDraft && f.revisionId && f.revisionId !== data.revisionId) {
       setConflict(true); setError("The original lease changed after this draft was saved. Reload the latest evidence and review these inputs before proceeding.");
     }
     setLevel({ date: "", count: "", payment: "" });
@@ -197,7 +199,10 @@ export function LeaseChangePanel({ loan, canWrite }: { loan: Loan; canWrite: boo
   };
 
   const req = (extra: { previewHash?: string; cancel?: boolean } = {}) => ({
-    expectedVersion: base!.version, expectedRevisionId: base!.revisionId, ...(extra.cancel ? {} : { change: fromForm(form!) }), ...extra,
+    expectedVersion: base!.version,
+    expectedRevisionId: base!.revisionId,
+    ...(extra.cancel ? {} : { change: fromForm(form!), ...(editingChangeId ? { replaceChangeId: editingChangeId } : {}) }),
+    ...extra,
   });
   const onSave = () => saveDraft.mutate({ id, data: req() }, {
     onSuccess: (h) => { qc.setQueryData(getGetLeaseChangesQueryKey(id), h); setBase({ version: h.version, revisionId: h.revisionId }); setError(null); toast({ title: "Draft saved" }); },
@@ -208,7 +213,17 @@ export function LeaseChangePanel({ loan, canWrite }: { loan: Loan; canWrite: boo
     onError: (e) => fail(e, "Preview failed"),
   });
   const onConfirm = () => result && confirm.mutate({ id, data: req({ previewHash: result.previewHash }) }, {
-    onSuccess: (h) => { afterSuccess(h); setOpen(false); setForm(null); toast({ title: form?.kind === "buyout" ? "Buyout recorded" : "Amendment confirmed" }); },
+    onSuccess: (h) => {
+      afterSuccess(h);
+      setOpen(false);
+      setForm(null);
+      setEditingChangeId(null);
+      toast({
+        title: editingChangeId
+          ? (form?.kind === "buyout" ? "Buyout updated" : "Amendment updated")
+          : (form?.kind === "buyout" ? "Buyout recorded" : "Amendment confirmed"),
+      });
+    },
     onError: (e) => fail(e, "Not confirmed"),
   });
   const onDiscard = () => data && saveDraft.mutate({ id, data: { expectedVersion: data.version, expectedRevisionId: data.revisionId, cancel: true } }, {
@@ -269,9 +284,9 @@ export function LeaseChangePanel({ loan, canWrite }: { loan: Loan; canWrite: boo
       {importDoc.isPending && <Skeleton className="h-10 w-full" data-testid="status-importing" />}
       {canWrite && data.draft && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900" data-testid="banner-lease-change-draft">
-          <span><AlertTriangle className="mr-1 inline h-4 w-4" />Saved {data.draft.kind} draft effective {data.draft.effectiveDate.slice(0, 10)} is not confirmed.</span>
+          <span><AlertTriangle className="mr-1 inline h-4 w-4" />Saved {data.draft.kind}{data.draft.replaceChangeId ? " edit" : ""} draft effective {data.draft.effectiveDate.slice(0, 10)} is not confirmed.</span>
           <span className="flex gap-2">
-            <Button size="sm" onClick={() => start(toForm(data.draft!), false)} data-testid="button-resume-draft">Resume draft</Button>
+            <Button size="sm" onClick={() => start(toForm(data.draft!), false, data.draft!.replaceChangeId, true)} data-testid="button-resume-draft">Resume draft</Button>
             <Button size="sm" variant="outline" onClick={onDiscard} disabled={saveDraft.isPending} data-testid="button-discard-draft">Discard draft</Button>
           </span>
         </div>
@@ -281,37 +296,62 @@ export function LeaseChangePanel({ loan, canWrite }: { loan: Loan; canWrite: boo
       ) : (
         <div className="space-y-2">
           {data.confirmed.map((c, i) => (
-            <details key={c.id ?? i} className="rounded-md border p-3 text-sm" data-testid={`row-lease-change-${c.id ?? i}`}>
-              <summary className="flex cursor-pointer flex-wrap items-center gap-2">
-                <Badge variant="secondary" className="capitalize">{c.kind}</Badge>
-                <span className="font-medium">Effective {c.effectiveDate.slice(0, 10)}</span>
-                <span className="text-muted-foreground">{c.kind === "buyout" ? money(c.settlementPrincipal + c.settlementInterest) : `${c.cashFlows.length} cash flows, ${money(c.cashFlows.reduce((s, f) => s + f.amount, 0))}`}</span>
-                <span className="ml-auto text-xs text-muted-foreground">{c.confirmedBy} {c.confirmedAt?.slice(0, 10)}</span>
-              </summary>
-              <div className="mt-3 space-y-2">
-                <p><span className="text-muted-foreground">Source:</span> {c.sourceReference} {c.id && c.documentId && <a className="ml-2 inline-flex items-center text-primary underline" href={`/api/loans/${loan.id}/lease-changes/${c.id}/document`} target="_blank" rel="noreferrer" data-testid={`link-lease-change-document-${c.id}`}><FileDown className="mr-1 h-3 w-3" />Document</a>}</p>
-                <p><span className="text-muted-foreground">Rationale:</span> {c.rationale}</p>
-                {(c.otherTerms ?? []).map((t, n) => <p key={n}><strong>{t.term}:</strong> {t.value} <span className="text-muted-foreground">({t.sourceReference})</span></p>)}
-                <p className="text-xs text-muted-foreground">Same-day payment: {c.sameDayPayment === "replace" ? "replaced by change" : "paid before change"}</p>
-                {c.kind === "buyout" ? (
-                  <p>Principal {money(c.settlementPrincipal)}, interest {money(c.settlementInterest)}, fees {money(c.fees)} ({c.feeTreatment}), tax {money(c.tax)} ({c.taxTreatment}), asset {c.ownership}{c.remainingAssetLifeMonths ? `, ${c.remainingAssetLifeMonths} months remaining life` : ""}</p>
-                ) : (
-                  <div className="max-h-48 overflow-y-auto rounded border text-xs">{c.cashFlows.map((f, n) => <div key={n} className="flex gap-3 border-b px-2 py-1 last:border-0"><span className="w-24">{f.date.slice(0, 10)}</span><span className="w-24 text-right tabular-nums">{money(f.amount)}</span><span className="text-muted-foreground">{f.sourceReference}</span></div>)}</div>
+            <div key={c.id ?? i} className="rounded-md border p-3 text-sm" data-testid={`row-lease-change-${c.id ?? i}`}>
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <details className="min-w-0 flex-1">
+                  <summary className="flex cursor-pointer flex-wrap items-center gap-2">
+                    <Badge variant="secondary" className="capitalize">{c.kind}</Badge>
+                    <span className="font-medium">Effective {c.effectiveDate.slice(0, 10)}</span>
+                    <span className="text-muted-foreground">{c.kind === "buyout" ? money(c.settlementPrincipal + c.settlementInterest) : `${c.cashFlows.length} cash flows, ${money(c.cashFlows.reduce((s, f) => s + f.amount, 0))}`}</span>
+                    <span className="ml-auto text-xs text-muted-foreground">{c.confirmedBy} {c.confirmedAt?.slice(0, 10)}</span>
+                  </summary>
+                  <div className="mt-3 space-y-2">
+                    <p><span className="text-muted-foreground">Source:</span> {c.sourceReference} {c.id && c.documentId && <a className="ml-2 inline-flex items-center text-primary underline" href={`/api/loans/${loan.id}/lease-changes/${c.id}/document`} target="_blank" rel="noreferrer" data-testid={`link-lease-change-document-${c.id}`}><FileDown className="mr-1 h-3 w-3" />Document</a>}</p>
+                    <p><span className="text-muted-foreground">Rationale:</span> {c.rationale}</p>
+                    {(c.otherTerms ?? []).map((t, n) => <p key={n}><strong>{t.term}:</strong> {t.value} <span className="text-muted-foreground">({t.sourceReference})</span></p>)}
+                    <p className="text-xs text-muted-foreground">Same-day payment: {c.sameDayPayment === "replace" ? "replaced by change" : "paid before change"}</p>
+                    {c.kind === "buyout" ? (
+                      <p>Principal {money(c.settlementPrincipal)}, interest {money(c.settlementInterest)}, fees {money(c.fees)} ({c.feeTreatment}), tax {money(c.tax)} ({c.taxTreatment}), asset {c.ownership}{c.remainingAssetLifeMonths ? `, ${c.remainingAssetLifeMonths} months remaining life` : ""}</p>
+                    ) : (
+                      <div className="max-h-48 overflow-y-auto rounded border text-xs">{c.cashFlows.map((f, n) => <div key={n} className="flex gap-3 border-b px-2 py-1 last:border-0"><span className="w-24">{f.date.slice(0, 10)}</span><span className="w-24 text-right tabular-nums">{money(f.amount)}</span><span className="text-muted-foreground">{f.sourceReference}</span></div>)}</div>
+                    )}
+                    {!!c.resolvedIssues.length && <p className="text-xs text-muted-foreground">Resolved issues: {c.resolvedIssues.join("; ")}</p>}
+                    {confirmedImpacts[i] && <div className="overflow-auto"><p className="my-2 font-medium">Confirmed change journal entries</p><table className="w-full text-xs"><thead><tr><th className="text-left">Account</th><th className="text-right">Debit</th><th className="text-right">Credit</th></tr></thead><tbody>{confirmedImpacts[i].lines.map((line, j) => <tr key={j}><td>{line.account}</td><td className="text-right">{money(line.debit)}</td><td className="text-right">{money(line.credit)}</td></tr>)}</tbody></table></div>}
+                  </div>
+                </details>
+                {canWrite && c.id && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="shrink-0"
+                    disabled={!!data.draft || importDoc.isPending}
+                    onClick={() => start(toForm(c), false, c.id)}
+                    data-testid={`button-edit-lease-change-${c.id}`}
+                  >
+                    <Pencil className="mr-1 h-3.5 w-3.5" />
+                    Edit
+                  </Button>
                 )}
-                {!!c.resolvedIssues.length && <p className="text-xs text-muted-foreground">Resolved issues: {c.resolvedIssues.join("; ")}</p>}
-                {confirmedImpacts[i] && <div className="overflow-auto"><p className="my-2 font-medium">Confirmed change journal entries</p><table className="w-full text-xs"><thead><tr><th className="text-left">Account</th><th className="text-right">Debit</th><th className="text-right">Credit</th></tr></thead><tbody>{confirmedImpacts[i].lines.map((line, j) => <tr key={j}><td>{line.account}</td><td className="text-right">{money(line.debit)}</td><td className="text-right">{money(line.credit)}</td></tr>)}</tbody></table></div>}
               </div>
-            </details>
+            </div>
           ))}
         </div>
       )}
 
-      <Dialog open={open} onOpenChange={(o) => !busy && setOpen(o)}>
+      <Dialog open={open} onOpenChange={(o) => { if (!busy) { setOpen(o); if (!o) setEditingChangeId(null); } }}>
         <DialogContent className="max-h-[90dvh] max-w-4xl overflow-y-auto" data-testid="dialog-lease-change">
           {form && <>
             <DialogHeader>
-              <DialogTitle>{form.kind === "buyout" ? "Record buyout" : "Amend lease"} — {loan.name}</DialogTitle>
-              <DialogDescription>Enter evidenced terms, preview the accounting, then confirm. Nothing is posted until you confirm the reviewed preview.</DialogDescription>
+              <DialogTitle>
+                {editingChangeId
+                  ? (form.kind === "buyout" ? "Edit buyout" : "Edit amendment")
+                  : (form.kind === "buyout" ? "Record buyout" : "Amend lease")} — {loan.name}
+              </DialogTitle>
+              <DialogDescription>
+                {editingChangeId
+                  ? `Update the evidenced terms, preview the recalculated accounting, then confirm. The existing confirmed ${form.kind} stays as booked until you confirm the reviewed preview.`
+                  : "Enter evidenced terms, preview the accounting, then confirm. Nothing is posted until you confirm the reviewed preview."}
+              </DialogDescription>
             </DialogHeader>
             <div className="space-y-5 text-sm">
               <div className="rounded-md border bg-muted/30 p-3 text-xs" data-testid="text-original-terms">
@@ -334,7 +374,11 @@ export function LeaseChangePanel({ loan, canWrite }: { loan: Loan; canWrite: boo
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div><p className="font-medium">Complete remaining financing cash flows</p><p className="text-xs text-muted-foreground">Exclude sales tax and service components. Include any terminal obligation (residual, purchase option) on its date.</p></div>
-                    <Button type="button" variant="outline" size="sm" onClick={() => edit({ cashFlows: seedFlows(loan, form.effectiveDate, form.sameDayPayment) })} data-testid="button-reload-original"><RefreshCw className="mr-1 h-4 w-4" />Reset to original schedule</Button>
+                    <Button type="button" variant="outline" size="sm" onClick={() => {
+                      const idx = editingChangeId ? data.confirmed.findIndex((c) => c.id === editingChangeId) : -1;
+                      const priorLoan = idx >= 0 ? { ...loan, leaseChanges: data.confirmed.slice(0, idx) } : loan;
+                      edit({ cashFlows: seedFlows(priorLoan, form.effectiveDate, form.sameDayPayment) });
+                    }} data-testid="button-reload-original"><RefreshCw className="mr-1 h-4 w-4" />Reset to original schedule</Button>
                   </div>
                   <div className="grid items-end gap-2 rounded-md border p-3 sm:grid-cols-4">
                     <div className="space-y-1"><Label htmlFor="lv-date">First changed payment</Label><Input id="lv-date" type="date" value={level.date} onChange={(e) => setLevel({ ...level, date: e.target.value })} data-testid="input-level-date" /></div>

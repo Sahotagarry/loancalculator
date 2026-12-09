@@ -260,6 +260,7 @@ export interface LeaseChange {
   confirmedAt?: string;
   confirmedBy?: string;
   revisionId?: string;
+  replaceChangeId?: string;
 }
 
 export type LoanRateType = typeof LoanRateType[keyof typeof LoanRateType];
@@ -784,6 +785,7 @@ export interface LeaseChangeRequest {
   expectedVersion: number;
   expectedRevisionId: string;
   change?: LeaseChange;
+  replaceChangeId?: string;
   previewHash?: string;
   cancel?: boolean;
 }

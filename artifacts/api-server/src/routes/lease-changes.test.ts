@@ -140,4 +140,93 @@ describe("capital lease change persistence boundary", () => {
     expect(extractLeaseChange).toHaveBeenCalledWith({}, "Executed settlement agreement", expect.objectContaining({ id: "lease" }), "buyout");
     expect(fixtures.loan.leaseChanges).toBeNull();
   });
+  it("edits a confirmed buyout date via preview and confirm while preserving its id", async () => {
+    const initialPreview = PreviewLeaseChangeResponse.parse(await (await request("/preview", input())).json());
+    const initial = GetLeaseChangesResponse.parse(await (await request("/confirm", input({ previewHash: initialPreview.previewHash }))).json());
+    const buyoutId = initial.confirmed[0].id!;
+
+    const corrected = { ...change, effectiveDate: "2025-05-01" };
+    const editInput = (extra = {}) => ({
+      expectedVersion: initial.version,
+      expectedRevisionId: initial.revisionId,
+      replaceChangeId: buyoutId,
+      change: corrected,
+      ...extra,
+    });
+
+    const draftRes = await request("/draft", editInput());
+    expect(draftRes.status).toBe(200);
+    const drafted = GetLeaseChangesResponse.parse(await draftRes.json());
+    expect(drafted.draft?.replaceChangeId).toBe(buyoutId);
+    expect(drafted.draft?.effectiveDate).toBe("2025-05-01");
+    expect(drafted.confirmed[0].effectiveDate).toBe("2025-07-01");
+
+    const editPreviewRes = await request("/preview", editInput({ expectedVersion: drafted.version }));
+    expect(editPreviewRes.status).toBe(200);
+    const editPreview = PreviewLeaseChangeResponse.parse(await editPreviewRes.json());
+    expect(editPreview.liabilityBefore).toBe(8000);
+    expect(editPreview.afterMaturity).toBe("2025-05-01");
+
+    const editConfirmRes = await request("/confirm", editInput({ expectedVersion: drafted.version, previewHash: editPreview.previewHash }));
+    expect(editConfirmRes.status).toBe(200);
+    const updated = GetLeaseChangesResponse.parse(await editConfirmRes.json());
+    expect(updated.confirmed).toHaveLength(1);
+    expect(updated.confirmed[0].id).toBe(buyoutId);
+    expect(updated.confirmed[0].effectiveDate).toBe("2025-05-01");
+    expect(updated.confirmed[0].replaceChangeId).toBeUndefined();
+    expect(updated.draft).toBeUndefined();
+  });
+  it("rejects unknown replaceChangeId and cross-kind replacement", async () => {
+    const initialPreview = PreviewLeaseChangeResponse.parse(await (await request("/preview", input())).json());
+    const initial = GetLeaseChangesResponse.parse(await (await request("/confirm", input({ previewHash: initialPreview.previewHash }))).json());
+    const buyoutId = initial.confirmed[0].id!;
+
+    const missingRes = await request("/preview", {
+      expectedVersion: initial.version,
+      expectedRevisionId: initial.revisionId,
+      replaceChangeId: "nonexistent-id",
+      change,
+    });
+    expect(missingRes.status).toBe(404);
+
+    const wrongKindRes = await request("/preview", {
+      expectedVersion: initial.version,
+      expectedRevisionId: initial.revisionId,
+      replaceChangeId: buyoutId,
+      change: {
+        ...change,
+        kind: "amendment",
+        ownership: "unchanged",
+        settlementPrincipal: 0,
+        settlementInterest: 0,
+        fees: 0,
+        cashFlows: [{ date: "2025-08-01", amount: 1000, sourceReference: "Amendment" }],
+      },
+    });
+    expect(wrongKindRes.status).toBe(400);
+  });
+  it("allows editing a confirmed change that retains an already-verified rolled-forward documentId", async () => {
+    fixtures.loan.leaseChanges = [{ ...change, id: "rolled-buyout", documentId: "document:prior-file", confirmedAt: "2025-07-02T00:00:00Z", confirmedBy: "reviewer", revisionId: "revision-1" }];
+    fixtures.documentsAllowed = false;
+    const corrected = { ...change, effectiveDate: "2025-06-01", documentId: "document:prior-file" };
+    const previewRes = await request("/preview", {
+      expectedVersion: 0,
+      expectedRevisionId: "revision-1",
+      replaceChangeId: "rolled-buyout",
+      change: corrected,
+    });
+    expect(previewRes.status).toBe(200);
+    const previewData = PreviewLeaseChangeResponse.parse(await previewRes.json());
+    const confirmRes = await request("/confirm", {
+      expectedVersion: 0,
+      expectedRevisionId: "revision-1",
+      replaceChangeId: "rolled-buyout",
+      change: corrected,
+      previewHash: previewData.previewHash,
+    });
+    expect(confirmRes.status).toBe(200);
+    const updated = GetLeaseChangesResponse.parse(await confirmRes.json());
+    expect(updated.confirmed[0].effectiveDate).toBe("2025-06-01");
+    expect(updated.confirmed[0].documentId).toBe("document:prior-file");
+  });
 });
