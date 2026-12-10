@@ -75,7 +75,8 @@ export const authorizeRequest: RequestHandler = async (req, res, next) => {
     next(); return;
   }
   if (mutation && auth.role === "read_only") { res.status(403).json({ error: "Read-only access" }); return; }
-  if ((req.method === "DELETE" || req.path.includes("/restore")) && !["admin", "manager"].includes(auth.role)) {
+  const isItemDelete = req.method === "DELETE" && (req.path.startsWith("/loans/") || req.path.startsWith("/master-agreements/"));
+  if ((req.method === "DELETE" || req.path.includes("/restore")) && !isItemDelete && !["admin", "manager"].includes(auth.role)) {
     res.status(403).json({ error: "Insufficient role" }); return;
   }
   if (req.path.startsWith("/trash/") && req.method === "DELETE" && auth.role !== "admin") {

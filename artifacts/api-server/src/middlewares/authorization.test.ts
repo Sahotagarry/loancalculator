@@ -65,6 +65,21 @@ describe("direct resource authorization", () => {
   it("keeps other read-only writes forbidden", async () => {
     auth.role = "read_only";
     expect(await invoke("/loans/loan-a", "PATCH")).toEqual({ next: false, status: 403 });
+    expect(await invoke("/loans/loan-a", "DELETE")).toEqual({ next: false, status: 403 });
+  });
+
+  it("allows accountants to delete loans and master agreements for assigned clients, but not clients, files, or trash", async () => {
+    auth.role = "accountant";
+    mocks.results.push([adopted()], [{ clientId: "client-a" }]);
+    expect(await invoke("/loans/loan-a", "DELETE")).toEqual({ next: true, status: undefined });
+    mocks.results.push([adopted()], [{ clientId: "client-a" }]);
+    expect(await invoke("/master-agreements/master-a", "DELETE")).toEqual({ next: true, status: undefined });
+    mocks.results.push([adopted()], []);
+    expect(await invoke("/loans/loan-a", "DELETE")).toEqual({ next: false, status: 404 });
+    expect(await invoke("/files/file-a", "DELETE")).toEqual({ next: false, status: 403 });
+    expect(await invoke("/clients/client-a", "DELETE")).toEqual({ next: false, status: 403 });
+    expect(await invoke("/trash/loan/loan-a/restore", "POST")).toEqual({ next: false, status: 403 });
+    expect(await invoke("/trash/loan/loan-a", "DELETE")).toEqual({ next: false, status: 403 });
   });
 
   const directPaths = [

@@ -1850,6 +1850,7 @@ export default function FileDetail() {
                             );
                           })()}
                         </div>
+                        {canWrite && (
                         <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                           <Tooltip>
                             <TooltipTrigger asChild>
@@ -1883,6 +1884,7 @@ export default function FileDetail() {
                         <TooltipContent>Delete loan</TooltipContent>
                       </Tooltip>
                     </div>
+                        )}
                   </div>
                 </CardHeader>
                 <CardContent className="p-6 pt-4 pb-5 flex-1">
@@ -1973,31 +1975,35 @@ export default function FileDetail() {
                       </TooltipTrigger>
                       <TooltipContent>View schedule</TooltipContent>
                     </Tooltip>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button aria-label={`Edit ${loan.name}`} variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-primary" onClick={() => openEditLoan(loan)}>
-                          <Pencil className="h-4 w-4" />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>Edit loan details</TooltipContent>
-                    </Tooltip>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                          aria-label={`Delete ${loan.name}`}
-                          onClick={() => {
-                            setDeleteTarget(loan.id);
-                            setDeleteOpen(true);
-                          }}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>Delete loan</TooltipContent>
-                    </Tooltip>
+                    {canWrite && (
+                      <>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button aria-label={`Edit ${loan.name}`} variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-primary" onClick={() => openEditLoan(loan)}>
+                              <Pencil className="h-4 w-4" />
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent>Edit loan details</TooltipContent>
+                        </Tooltip>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                              aria-label={`Delete ${loan.name}`}
+                              onClick={() => {
+                                setDeleteTarget(loan.id);
+                                setDeleteOpen(true);
+                              }}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent>Delete loan</TooltipContent>
+                        </Tooltip>
+                      </>
+                    )}
                   </div>
                 );
 
@@ -2158,30 +2164,34 @@ export default function FileDetail() {
                                   <TooltipContent>View agreement: {m.sourceDocumentName}</TooltipContent>
                                 </Tooltip>
                               )}
-                              <Tooltip>
-                                <TooltipTrigger asChild>
-                                  <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-primary" onClick={() => openEditMaster(m)}>
-                                    <Pencil className="h-4 w-4" />
-                                  </Button>
-                                </TooltipTrigger>
-                                <TooltipContent>Edit master agreement</TooltipContent>
-                              </Tooltip>
-                              <Tooltip>
-                                <TooltipTrigger asChild>
-                                  <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                                    onClick={() => {
-                                      setDeleteMasterTarget(m.id);
-                                      setDeleteMasterOpen(true);
-                                    }}
-                                  >
-                                    <Trash2 className="h-4 w-4" />
-                                  </Button>
-                                </TooltipTrigger>
-                                <TooltipContent>Delete master agreement (facilities become standalone)</TooltipContent>
-                              </Tooltip>
+                              {canWrite && (
+                                <>
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-primary" onClick={() => openEditMaster(m)}>
+                                        <Pencil className="h-4 w-4" />
+                                      </Button>
+                                    </TooltipTrigger>
+                                    <TooltipContent>Edit master agreement</TooltipContent>
+                                  </Tooltip>
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                                        onClick={() => {
+                                          setDeleteMasterTarget(m.id);
+                                          setDeleteMasterOpen(true);
+                                        }}
+                                      >
+                                        <Trash2 className="h-4 w-4" />
+                                      </Button>
+                                    </TooltipTrigger>
+                                    <TooltipContent>Delete master agreement (facilities become standalone)</TooltipContent>
+                                  </Tooltip>
+                                </>
+                              )}
                             </div>
                           </div>
                           {facilities.length === 0 ? (
